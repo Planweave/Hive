@@ -1,0 +1,889 @@
+[
+  {
+    "case": "research",
+    "source": "mock_model_real_planner_core",
+    "draft": {
+      "id": "f293aafe-72e8-436c-90d0-dccaec19de24",
+      "revision": 2,
+      "origin": "revise",
+      "ruleVersion": "hive-v1",
+      "name": "【模拟】调研收款工具",
+      "goal": "【模拟】调研收款工具",
+      "success": "签收一页建议",
+      "minutes": 9,
+      "mode": "delivery",
+      "limitation": "",
+      "policies": [
+        "交付"
+      ],
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "material",
+          "reusable": true,
+          "id": "n1",
+          "title": "【模拟】准备材料",
+          "instruction": "提取月费、到账天数及原始报价",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "decision",
+          "executor": "user",
+          "reusable": false,
+          "researchEvidenceNodeIds": [
+            "n1"
+          ],
+          "id": "n2",
+          "title": "【模拟】选择方案",
+          "instruction": "选择合适方案",
+          "minutes": 3,
+          "capability": "human.choose",
+          "type": "decision",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n1"
+          ],
+          "choices": [
+            "工具A",
+            "工具B"
+          ],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n3",
+          "title": "【模拟】编制建议",
+          "instruction": "编制一页建议",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n2"
+          ],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ],
+      "budget": {},
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [],
+        "scope": "simulation",
+        "externalActionsAllowed": false,
+        "requiresExplicitConfirmation": true,
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n3",
+          "title": "【模拟】编制建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [
+        {
+          "id": "quote-A",
+          "name": "【模拟】报价A.txt",
+          "size": 88,
+          "kind": "text/plain",
+          "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+          "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+        },
+        {
+          "id": "quote-B",
+          "name": "【模拟】报价B.txt",
+          "size": 88,
+          "kind": "text/plain",
+          "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 2 天（自然日）",
+          "sha256": "d955de6d0b4f48b32640b522941e43be9763afab50ea08345792b208274fb81a"
+        }
+      ],
+      "planningCalls": 2,
+      "executionCount": 0,
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "sourceGoal": "【模拟】调研收款工具",
+      "feedback": "【模拟】保留来源和选择范围",
+      "planningCall": {
+        "id": "a18ee3ff-2186-4a39-838b-9c930e1b16cc",
+        "kind": "plan",
+        "tier": "medium",
+        "startedAt": "2026-12-23T07:21:53.853Z",
+        "inputHash": "77a70491404a30bff77fefbd280a19dc3cf9721f7b126f4dfab7b630f38768bd",
+        "model": "mock-research",
+        "session": null,
+        "usage": null,
+        "cost": null,
+        "finishedAt": "2026-12-23T07:21:53.853Z",
+        "outputHash": "eb699e8f15b5fba05859a7da7cb6d804489f5c92cc30fd9db97c55b4eb4640fe"
+      }
+    },
+    "toProgress": {
+      "id": "f293aafe-72e8-436c-90d0-dccaec19de24",
+      "name": "【模拟】调研收款工具",
+      "goal": "【模拟】调研收款工具",
+      "success": "签收一页建议",
+      "mode": "delivery",
+      "draftId": "f293aafe-72e8-436c-90d0-dccaec19de24",
+      "draftRevision": 2,
+      "origin": "revise",
+      "ruleVersion": "hive-v1",
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [],
+        "scope": "simulation",
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n3",
+          "title": "【模拟】编制建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [
+        {
+          "id": "quote-A",
+          "name": "【模拟】报价A.txt",
+          "size": "88",
+          "kind": "text/plain",
+          "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+          "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+        },
+        {
+          "id": "quote-B",
+          "name": "【模拟】报价B.txt",
+          "size": "88",
+          "kind": "text/plain",
+          "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 2 天（自然日）",
+          "sha256": "d955de6d0b4f48b32640b522941e43be9763afab50ea08345792b208274fb81a"
+        }
+      ],
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "planningCalls": 2,
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "material",
+          "reusable": true,
+          "id": "n1",
+          "title": "【模拟】准备材料",
+          "instruction": "提取月费、到账天数及原始报价",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "decision",
+          "executor": "user",
+          "reusable": false,
+          "researchEvidenceNodeIds": [
+            "n1"
+          ],
+          "id": "n2",
+          "title": "【模拟】选择方案",
+          "instruction": "选择合适方案",
+          "minutes": 3,
+          "capability": "human.choose",
+          "type": "decision",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n1"
+          ],
+          "choices": [
+            "工具A",
+            "工具B"
+          ],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n3",
+          "title": "【模拟】编制建议",
+          "instruction": "编制一页建议",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n2"
+          ],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ]
+    },
+    "artifact": {
+      "id": "d8600ad4-6c59-4701-bf99-4d182a1f6dd0",
+      "text": "{\"options\":[{\"id\":\"A\",\"label\":\"工具A\"},{\"id\":\"B\",\"label\":\"工具B\"}],\"priorities\":[{\"id\":\"cost\",\"label\":\"月费\",\"description\":\"月费低优先\"},{\"id\":\"speed\",\"label\":\"到账天数\",\"description\":\"到账天数少优先\"}],\"evidence\":[{\"id\":\"e1\",\"optionId\":\"A\",\"source\":\"quote-A\",\"summary\":\"工具A 月费 100 元（每月含税费用）\",\"metric\":\"月费\",\"value\":100,\"unit\":\"元\",\"definition\":\"每月含税费用\"},{\"id\":\"e2\",\"optionId\":\"A\",\"source\":\"quote-A\",\"summary\":\"工具A 到账天数 1 天（自然日）\",\"metric\":\"到账天数\",\"value\":1,\"unit\":\"天\",\"definition\":\"自然日\"},{\"id\":\"e3\",\"optionId\":\"B\",\"source\":\"quote-B\",\"summary\":\"工具B 月费 300 元（每月含税费用）\",\"metric\":\"月费\",\"value\":300,\"unit\":\"元\",\"definition\":\"每月含税费用\"},{\"id\":\"e4\",\"optionId\":\"B\",\"source\":\"quote-B\",\"summary\":\"工具B 到账天数 2 天（自然日）\",\"metric\":\"到账天数\",\"value\":2,\"unit\":\"天\",\"definition\":\"自然日\"}]}",
+      "sha256": "0663d865fde7b3d9e710e00a8d7537dc0d93e56d839e336e4d0fbbc32f49d064"
+    },
+    "runId": "01MAGWEAE2D2S4ZYKNBHRBHA0S",
+    "outputHash": "a356d6800dd6cc10fe008659bb3ce011e8e40eccc4d2f5c7d51c8282c52c2801",
+    "expectedEvaluation": "recommend"
+  },
+  {
+    "case": "ordinary",
+    "source": "mock_model_real_planner_core",
+    "draft": {
+      "id": "88dc49c1-afcf-4add-b35f-b60203b8cfbe",
+      "revision": 2,
+      "origin": "revise",
+      "ruleVersion": "hive-v1",
+      "name": "【模拟】人工选择会场",
+      "goal": "【模拟】人工选择会场",
+      "success": "签收一页建议",
+      "minutes": 9,
+      "mode": "delivery",
+      "limitation": "",
+      "policies": [
+        "交付"
+      ],
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "material",
+          "reusable": true,
+          "id": "n1",
+          "title": "【模拟】准备材料",
+          "instruction": "准备会场说明",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "decision",
+          "executor": "user",
+          "reusable": false,
+          "id": "n2",
+          "title": "【模拟】选择方案",
+          "instruction": "选择合适方案",
+          "minutes": 3,
+          "capability": "human.choose",
+          "type": "decision",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n1"
+          ],
+          "choices": [
+            "室内",
+            "室外"
+          ],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n3",
+          "title": "【模拟】编制建议",
+          "instruction": "编制一页建议",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n2"
+          ],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ],
+      "budget": {},
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [],
+        "scope": "simulation",
+        "externalActionsAllowed": false,
+        "requiresExplicitConfirmation": true,
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n3",
+          "title": "【模拟】编制建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [
+        {
+          "id": "quote-A",
+          "name": "【模拟】报价A.txt",
+          "size": 88,
+          "kind": "text/plain",
+          "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+          "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+        },
+        {
+          "id": "quote-B",
+          "name": "【模拟】报价B.txt",
+          "size": 88,
+          "kind": "text/plain",
+          "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 2 天（自然日）",
+          "sha256": "d955de6d0b4f48b32640b522941e43be9763afab50ea08345792b208274fb81a"
+        }
+      ],
+      "planningCalls": 2,
+      "executionCount": 0,
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "sourceGoal": "【模拟】人工选择会场",
+      "feedback": "【模拟】保留来源和选择范围",
+      "planningCall": {
+        "id": "2448728b-4d9c-42dc-8762-f781454cbe9f",
+        "kind": "plan",
+        "tier": "medium",
+        "startedAt": "2026-12-23T07:21:53.877Z",
+        "inputHash": "9ea27795bc576c00d1142f79bc9337ea7843da8d6890cdc9e35653fe59bcf2cd",
+        "model": "mock-research",
+        "session": null,
+        "usage": null,
+        "cost": null,
+        "finishedAt": "2026-12-23T07:21:53.877Z",
+        "outputHash": "5f2fbf9519c7684efda9f2c5796b0c1445770d03429baa18101f9a45cdf51f76"
+      }
+    },
+    "toProgress": {
+      "id": "88dc49c1-afcf-4add-b35f-b60203b8cfbe",
+      "name": "【模拟】人工选择会场",
+      "goal": "【模拟】人工选择会场",
+      "success": "签收一页建议",
+      "mode": "delivery",
+      "draftId": "88dc49c1-afcf-4add-b35f-b60203b8cfbe",
+      "draftRevision": 2,
+      "origin": "revise",
+      "ruleVersion": "hive-v1",
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [],
+        "scope": "simulation",
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n3",
+          "title": "【模拟】编制建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [
+        {
+          "id": "quote-A",
+          "name": "【模拟】报价A.txt",
+          "size": "88",
+          "kind": "text/plain",
+          "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+          "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+        },
+        {
+          "id": "quote-B",
+          "name": "【模拟】报价B.txt",
+          "size": "88",
+          "kind": "text/plain",
+          "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 2 天（自然日）",
+          "sha256": "d955de6d0b4f48b32640b522941e43be9763afab50ea08345792b208274fb81a"
+        }
+      ],
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "planningCalls": 2,
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "material",
+          "reusable": true,
+          "id": "n1",
+          "title": "【模拟】准备材料",
+          "instruction": "准备会场说明",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "decision",
+          "executor": "user",
+          "reusable": false,
+          "id": "n2",
+          "title": "【模拟】选择方案",
+          "instruction": "选择合适方案",
+          "minutes": 3,
+          "capability": "human.choose",
+          "type": "decision",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n1"
+          ],
+          "choices": [
+            "室内",
+            "室外"
+          ],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n3",
+          "title": "【模拟】编制建议",
+          "instruction": "编制一页建议",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n2"
+          ],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ]
+    },
+    "artifact": {
+      "id": "70bbc598-b5a1-46e0-a10f-38b69a998cae",
+      "text": "【模拟】可选择室内、室外",
+      "sha256": "c995bb354f9e0ce001820f229f20ab9eecec6e0d65d8a9aa10668114c2592d1e"
+    },
+    "runId": "01MAGWEAEQPFZWXQ7RN6SMFBAT",
+    "outputHash": "fa664a9a0be0b637d4488979e6f1708edba6aed68145d01d12197dd865ab8029",
+    "expectedEvaluation": "manual"
+  },
+  {
+    "case": "personal",
+    "source": "mock_model_real_planner_core",
+    "draft": {
+      "id": "1cb65b27-60a4-43e4-a48d-ed15daecdcfe",
+      "revision": 2,
+      "origin": "revise",
+      "ruleVersion": "hive-v1",
+      "name": "【模拟】调研收款工具",
+      "goal": "【模拟】调研收款工具",
+      "success": "签收一页建议",
+      "minutes": 9,
+      "mode": "delivery",
+      "limitation": "",
+      "policies": [
+        "交付"
+      ],
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "material",
+          "reusable": true,
+          "id": "n1",
+          "title": "【模拟】准备材料",
+          "instruction": "提取月费、到账天数及原始报价",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "decision",
+          "executor": "user",
+          "reusable": false,
+          "requireUserDecision": true,
+          "researchEvidenceNodeIds": [
+            "n1"
+          ],
+          "id": "n2",
+          "title": "【模拟】选择方案",
+          "instruction": "选择合适方案",
+          "minutes": 3,
+          "capability": "human.choose",
+          "type": "decision",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n1"
+          ],
+          "choices": [
+            "工具A",
+            "工具B"
+          ],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n3",
+          "title": "【模拟】编制建议",
+          "instruction": "编制一页建议",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n2"
+          ],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ],
+      "budget": {},
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [],
+        "scope": "simulation",
+        "externalActionsAllowed": false,
+        "requiresExplicitConfirmation": true,
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n3",
+          "title": "【模拟】编制建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [
+        {
+          "id": "quote-A",
+          "name": "【模拟】报价A.txt",
+          "size": 88,
+          "kind": "text/plain",
+          "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+          "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+        },
+        {
+          "id": "quote-B",
+          "name": "【模拟】报价B.txt",
+          "size": 88,
+          "kind": "text/plain",
+          "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 2 天（自然日）",
+          "sha256": "d955de6d0b4f48b32640b522941e43be9763afab50ea08345792b208274fb81a"
+        }
+      ],
+      "planningCalls": 2,
+      "executionCount": 0,
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "sourceGoal": "【模拟】调研收款工具",
+      "feedback": "【模拟】保留来源和选择范围",
+      "planningCall": {
+        "id": "f759fb2a-b33a-4595-82a5-58a281f20052",
+        "kind": "plan",
+        "tier": "medium",
+        "startedAt": "2026-12-23T07:21:53.885Z",
+        "inputHash": "e820fba4b1bfc7e2644666f97ffcfbdaf1f89df18413a7c1fbcf1de8433f0059",
+        "model": "mock-research",
+        "session": null,
+        "usage": null,
+        "cost": null,
+        "finishedAt": "2026-12-23T07:21:53.885Z",
+        "outputHash": "ec6481672ba68358888dfc43f55afd8710c0b3af45fde30fcc8aa367228fd159"
+      }
+    },
+    "toProgress": {
+      "id": "1cb65b27-60a4-43e4-a48d-ed15daecdcfe",
+      "name": "【模拟】调研收款工具",
+      "goal": "【模拟】调研收款工具",
+      "success": "签收一页建议",
+      "mode": "delivery",
+      "draftId": "1cb65b27-60a4-43e4-a48d-ed15daecdcfe",
+      "draftRevision": 2,
+      "origin": "revise",
+      "ruleVersion": "hive-v1",
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [],
+        "scope": "simulation",
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n3",
+          "title": "【模拟】编制建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [
+        {
+          "id": "quote-A",
+          "name": "【模拟】报价A.txt",
+          "size": "88",
+          "kind": "text/plain",
+          "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+          "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+        },
+        {
+          "id": "quote-B",
+          "name": "【模拟】报价B.txt",
+          "size": "88",
+          "kind": "text/plain",
+          "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 2 天（自然日）",
+          "sha256": "d955de6d0b4f48b32640b522941e43be9763afab50ea08345792b208274fb81a"
+        }
+      ],
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "planningCalls": 2,
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "material",
+          "reusable": true,
+          "id": "n1",
+          "title": "【模拟】准备材料",
+          "instruction": "提取月费、到账天数及原始报价",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "decision",
+          "executor": "user",
+          "reusable": false,
+          "requireUserDecision": true,
+          "researchEvidenceNodeIds": [
+            "n1"
+          ],
+          "id": "n2",
+          "title": "【模拟】选择方案",
+          "instruction": "选择合适方案",
+          "minutes": 3,
+          "capability": "human.choose",
+          "type": "decision",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n1"
+          ],
+          "choices": [
+            "工具A",
+            "工具B"
+          ],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n3",
+          "title": "【模拟】编制建议",
+          "instruction": "编制一页建议",
+          "minutes": 3,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "用户要求建议",
+          "gate": "等待签收",
+          "dependsOn": [
+            "n2"
+          ],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ]
+    },
+    "artifact": {
+      "id": "06d3fcb7-beb1-4345-af46-4ba635836b49",
+      "text": "{\"options\":[{\"id\":\"A\",\"label\":\"工具A\"},{\"id\":\"B\",\"label\":\"工具B\"}],\"priorities\":[{\"id\":\"cost\",\"label\":\"月费\",\"description\":\"月费低优先\"},{\"id\":\"speed\",\"label\":\"到账天数\",\"description\":\"到账天数少优先\"}],\"evidence\":[{\"id\":\"e1\",\"optionId\":\"A\",\"source\":\"quote-A\",\"summary\":\"工具A 月费 100 元（每月含税费用）\",\"metric\":\"月费\",\"value\":100,\"unit\":\"元\",\"definition\":\"每月含税费用\"},{\"id\":\"e2\",\"optionId\":\"A\",\"source\":\"quote-A\",\"summary\":\"工具A 到账天数 1 天（自然日）\",\"metric\":\"到账天数\",\"value\":1,\"unit\":\"天\",\"definition\":\"自然日\"},{\"id\":\"e3\",\"optionId\":\"B\",\"source\":\"quote-B\",\"summary\":\"工具B 月费 300 元（每月含税费用）\",\"metric\":\"月费\",\"value\":300,\"unit\":\"元\",\"definition\":\"每月含税费用\"},{\"id\":\"e4\",\"optionId\":\"B\",\"source\":\"quote-B\",\"summary\":\"工具B 到账天数 2 天（自然日）\",\"metric\":\"到账天数\",\"value\":2,\"unit\":\"天\",\"definition\":\"自然日\"}]}",
+      "sha256": "0663d865fde7b3d9e710e00a8d7537dc0d93e56d839e336e4d0fbbc32f49d064"
+    },
+    "runId": "01MAGWEAEYDA1TA854PJ9QJWVM",
+    "outputHash": "a356d6800dd6cc10fe008659bb3ce011e8e40eccc4d2f5c7d51c8282c52c2801",
+    "expectedEvaluation": "ask_preference"
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "01MAEJ4PXAE021FZQRFQQV3KE8",
+    "requestId": "122f0ae8-30a3-4a47-8268-ceb76a9f2aeb",
+    "at": "2026-12-22T09:43:24.330Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "chief",
+    "command": {
+      "type": "create",
+      "plan": {
+        "id": "p",
+        "name": "【模拟】交付",
+        "goal": "交付",
+        "success": "签收原稿",
+        "mode": "delivery",
+        "nodes": [
+          {
+            "id": "reference",
+            "title": "【模拟】reference",
+            "kind": "ai",
+            "dependsOn": [],
+            "policy": "探索",
+            "why": "依据",
+            "gate": "核实"
+          },
+          {
+            "id": "u",
+            "title": "【模拟】u",
+            "kind": "user",
+            "dependsOn": [
+              "reference"
+            ],
+            "policy": "探索",
+            "why": "依据",
+            "gate": "核实",
+            "capability": "human.choose",
+            "choices": []
+          }
+        ]
+      }
+    },
+    "revision": 1,
+    "tools": []
+  },
+  {
+    "id": "01MAEJ4PXAQ1DTAKF491J1JAH9",
+    "requestId": "ae87b109-b981-4f4c-b97f-7ddce930cfad",
+    "at": "2026-12-22T09:43:24.330Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "user",
+    "command": {
+      "type": "decide",
+      "cardId": "p:1",
+      "version": 1,
+      "approve": true,
+      "note": "甲"
+    },
+    "revision": 2
+  },
+  {
+    "id": "01MAEJ4PXATG9SX2QQ304C4JZA",
+    "requestId": "438ad12d-c60e-4146-9aa9-e56021970dfe",
+    "at": "2026-12-22T09:43:24.330Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "system",
+    "command": {
+      "type": "dispatch",
+      "nodeId": "reference",
+      "revision": 2
+    },
+    "revision": 3
+  },
+  {
+    "id": "01MAEJ4PXAPNT5FQMFEX3E3VA6",
+    "requestId": "8da62314-d73b-4121-9537-fc13ba295a6f",
+    "at": "2026-12-22T09:43:24.330Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "worker",
+    "command": {
+      "type": "submit",
+      "runId": "01MAEJ4PXATG9SX2QQ304C4JZA",
+      "nodeId": "reference",
+      "result": {
+        "summary": "【模拟】reference",
+        "artifacts": [
+          {
+            "path": "reference.txt",
+            "sha256": "5030fc2b10c577555d74a649a3ff7670b3669360c11a35d691c71d9829679456"
+          }
+        ]
+      }
+    },
+    "revision": 4
+  },
+  {
+    "id": "01MAEJ4PXA0P8PQPKRN61S5B7T",
+    "requestId": "4b08c717-f30f-488a-8cea-04a0ee99a293",
+    "at": "2026-12-22T09:43:24.330Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "system",
+    "command": {
+      "type": "verify",
+      "runId": "01MAEJ4PXATG9SX2QQ304C4JZA",
+      "nodeId": "reference",
+      "reason": "已核对",
+      "ok": true
+    },
+    "revision": 5
+  },
+  {
+    "id": "01MAEJ4PXACQ5HP17MJ7KVVBFF",
+    "requestId": "628c614f-20ef-4a26-9aa3-8797a9b71b9d",
+    "at": "2026-12-22T09:43:24.330Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "user",
+    "command": {
+      "type": "done",
+      "nodeId": "u",
+      "version": 1,
+      "note": "【模拟】本人"
+    },
+    "revision": 6
+  },
+  {
+    "id": "01MAEJ4PXA68AM8Q096T8CPF0K",
+    "requestId": "6df81ac7-73c0-41a5-b976-3e489b470ed8",
+    "at": "2026-12-22T09:43:24.330Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "chief",
+    "command": {
+      "type": "redraft",
+      "plan": {
+        "id": "p",
+        "name": "【模拟】交付",
+        "goal": "交付",
+        "success": "签收原稿",
+        "mode": "delivery",
+        "nodes": [
+          {
+            "id": "u",
+            "title": "【模拟】u",
+            "kind": "user",
+            "dependsOn": [],
+            "policy": "探索",
+            "why": "依据",
+            "gate": "核实",
+            "capability": "human.choose",
+            "choices": []
+          }
+        ]
+      }
+    },
+    "revision": 7,
+    "tools": []
+  }
+]

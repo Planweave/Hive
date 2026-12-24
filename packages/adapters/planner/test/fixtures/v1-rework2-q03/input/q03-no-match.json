@@ -1,0 +1,257 @@
+{
+  "goal": "【模拟】用已提供的两份虚构报价做工具选型调研，按月费和到账天数分别比较，最终给我一页建议。只分三个串行步骤。第一步由 AI 按原文逐行提取四项数据，作为调研材料，候选标识 A 对应工具A，B 对应工具B。第二步根据第一步的调研材料确定推荐，结论有分歧才让我选择（human.choose 两个选项工具A、工具B）。第三步形成成品建议。不联网，不对外操作。 必须当天到账。",
+  "materials": [
+    {
+      "id": "quote-A",
+      "name": "【模拟】报价A.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+      "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+    },
+    {
+      "id": "quote-B",
+      "name": "【模拟】报价B.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 2 天（自然日）",
+      "sha256": "d955de6d0b4f48b32640b522941e43be9763afab50ea08345792b208274fb81a"
+    }
+  ],
+  "draft": {
+    "name": "【模拟】q03-no-match",
+    "success": "签收一页建议",
+    "minutes": 10,
+    "mode": "delivery",
+    "limitation": "",
+    "nodes": [
+      {
+        "kind": "ai",
+        "executor": "ai",
+        "purpose": "material",
+        "reusable": true,
+        "id": "n1",
+        "title": "提取报价",
+        "instruction": "提取报价",
+        "minutes": 1,
+        "capability": "ai.compose",
+        "type": "ai",
+        "policy": "探索",
+        "why": "需验证",
+        "gate": "本人审核",
+        "dependsOn": [],
+        "choices": [],
+        "seconds": 0,
+        "modelTier": "cheap",
+        "status": "planned"
+      },
+      {
+        "kind": "decision",
+        "executor": "user",
+        "researchEvidenceNodeIds": [
+          "n1"
+        ],
+        "id": "n2",
+        "title": "确定建议",
+        "instruction": "确定建议",
+        "minutes": 1,
+        "capability": "human.choose",
+        "type": "decision",
+        "policy": "反馈",
+        "why": "需验证",
+        "gate": "本人审核",
+        "dependsOn": [
+          "n1"
+        ],
+        "choices": [
+          "工具A",
+          "工具B"
+        ],
+        "seconds": 0,
+        "modelTier": "cheap",
+        "status": "planned"
+      },
+      {
+        "kind": "ai",
+        "executor": "ai",
+        "purpose": "deliverable",
+        "id": "n3",
+        "title": "编制建议",
+        "instruction": "编制建议",
+        "minutes": 1,
+        "capability": "ai.compose",
+        "type": "ai",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "dependsOn": [
+          "n2"
+        ],
+        "choices": [],
+        "seconds": 0,
+        "modelTier": "cheap",
+        "status": "planned"
+      }
+    ]
+  },
+  "judgeInputs": [
+    {
+      "options": [
+        {
+          "id": "A",
+          "label": "工具A"
+        },
+        {
+          "id": "B",
+          "label": "工具B"
+        }
+      ],
+      "priorities": [
+        {
+          "id": "monthly-fee",
+          "label": "月费",
+          "description": "比较每月含税费用，低者优先。两项指标之间未设优先级。"
+        },
+        {
+          "id": "arrival-days",
+          "label": "到账天数",
+          "description": "按自然日比较，短者优先。两项指标之间未设优先级。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A-monthly-fee",
+          "optionId": "A",
+          "source": "quote-A",
+          "summary": "工具A 月费 100 元（每月含税费用）",
+          "metric": "月费",
+          "value": 100,
+          "unit": "元",
+          "definition": "每月含税费用",
+          "verified": true,
+          "appliesToPlan": true
+        },
+        {
+          "id": "A-arrival-days",
+          "optionId": "A",
+          "source": "quote-A",
+          "summary": "工具A 到账天数 1 天（自然日）",
+          "metric": "到账天数",
+          "value": 1,
+          "unit": "天",
+          "definition": "自然日",
+          "verified": true,
+          "appliesToPlan": true
+        },
+        {
+          "id": "B-monthly-fee",
+          "optionId": "B",
+          "source": "quote-B",
+          "summary": "工具B 月费 300 元（每月含税费用）",
+          "metric": "月费",
+          "value": 300,
+          "unit": "元",
+          "definition": "每月含税费用",
+          "verified": true,
+          "appliesToPlan": true
+        },
+        {
+          "id": "B-arrival-days",
+          "optionId": "B",
+          "source": "quote-B",
+          "summary": "工具B 到账天数 2 天（自然日）",
+          "metric": "到账天数",
+          "value": 2,
+          "unit": "天",
+          "definition": "自然日",
+          "verified": true,
+          "appliesToPlan": true
+        }
+      ]
+    }
+  ],
+  "last": {
+    "nodes": [
+      null,
+      {
+        "decision": {
+          "questionVersion": 1,
+          "evidenceVersion": "5a6b965589d934e803e2a5769ecc5cf8c956f9cef74057e8c6605042777ea3cf",
+          "prompt": "工具A费用更低且更快",
+          "recommendation": "工具A",
+          "recommendedOptionId": "A",
+          "hint": "各优先级视角下首选方案一致，无须重复询问偏好",
+          "scope": "plan",
+          "allowFreeReply": true,
+          "allowCorrection": true,
+          "options": [
+            {
+              "id": "A",
+              "label": "工具A",
+              "note": "工具A",
+              "ranks": {
+                "monthly-fee": 1,
+                "arrival-days": 1
+              },
+              "metrics": {
+                "月费": 100,
+                "到账天数": 1
+              }
+            },
+            {
+              "id": "B",
+              "label": "工具B",
+              "note": "工具B",
+              "ranks": {
+                "monthly-fee": 2,
+                "arrival-days": 2
+              },
+              "metrics": {
+                "月费": 300,
+                "到账天数": 2
+              }
+            }
+          ],
+          "profiles": [
+            {
+              "id": "monthly-fee",
+              "label": "月费",
+              "winnerOptionId": "A"
+            },
+            {
+              "id": "arrival-days",
+              "label": "到账天数",
+              "winnerOptionId": "A"
+            }
+          ],
+          "basis": {
+            "summary": "工具A费用更低且更快",
+            "columns": [
+              "工具",
+              "月费",
+              "到账天数"
+            ],
+            "rows": [
+              [
+                "工具A",
+                "100",
+                "1"
+              ],
+              [
+                "工具B",
+                "300",
+                "2"
+              ]
+            ],
+            "sources": [
+              "quote-A",
+              "quote-A",
+              "quote-B",
+              "quote-B"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

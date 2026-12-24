@@ -1,0 +1,109 @@
+{
+  "source": "【模拟】本机生成 UTF-8 文件，Chrome 真实选件与操作。执行模型桩只从请求中的获准原文读取事实，检查模型桩返回字面依据。",
+  "requests": [
+    {
+      "text": "【模拟】仅根据所附活动资料写夜场入场说明，写明场馆和凭据。",
+      "meta": {
+        "requestId": "a3b16e9c-89cd-4b0c-80cd-aecf75483725",
+        "materials": [
+          {
+            "id": "m_690f30ca-7c76-4392-bde6-32c7cb7bf864",
+            "name": "【模拟】入场.txt",
+            "size": 88,
+            "kind": "text/plain",
+            "sha256": "0cb8e169713a366920dbd94e96d9f32f51dfee3fb1493b56161138aa4391e476",
+            "content": "﻿【模拟】夜场“照雪”在第七展厅，入场凭据为纸券云雀 6138。\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "【模拟】仅使用替换资料，不要读取入场资料。",
+      "meta": {
+        "planId": "f2bb5f9d-933f-4847-bd70-3436544db344",
+        "revision": 1,
+        "requestId": "2a3ab367-5821-4ab1-9294-0d83743536e0",
+        "materials": [
+          {
+            "id": "m_d5bf6290-15ff-4e79-a4ed-799045bbee58",
+            "name": "【模拟】替换.md",
+            "size": 84,
+            "kind": "text/markdown",
+            "sha256": "93d911925adbfbf66176df7c1d44ee59f4a3b4c521ae109b0a4dd9ea72c4c31a",
+            "content": "【模拟】夜场“山灯”在第三展厅，入场凭据为纸券白鹭 7249。\n"
+          }
+        ]
+      }
+    }
+  ],
+  "calls": [
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】夜场说明",
+        "goal": "【模拟】仅根据所附活动资料写夜场入场说明，写明场馆和凭据。",
+        "minutes": 3,
+        "success": "写清地点和凭据",
+        "mode": "delivery",
+        "limitation": "",
+        "nodes": [
+          {
+            "title": "写一份入场说明",
+            "instruction": "写一份入场说明",
+            "minutes": 1,
+            "depends": [],
+            "policy": "交付",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "deliverable",
+            "materialRefs": [
+              {
+                "id": "m_690f30ca-7c76-4392-bde6-32c7cb7bf864",
+                "sha256": "0cb8e169713a366920dbd94e96d9f32f51dfee3fb1493b56161138aa4391e476"
+              }
+            ]
+          }
+        ],
+        "hardConstraints": []
+      }
+    },
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】夜场说明",
+        "goal": "【模拟】仅根据所附活动资料写夜场入场说明，写明场馆和凭据。",
+        "minutes": 3,
+        "success": "写清地点和凭据",
+        "mode": "delivery",
+        "limitation": "",
+        "nodes": [
+          {
+            "title": "写一份入场说明",
+            "instruction": "写一份入场说明",
+            "minutes": 1,
+            "depends": [],
+            "policy": "交付",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "deliverable",
+            "materialRefs": [
+              {
+                "id": "m_d5bf6290-15ff-4e79-a4ed-799045bbee58",
+                "sha256": "93d911925adbfbf66176df7c1d44ee59f4a3b4c521ae109b0a4dd9ea72c4c31a"
+              }
+            ]
+          }
+        ],
+        "hardConstraints": []
+      }
+    }
+  ]
+}

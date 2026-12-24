@@ -1,0 +1,858 @@
+[
+  {
+    "case": "empty",
+    "source": "simulated_model_real_planner",
+    "draft": {
+      "id": "3cd73463-6798-4307-8f8b-7a08f08cf8fa",
+      "revision": 1,
+      "origin": "new",
+      "ruleVersion": "hive-v1",
+      "name": "【模拟】生成一页建议 empty",
+      "goal": "【模拟】生成一页建议 empty",
+      "success": "签收一页建议",
+      "minutes": 5,
+      "mode": "delivery",
+      "limitation": "",
+      "policies": [
+        "交付"
+      ],
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n1",
+          "title": "【模拟】一页建议",
+          "instruction": "生成可签收建议",
+          "minutes": 5,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "形成建议",
+          "gate": "预览签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ],
+      "budget": {
+        "tokens": 20000,
+        "activeMinutes": 30,
+        "usd": null
+      },
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [
+          "external_write",
+          "purchase"
+        ],
+        "scope": "simulation",
+        "externalActionsAllowed": false,
+        "requiresExplicitConfirmation": true,
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n1",
+          "title": "【模拟】一页建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [],
+      "planningCalls": 1,
+      "executionCount": 0,
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "sourceGoal": "【模拟】生成一页建议 empty",
+      "feedback": "",
+      "planningCall": {
+        "id": "361c2b6d-8122-4a22-acfd-830f82e79971",
+        "kind": "plan",
+        "tier": "medium",
+        "startedAt": "2026-12-23T07:16:21.578Z",
+        "inputHash": "c63326cd4fda81ddfb12511e0f2692bc576f30697fcf5525f3131e769b40fcab",
+        "model": "fixture-contract",
+        "session": null,
+        "usage": null,
+        "cost": null,
+        "finishedAt": "2026-12-23T07:16:21.578Z",
+        "outputHash": "ccf7f18a450ab1084fb238c4200dc9f7ab7d04b3bd3f6e8836b59bde26a8d202"
+      }
+    },
+    "toProgress": {
+      "id": "3cd73463-6798-4307-8f8b-7a08f08cf8fa",
+      "name": "【模拟】生成一页建议 empty",
+      "goal": "【模拟】生成一页建议 empty",
+      "success": "签收一页建议",
+      "mode": "delivery",
+      "draftId": "3cd73463-6798-4307-8f8b-7a08f08cf8fa",
+      "draftRevision": 1,
+      "origin": "new",
+      "ruleVersion": "hive-v1",
+      "budget": {
+        "tokens": 20000,
+        "activeMinutes": 30
+      },
+      "denyToolTags": [
+        "external_write",
+        "purchase"
+      ],
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [
+          "external_write",
+          "purchase"
+        ],
+        "scope": "simulation",
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n1",
+          "title": "【模拟】一页建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "planningCalls": 1,
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n1",
+          "title": "【模拟】一页建议",
+          "instruction": "生成可签收建议",
+          "minutes": 5,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "形成建议",
+          "gate": "预览签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ]
+    }
+  },
+  {
+    "case": "sized",
+    "source": "simulated_model_real_planner",
+    "draft": {
+      "id": "3eb7d638-6b01-4522-b4d5-ba3990fac076",
+      "revision": 1,
+      "origin": "new",
+      "ruleVersion": "hive-v1",
+      "name": "【模拟】生成一页建议 sized",
+      "goal": "【模拟】生成一页建议 sized",
+      "success": "签收一页建议",
+      "minutes": 5,
+      "mode": "delivery",
+      "limitation": "",
+      "policies": [
+        "交付"
+      ],
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n1",
+          "title": "【模拟】一页建议",
+          "instruction": "生成可签收建议",
+          "minutes": 5,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "形成建议",
+          "gate": "预览签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ],
+      "budget": {
+        "tokens": 20000,
+        "activeMinutes": 30,
+        "usd": null
+      },
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [
+          "external_write",
+          "purchase"
+        ],
+        "scope": "simulation",
+        "externalActionsAllowed": false,
+        "requiresExplicitConfirmation": true,
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n1",
+          "title": "【模拟】一页建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [
+        {
+          "id": "m1",
+          "name": "【模拟】报价单.csv",
+          "size": 4200,
+          "kind": "text/csv",
+          "content": "SYNTHETIC_INLINE_ONLY",
+          "source": "fixture:m1",
+          "verified": true
+        }
+      ],
+      "planningCalls": 1,
+      "executionCount": 0,
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "sourceGoal": "【模拟】生成一页建议 sized",
+      "feedback": "",
+      "planningCall": {
+        "id": "9fdbdefe-5a2e-449b-ab87-92aab8609267",
+        "kind": "plan",
+        "tier": "medium",
+        "startedAt": "2026-12-23T07:16:21.583Z",
+        "inputHash": "5b2b1c4e9763559a8fa776d66258b4aac1462ac52b37b6e9eccfc71bb79cf4a5",
+        "model": "fixture-contract",
+        "session": null,
+        "usage": null,
+        "cost": null,
+        "finishedAt": "2026-12-23T07:16:21.583Z",
+        "outputHash": "a43f945261dea469f498ae2be9d5dddf2abd73f5fad497a6c05fe4140fce56a6"
+      }
+    },
+    "toProgress": {
+      "id": "3eb7d638-6b01-4522-b4d5-ba3990fac076",
+      "name": "【模拟】生成一页建议 sized",
+      "goal": "【模拟】生成一页建议 sized",
+      "success": "签收一页建议",
+      "mode": "delivery",
+      "draftId": "3eb7d638-6b01-4522-b4d5-ba3990fac076",
+      "draftRevision": 1,
+      "origin": "new",
+      "ruleVersion": "hive-v1",
+      "budget": {
+        "tokens": 20000,
+        "activeMinutes": 30
+      },
+      "denyToolTags": [
+        "external_write",
+        "purchase"
+      ],
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [
+          "external_write",
+          "purchase"
+        ],
+        "scope": "simulation",
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n1",
+          "title": "【模拟】一页建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [
+        {
+          "id": "m1",
+          "name": "【模拟】报价单.csv",
+          "size": "4200",
+          "kind": "text/csv",
+          "content": "SYNTHETIC_INLINE_ONLY",
+          "source": "fixture:m1",
+          "verified": true
+        }
+      ],
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "planningCalls": 1,
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n1",
+          "title": "【模拟】一页建议",
+          "instruction": "生成可签收建议",
+          "minutes": 5,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "形成建议",
+          "gate": "预览签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ]
+    }
+  },
+  {
+    "case": "prior",
+    "source": "simulated_model_real_planner",
+    "draft": {
+      "id": "418ec265-3f40-4ea6-9cbe-8865d9035b0d",
+      "revision": 1,
+      "origin": "new",
+      "ruleVersion": "hive-v1",
+      "priorDecisions": [
+        {
+          "nodeId": "n3",
+          "question": "【模拟】优先考虑什么",
+          "answer": "优先节省费用",
+          "scope": "plan",
+          "status": "needs_review"
+        }
+      ],
+      "name": "【模拟】生成一页建议 prior",
+      "goal": "【模拟】生成一页建议 prior",
+      "success": "签收一页建议",
+      "minutes": 5,
+      "mode": "delivery",
+      "limitation": "",
+      "policies": [
+        "交付"
+      ],
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n1",
+          "title": "【模拟】一页建议",
+          "instruction": "生成可签收建议",
+          "minutes": 5,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "形成建议",
+          "gate": "预览签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ],
+      "budget": {
+        "tokens": 20000,
+        "activeMinutes": 30,
+        "usd": null
+      },
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [
+          "external_write",
+          "purchase"
+        ],
+        "scope": "simulation",
+        "externalActionsAllowed": false,
+        "requiresExplicitConfirmation": true,
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n1",
+          "title": "【模拟】一页建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [],
+      "planningCalls": 2,
+      "executionCount": 0,
+      "validation": {
+        "status": "repaired",
+        "repairCount": 1,
+        "message": "已自动补齐节点用途并通过校验，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "sourceGoal": "【模拟】生成一页建议 prior",
+      "feedback": "",
+      "planningCall": {
+        "id": "0880612c-3919-440b-bd83-923d23c09881",
+        "kind": "plan",
+        "tier": "medium",
+        "startedAt": "2026-12-23T07:16:21.587Z",
+        "inputHash": "8d7a2cf35b34b6ba3178f0472230edb8f89251a3003bff3f8eca7cf5684f2db8",
+        "model": "fixture-contract",
+        "session": null,
+        "usage": null,
+        "cost": null,
+        "finishedAt": "2026-12-23T07:16:21.587Z",
+        "outputHash": "8e60e21e3134dd6b2712fc58e6c3aa5c1bedc89bbfeff73f5a8ca33e176166b4"
+      },
+      "repairCall": {
+        "id": "9e4dc034-b40d-4cc1-8f3a-af0d71e8c6d3",
+        "kind": "repair",
+        "tier": "medium",
+        "startedAt": "2026-12-23T07:16:21.587Z",
+        "inputHash": "692732267206cf756217f678581f6dfa104b48026cb37ee58e56a5381984af65",
+        "model": "fixture-contract",
+        "session": null,
+        "usage": null,
+        "cost": null,
+        "finishedAt": "2026-12-23T07:16:21.587Z",
+        "outputHash": "6d746df2a328c3805cdf2ea4759be6a8f20da44e4fae1d1b499aa06c82807aaa"
+      }
+    },
+    "toProgress": {
+      "id": "418ec265-3f40-4ea6-9cbe-8865d9035b0d",
+      "name": "【模拟】生成一页建议 prior",
+      "goal": "【模拟】生成一页建议 prior",
+      "success": "签收一页建议",
+      "mode": "delivery",
+      "draftId": "418ec265-3f40-4ea6-9cbe-8865d9035b0d",
+      "draftRevision": 1,
+      "origin": "new",
+      "ruleVersion": "hive-v1",
+      "fromSummary": {
+        "materials": [],
+        "decisions": [
+          {
+            "nodeId": "n3",
+            "answer": "优先节省费用",
+            "status": "needs_review"
+          }
+        ],
+        "priorDecisions": [
+          {
+            "nodeId": "n3",
+            "question": "【模拟】优先考虑什么",
+            "answer": "优先节省费用",
+            "scope": "plan",
+            "status": "needs_review"
+          }
+        ],
+        "inheritedApproval": false
+      },
+      "priorDecisions": [
+        {
+          "nodeId": "n3",
+          "question": "【模拟】优先考虑什么",
+          "answer": "优先节省费用",
+          "scope": "plan",
+          "status": "needs_review"
+        }
+      ],
+      "budget": {
+        "tokens": 20000,
+        "activeMinutes": 30
+      },
+      "denyToolTags": [
+        "external_write",
+        "purchase"
+      ],
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [
+          "external_write",
+          "purchase"
+        ],
+        "scope": "simulation",
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n1",
+          "title": "【模拟】一页建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "validation": {
+        "status": "repaired",
+        "repairCount": 1,
+        "message": "已自动补齐节点用途并通过校验，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "planningCalls": 2,
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n1",
+          "title": "【模拟】一页建议",
+          "instruction": "生成可签收建议",
+          "minutes": 5,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "形成建议",
+          "gate": "预览签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ]
+    }
+  },
+  {
+    "case": "replan-cleared",
+    "source": "simulated_model_real_planner",
+    "draft": {
+      "id": "0ef7ef77-5079-4174-ad54-9b3e01cee7c0",
+      "revision": 1,
+      "origin": "replan",
+      "ruleVersion": "hive-v1",
+      "fromPlanId": "mock-source",
+      "fromRevision": 7,
+      "fromSummary": {
+        "planId": "mock-source",
+        "revision": 7,
+        "materials": [
+          {
+            "id": "m1",
+            "name": "【模拟】报价单.csv",
+            "size": 4200,
+            "kind": "text/csv",
+            "source": "fixture:m1",
+            "verified": true
+          }
+        ],
+        "priorDecisions": [
+          {
+            "nodeId": "n3",
+            "question": "【模拟】优先考虑什么",
+            "answer": "优先节省费用",
+            "scope": "plan",
+            "status": "needs_review",
+            "sourcePlanId": "mock-source"
+          }
+        ],
+        "decisions": [
+          {
+            "nodeId": "n3",
+            "answer": "优先节省费用",
+            "status": "needs_review"
+          }
+        ],
+        "inheritedApproval": false
+      },
+      "priorDecisions": [
+        {
+          "nodeId": "n3",
+          "question": "【模拟】优先考虑什么",
+          "answer": "优先节省费用",
+          "scope": "plan",
+          "status": "needs_review",
+          "sourcePlanId": "mock-source"
+        }
+      ],
+      "name": "【模拟】生成一页建议 replan-cleared",
+      "goal": "【模拟】生成一页建议 replan-cleared",
+      "success": "签收一页建议",
+      "minutes": 5,
+      "mode": "delivery",
+      "limitation": "",
+      "policies": [
+        "交付"
+      ],
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n1",
+          "title": "【模拟】一页建议",
+          "instruction": "生成可签收建议",
+          "minutes": 5,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "形成建议",
+          "gate": "预览签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ],
+      "budget": {
+        "tokens": 20000,
+        "activeMinutes": 30,
+        "usd": null
+      },
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [
+          "external_write",
+          "purchase"
+        ],
+        "scope": "simulation",
+        "externalActionsAllowed": false,
+        "requiresExplicitConfirmation": true,
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n1",
+          "title": "【模拟】一页建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "materials": [],
+      "planningCalls": 1,
+      "executionCount": 0,
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "sourceGoal": "【模拟】生成一页建议 replan-cleared",
+      "feedback": "",
+      "planningCall": {
+        "id": "c22ae645-61b4-4ac8-8599-707b5541fbdc",
+        "kind": "plan",
+        "tier": "medium",
+        "startedAt": "2026-12-23T07:16:21.590Z",
+        "inputHash": "2c07f2acff1eebcaa074b3308e760f1bc4084216c5b9b75e70ec5b49d6b070ab",
+        "model": "fixture-contract",
+        "session": null,
+        "usage": null,
+        "cost": null,
+        "finishedAt": "2026-12-23T07:16:21.590Z",
+        "outputHash": "f124c1d07375c4801f1cc28684836e628a4b2d75daaa66eeb9e1a5d00b9f0002"
+      }
+    },
+    "toProgress": {
+      "id": "0ef7ef77-5079-4174-ad54-9b3e01cee7c0",
+      "name": "【模拟】生成一页建议 replan-cleared",
+      "goal": "【模拟】生成一页建议 replan-cleared",
+      "success": "签收一页建议",
+      "mode": "delivery",
+      "draftId": "0ef7ef77-5079-4174-ad54-9b3e01cee7c0",
+      "draftRevision": 1,
+      "origin": "replan",
+      "ruleVersion": "hive-v1",
+      "fromPlanId": "mock-source",
+      "fromRevision": 7,
+      "fromSummary": {
+        "planId": "mock-source",
+        "revision": 7,
+        "materials": [
+          {
+            "id": "m1",
+            "name": "【模拟】报价单.csv",
+            "size": "4200",
+            "kind": "text/csv",
+            "source": "fixture:m1",
+            "verified": true
+          }
+        ],
+        "decisions": [
+          {
+            "nodeId": "n3",
+            "answer": "优先节省费用",
+            "status": "needs_review"
+          }
+        ],
+        "priorDecisions": [
+          {
+            "nodeId": "n3",
+            "question": "【模拟】优先考虑什么",
+            "answer": "优先节省费用",
+            "scope": "plan",
+            "status": "needs_review",
+            "sourcePlanId": "mock-source"
+          }
+        ],
+        "inheritedApproval": false
+      },
+      "priorDecisions": [
+        {
+          "nodeId": "n3",
+          "question": "【模拟】优先考虑什么",
+          "answer": "优先节省费用",
+          "scope": "plan",
+          "status": "needs_review",
+          "sourcePlanId": "mock-source"
+        }
+      ],
+      "budget": {
+        "tokens": 20000,
+        "activeMinutes": 30
+      },
+      "denyToolTags": [
+        "external_write",
+        "purchase"
+      ],
+      "authorization": {
+        "capabilities": [
+          "ai.compose",
+          "human.choose",
+          "human.signoff",
+          "verify.review"
+        ],
+        "denyToolTags": [
+          "external_write",
+          "purchase"
+        ],
+        "scope": "simulation",
+        "allowExternalActions": false,
+        "allowPurchase": false
+      },
+      "deliverables": [
+        {
+          "nodeId": "n1",
+          "title": "【模拟】一页建议",
+          "purpose": "deliverable",
+          "kind": "ai",
+          "capability": "ai.compose"
+        }
+      ],
+      "validation": {
+        "status": "valid",
+        "repairCount": 0,
+        "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+        "question": null,
+        "choices": [],
+        "missing": [],
+        "canConfirm": true
+      },
+      "planningCalls": 1,
+      "nodes": [
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "reusable": false,
+          "id": "n1",
+          "title": "【模拟】一页建议",
+          "instruction": "生成可签收建议",
+          "minutes": 5,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "形成建议",
+          "gate": "预览签收",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "description": "【模拟】Hive 第二轮/第三轮 4 份只读历史归档 SQLite 副本与原文 SHA-256 指纹清单（测试仅复制至临时目录重放，禁止改写原件）",
+  "samples": [
+    {
+      "id": "r2-mixed",
+      "round": "R2",
+      "name": "【模拟】R2无用途旁支",
+      "file": "r2-mixed.db",
+      "originalRel": "tmp/fc8b9612-b8d3-4a71-b8a7-383877558ee7.db",
+      "sha256": "145db4eed86c01820052e837e4d0ea7c681cc3560119b2b09c164922601dbf59",
+      "expectedCount": 13,
+      "expectedStage": "signed",
+      "expectedSigned": 1
+    },
+    {
+      "id": "r2-only",
+      "round": "R2",
+      "name": "【模拟】R2无用途仅参考",
+      "file": "r2-only.db",
+      "originalRel": "tmp/fa776af4-c432-43b1-911d-e63414c68a82.db",
+      "sha256": "7f7db07a1370a7631481dfc2d0b8a1516f119b36bc29d78fc36a82c10a4d028a",
+      "expectedCount": 7,
+      "expectedStage": "draft",
+      "expectedSigned": 0
+    },
+    {
+      "id": "r3-mixed",
+      "round": "R3",
+      "name": "【模拟】R3无用途旁支",
+      "file": "r3-mixed.db",
+      "originalRel": "tmp/62cc90b7-35cd-4382-ad21-5d05792a998d.db",
+      "sha256": "b00448aaa3266118509b630e21e30a81a57b10994de499cf82525fc79f164856",
+      "expectedCount": 13,
+      "expectedError": "PREVIEW_MISMATCH"
+    },
+    {
+      "id": "r3-only",
+      "round": "R3",
+      "name": "【模拟】R3无用途仅参考",
+      "file": "r3-only.db",
+      "originalRel": "tmp/2158d548-0417-4395-80de-a94354ba88de.db",
+      "sha256": "260966bd5b9568c0f90135d47b8a2932325e8206cf1d1953f4008b6e5374117f",
+      "expectedCount": 7,
+      "expectedError": "STALE_CARD"
+    }
+  ]
+}

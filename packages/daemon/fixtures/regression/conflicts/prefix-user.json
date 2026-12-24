@@ -1,0 +1,249 @@
+{
+  "prefix": [
+    {
+      "id": "01MAEJHJGKP5HQEV5KT5SPRJV4",
+      "requestId": "492596ad-5a5b-424e-90f2-0c246d376f64",
+      "at": "2026-12-22T09:50:25.811Z",
+      "workspaceId": "mock",
+      "deviceId": "test",
+      "planId": "e254bce5-bf7f-4963-abfd-c2de7ef49c00",
+      "actor": "chief",
+      "command": {
+        "type": "create",
+        "plan": {
+          "id": "e254bce5-bf7f-4963-abfd-c2de7ef49c00",
+          "name": "【模拟】反馈稿",
+          "goal": "邀请",
+          "success": "本人核实",
+          "mode": "delivery",
+          "nodes": [
+            {
+              "kind": "ai",
+              "executor": "ai",
+              "id": "n1",
+              "title": "【模拟】反馈稿0",
+              "instruction": "写邀请与议程",
+              "minutes": 1,
+              "capability": "ai.compose",
+              "type": "ai",
+              "policy": "反馈",
+              "why": "整理反馈",
+              "gate": "检查内容",
+              "dependsOn": [],
+              "choices": [],
+              "seconds": 0,
+              "modelTier": "cheap",
+              "status": "planned"
+            },
+            {
+              "kind": "user",
+              "executor": "user",
+              "id": "n2",
+              "title": "【模拟】反馈稿1",
+              "instruction": "写邀请与议程",
+              "minutes": 1,
+              "capability": "human.choose",
+              "type": "decision",
+              "policy": "反馈",
+              "why": "整理反馈",
+              "gate": "检查内容",
+              "dependsOn": [
+                "n1"
+              ],
+              "choices": [],
+              "seconds": 0,
+              "modelTier": "cheap",
+              "status": "planned"
+            }
+          ]
+        }
+      },
+      "revision": 1,
+      "tools": [
+        {
+          "id": "verify.review",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "01MAEJHJGM18VW3NV487NDD8H1",
+      "requestId": "7eb024b5-de60-491a-9b0b-53a0e30c4c7c",
+      "at": "2026-12-22T09:50:25.812Z",
+      "workspaceId": "mock",
+      "deviceId": "test",
+      "planId": "e254bce5-bf7f-4963-abfd-c2de7ef49c00",
+      "actor": "user",
+      "command": {
+        "type": "decide",
+        "approve": true,
+        "version": 1,
+        "cardId": "e254bce5-bf7f-4963-abfd-c2de7ef49c00:1"
+      },
+      "revision": 2
+    },
+    {
+      "id": "01MAEJHJGM6T6446N5N5DZ8P7S",
+      "requestId": "af4baff7-501e-4ba5-b293-f2ff845ca169",
+      "at": "2026-12-22T09:50:25.812Z",
+      "workspaceId": "mock",
+      "deviceId": "test",
+      "planId": "e254bce5-bf7f-4963-abfd-c2de7ef49c00",
+      "actor": "system",
+      "command": {
+        "type": "dispatch",
+        "nodeId": "n1",
+        "revision": 2
+      },
+      "revision": 3
+    },
+    {
+      "id": "01MAEJHJGMJ3GHQW6GXZ8ZDCXE",
+      "requestId": "9115d80c-d4aa-46c6-b9a0-eea26675bb01",
+      "at": "2026-12-22T09:50:25.812Z",
+      "workspaceId": "mock",
+      "deviceId": "test",
+      "planId": "e254bce5-bf7f-4963-abfd-c2de7ef49c00",
+      "actor": "worker",
+      "command": {
+        "type": "submit",
+        "nodeId": "n1",
+        "runId": "01MAEJHJGM6T6446N5N5DZ8P7S",
+        "result": {
+          "summary": "【模拟】稿",
+          "artifacts": [
+            {
+              "path": "稿.txt",
+              "sha256": "71c735bbb424aeae2630f4a05b103c15c3201ebc574ebc4d2480456606858f1c"
+            }
+          ]
+        }
+      },
+      "revision": 4
+    },
+    {
+      "id": "01MAEJHJGMVK6GG1MZ51627VSQ",
+      "requestId": "baf48342-aa4d-4e25-a186-ec687a93d5c9",
+      "at": "2026-12-22T09:50:25.812Z",
+      "workspaceId": "mock",
+      "deviceId": "test",
+      "planId": "e254bce5-bf7f-4963-abfd-c2de7ef49c00",
+      "actor": "system",
+      "command": {
+        "type": "verify",
+        "nodeId": "n1",
+        "runId": "01MAEJHJGM6T6446N5N5DZ8P7S",
+        "ok": true,
+        "reason": "核实"
+      },
+      "revision": 5
+    },
+    {
+      "id": "01MAEJHJGNXV753HTESPQV5PZG",
+      "requestId": "d865418b-1e6c-49e4-85e1-a78722ef3735",
+      "at": "2026-12-22T09:50:25.813Z",
+      "workspaceId": "mock",
+      "deviceId": "test",
+      "planId": "e254bce5-bf7f-4963-abfd-c2de7ef49c00",
+      "actor": "user",
+      "command": {
+        "type": "done",
+        "nodeId": "n2",
+        "version": 1,
+        "note": "【模拟】本人"
+      },
+      "revision": 6
+    }
+  ],
+  "redraft": {
+    "id": "01MAEJHJGPDRRPYSHTS6A0XCWQ",
+    "requestId": "7df38971-1ad6-4c0f-8f72-b0ca63aab403",
+    "at": "2026-12-22T09:50:25.814Z",
+    "workspaceId": "mock",
+    "deviceId": "test",
+    "planId": "e254bce5-bf7f-4963-abfd-c2de7ef49c00",
+    "actor": "chief",
+    "command": {
+      "type": "redraft",
+      "plan": {
+        "id": "e254bce5-bf7f-4963-abfd-c2de7ef49c00",
+        "name": "【模拟】反馈稿",
+        "goal": "邀请",
+        "success": "本人核实",
+        "mode": "delivery",
+        "nodes": [
+          {
+            "kind": "ai",
+            "executor": "ai",
+            "id": "n1",
+            "title": "【模拟】反馈稿0",
+            "instruction": "写邀请与议程",
+            "minutes": 1,
+            "capability": "ai.compose",
+            "type": "ai",
+            "policy": "反馈",
+            "why": "整理反馈",
+            "gate": "检查内容",
+            "dependsOn": [],
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "status": "planned"
+          },
+          {
+            "kind": "user",
+            "executor": "user",
+            "id": "n2",
+            "title": "【模拟】反馈稿1",
+            "instruction": "写邀请与议程",
+            "minutes": 1,
+            "capability": "human.choose",
+            "type": "decision",
+            "policy": "反馈",
+            "why": "整理反馈",
+            "gate": "检查内容",
+            "dependsOn": [
+              "n1"
+            ],
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "status": "planned"
+          }
+        ]
+      }
+    },
+    "revision": 7,
+    "tools": [
+      {
+        "id": "verify.review",
+        "tags": []
+      }
+    ]
+  },
+  "syntheticSign": {
+    "id": "60aea926-115b-435b-9640-9b4e8ccd737d",
+    "requestId": "ee9729f7-1552-4ccd-9b7a-6b3a4960de3b",
+    "at": "2026-12-22T09:50:25.814Z",
+    "workspaceId": "mock",
+    "deviceId": "test",
+    "planId": "e254bce5-bf7f-4963-abfd-c2de7ef49c00",
+    "actor": "user",
+    "command": {
+      "type": "decide",
+      "approve": true,
+      "cardId": "e254bce5-bf7f-4963-abfd-c2de7ef49c00:2",
+      "version": 2,
+      "previewed": [
+        {
+          "nodeId": "n1",
+          "runId": "01MAEJHJGM6T6446N5N5DZ8P7S",
+          "version": 1,
+          "path": "稿.txt",
+          "sha256": "71c735bbb424aeae2630f4a05b103c15c3201ebc574ebc4d2480456606858f1c"
+        }
+      ]
+    },
+    "revision": 7
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "goal": "【模拟】以《必须在今天或明天》为题写一首诗",
+  "materials": [],
+  "calls": [
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】以《必须在今天或明天》为题写一首诗",
+        "goal": "【模拟】以《必须在今天或明天》为题写一首诗",
+        "minutes": 3,
+        "success": "交付符合原要求的文本",
+        "mode": "delivery",
+        "limitation": "",
+        "nodes": [
+          {
+            "title": "以《必须在今天或明天》为题写一首诗",
+            "instruction": "以《必须在今天或明天》为题写一首诗",
+            "minutes": 1,
+            "depends": [],
+            "policy": "交付",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "deliverable"
+          }
+        ],
+        "hardConstraints": []
+      }
+    }
+  ],
+  "issues": [
+    "确认被拒"
+  ]
+}

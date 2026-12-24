@@ -1,0 +1,494 @@
+[
+  {
+    "name": "original-open",
+    "bundle": {
+      "planId": "mock-original",
+      "nodeId": "n2",
+      "evidenceVersion": "v1",
+      "goal": "【模拟】比较三家报价，月费和到账分别越少越好",
+      "options": [
+        {
+          "id": "A",
+          "label": "工具A"
+        },
+        {
+          "id": "B",
+          "label": "工具B"
+        },
+        {
+          "id": "C",
+          "label": "工具C"
+        }
+      ],
+      "priorities": [
+        {
+          "id": "price",
+          "label": "月费",
+          "description": "按元从低到高，越低越好"
+        },
+        {
+          "id": "time",
+          "label": "到账天数",
+          "description": "按自然日比较，越短越好"
+        }
+      ],
+      "knownPreferences": [],
+      "hardConstraints": [],
+      "evidence": [
+        {
+          "id": "A-price",
+          "optionId": "A",
+          "source": "quote-A",
+          "metric": "月费",
+          "value": 100,
+          "unit": "元",
+          "definition": "每月含税费用",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具A 月费 100 元（每月含税费用）"
+        },
+        {
+          "id": "A-time",
+          "optionId": "A",
+          "source": "quote-A",
+          "metric": "到账天数",
+          "value": 1,
+          "unit": "天",
+          "definition": "自然日",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具A 到账天数 1 天（自然日）"
+        },
+        {
+          "id": "B-price",
+          "optionId": "B",
+          "source": "quote-B",
+          "metric": "月费",
+          "value": 300,
+          "unit": "元",
+          "definition": "每月含税费用",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具B 月费 300 元（每月含税费用）"
+        },
+        {
+          "id": "B-time",
+          "optionId": "B",
+          "source": "quote-B",
+          "metric": "到账天数",
+          "value": 0,
+          "unit": "天",
+          "definition": "自然日",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具B 到账天数 0 天（自然日）"
+        },
+        {
+          "id": "C-price",
+          "optionId": "C",
+          "source": "quote-C",
+          "metric": "月费",
+          "value": 400,
+          "unit": "元",
+          "definition": "每月含税费用",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具C 月费 400 元（每月含税费用）"
+        },
+        {
+          "id": "C-time",
+          "optionId": "C",
+          "source": "quote-C",
+          "metric": "到账天数",
+          "value": 2,
+          "unit": "天",
+          "definition": "自然日",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具C 到账天数 2 天（自然日）"
+        }
+      ]
+    },
+    "modelResponse": {
+      "evidenceComparable": true,
+      "missingEvidence": [],
+      "conflicts": [],
+      "usedPreferences": [],
+      "usedHardConstraints": [],
+      "excludedOptions": [],
+      "preferenceComparisons": [
+        {
+          "priorityId": "price",
+          "topOptionId": "A",
+          "ranking": [
+            "A",
+            "B",
+            "C"
+          ],
+          "reason": "依据同口径原价和时限排序"
+        },
+        {
+          "priorityId": "time",
+          "topOptionId": "B",
+          "ranking": [
+            "B",
+            "A",
+            "C"
+          ],
+          "reason": "依据同口径原价和时限排序"
+        }
+      ],
+      "recommendedOptionId": "A",
+      "conditionalConclusion": "",
+      "nodeAssessments": [],
+      "basis": {
+        "summary": "【模拟】按逐项报价比较",
+        "columns": [
+          "工具",
+          "月费",
+          "到账天数"
+        ],
+        "sourceIds": [
+          "A-price",
+          "A-time",
+          "B-price",
+          "B-time",
+          "C-price",
+          "C-time"
+        ],
+        "rows": [
+          [
+            "工具A",
+            "100",
+            "1"
+          ],
+          [
+            "工具B",
+            "300",
+            "0"
+          ],
+          [
+            "工具C",
+            "400",
+            "2"
+          ]
+        ]
+      },
+      "tradeoffQuestion": {
+        "prompt": "费用优先还是到账优先？",
+        "recommendation": "",
+        "hint": "只影响本计划",
+        "options": [
+          {
+            "id": "A",
+            "label": "工具A",
+            "tradeoff": "工具A"
+          },
+          {
+            "id": "B",
+            "label": "工具B",
+            "tradeoff": "工具B"
+          },
+          {
+            "id": "C",
+            "label": "工具C",
+            "tradeoff": "工具C"
+          }
+        ]
+      },
+      "withdrawalReason": "【模拟】A 提速且月费仍较低"
+    }
+  },
+  {
+    "name": "Q08-changed",
+    "bundle": {
+      "planId": "mock-original",
+      "nodeId": "n2",
+      "evidenceVersion": "v2",
+      "goal": "【模拟】比较三家报价，月费和到账分别越少越好",
+      "options": [
+        {
+          "id": "A",
+          "label": "工具A"
+        },
+        {
+          "id": "B",
+          "label": "工具B"
+        },
+        {
+          "id": "C",
+          "label": "工具C"
+        }
+      ],
+      "priorities": [
+        {
+          "id": "price",
+          "label": "月费",
+          "description": "按元从低到高，越低越好"
+        },
+        {
+          "id": "time",
+          "label": "到账天数",
+          "description": "按自然日比较，越短越好"
+        }
+      ],
+      "knownPreferences": [],
+      "hardConstraints": [],
+      "evidence": [
+        {
+          "id": "A-price",
+          "optionId": "A",
+          "source": "quote-A",
+          "metric": "月费",
+          "value": 100,
+          "unit": "元",
+          "definition": "每月含税费用",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具A 月费 100 元（每月含税费用）"
+        },
+        {
+          "id": "A-time",
+          "optionId": "A",
+          "source": "quote-A",
+          "metric": "到账天数",
+          "value": 0,
+          "unit": "天",
+          "definition": "自然日",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具A 到账天数 0 天（自然日）"
+        },
+        {
+          "id": "B-price",
+          "optionId": "B",
+          "source": "quote-B",
+          "metric": "月费",
+          "value": 300,
+          "unit": "元",
+          "definition": "每月含税费用",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具B 月费 300 元（每月含税费用）"
+        },
+        {
+          "id": "B-time",
+          "optionId": "B",
+          "source": "quote-B",
+          "metric": "到账天数",
+          "value": 0,
+          "unit": "天",
+          "definition": "自然日",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具B 到账天数 0 天（自然日）"
+        },
+        {
+          "id": "C-price",
+          "optionId": "C",
+          "source": "quote-C",
+          "metric": "月费",
+          "value": 400,
+          "unit": "元",
+          "definition": "每月含税费用",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具C 月费 400 元（每月含税费用）"
+        },
+        {
+          "id": "C-time",
+          "optionId": "C",
+          "source": "quote-C",
+          "metric": "到账天数",
+          "value": 2,
+          "unit": "天",
+          "definition": "自然日",
+          "verified": true,
+          "appliesToPlan": true,
+          "summary": "工具C 到账天数 2 天（自然日）"
+        }
+      ],
+      "previousQuestion": {
+        "status": "open",
+        "questionVersion": 1,
+        "evidenceVersion": "v1",
+        "prompt": "费用优先还是到账优先？",
+        "evidence": [
+          {
+            "id": "A-price",
+            "optionId": "A",
+            "source": "quote-A",
+            "metric": "月费",
+            "value": 100,
+            "unit": "元",
+            "definition": "每月含税费用",
+            "verified": true,
+            "appliesToPlan": true,
+            "summary": "工具A 月费 100 元（每月含税费用）"
+          },
+          {
+            "id": "A-time",
+            "optionId": "A",
+            "source": "quote-A",
+            "metric": "到账天数",
+            "value": 1,
+            "unit": "天",
+            "definition": "自然日",
+            "verified": true,
+            "appliesToPlan": true,
+            "summary": "工具A 到账天数 1 天（自然日）"
+          },
+          {
+            "id": "B-price",
+            "optionId": "B",
+            "source": "quote-B",
+            "metric": "月费",
+            "value": 300,
+            "unit": "元",
+            "definition": "每月含税费用",
+            "verified": true,
+            "appliesToPlan": true,
+            "summary": "工具B 月费 300 元（每月含税费用）"
+          },
+          {
+            "id": "B-time",
+            "optionId": "B",
+            "source": "quote-B",
+            "metric": "到账天数",
+            "value": 0,
+            "unit": "天",
+            "definition": "自然日",
+            "verified": true,
+            "appliesToPlan": true,
+            "summary": "工具B 到账天数 0 天（自然日）"
+          },
+          {
+            "id": "C-price",
+            "optionId": "C",
+            "source": "quote-C",
+            "metric": "月费",
+            "value": 400,
+            "unit": "元",
+            "definition": "每月含税费用",
+            "verified": true,
+            "appliesToPlan": true,
+            "summary": "工具C 月费 400 元（每月含税费用）"
+          },
+          {
+            "id": "C-time",
+            "optionId": "C",
+            "source": "quote-C",
+            "metric": "到账天数",
+            "value": 2,
+            "unit": "天",
+            "definition": "自然日",
+            "verified": true,
+            "appliesToPlan": true,
+            "summary": "工具C 到账天数 2 天（自然日）"
+          }
+        ],
+        "priorities": [
+          {
+            "id": "price",
+            "label": "月费",
+            "description": "按元从低到高，越低越好"
+          },
+          {
+            "id": "time",
+            "label": "到账天数",
+            "description": "按自然日比较，越短越好"
+          }
+        ]
+      }
+    },
+    "modelResponse": {
+      "evidenceComparable": true,
+      "missingEvidence": [],
+      "conflicts": [],
+      "usedPreferences": [],
+      "usedHardConstraints": [],
+      "excludedOptions": [],
+      "preferenceComparisons": [
+        {
+          "priorityId": "price",
+          "topOptionId": "A",
+          "ranking": [
+            "A",
+            "B",
+            "C"
+          ],
+          "reason": "依据同口径原价和时限排序"
+        },
+        {
+          "priorityId": "time",
+          "topOptionId": "A",
+          "ranking": [
+            "A",
+            "B",
+            "C"
+          ],
+          "reason": "依据同口径原价和时限排序"
+        }
+      ],
+      "recommendedOptionId": "A",
+      "conditionalConclusion": "",
+      "nodeAssessments": [],
+      "basis": {
+        "summary": "【模拟】按逐项报价比较",
+        "columns": [
+          "工具",
+          "月费",
+          "到账天数"
+        ],
+        "sourceIds": [
+          "A-price",
+          "A-time",
+          "B-price",
+          "B-time",
+          "C-price",
+          "C-time"
+        ],
+        "rows": [
+          [
+            "工具A",
+            "100",
+            "0"
+          ],
+          [
+            "工具B",
+            "300",
+            "0"
+          ],
+          [
+            "工具C",
+            "400",
+            "2"
+          ]
+        ]
+      },
+      "tradeoffQuestion": {
+        "prompt": "费用优先还是到账优先？",
+        "recommendation": "",
+        "hint": "只影响本计划",
+        "options": [
+          {
+            "id": "A",
+            "label": "工具A",
+            "tradeoff": "工具A"
+          },
+          {
+            "id": "B",
+            "label": "工具B",
+            "tradeoff": "工具B"
+          },
+          {
+            "id": "C",
+            "label": "工具C",
+            "tradeoff": "工具C"
+          }
+        ]
+      },
+      "withdrawalReason": "【模拟】A 提速且月费仍较低"
+    }
+  }
+]

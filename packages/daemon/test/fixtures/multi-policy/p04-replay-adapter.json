@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "name": "【模拟】六周个人资料整理 P04 事件复现",
+  "kinds": {
+    "inventory": {"kind": "user", "executor": "user"},
+    "aborted": {"kind": "tool", "executor": "script", "toolId": "mock.import"},
+    "restore": {"kind": "ai", "executor": "ai"},
+    "index": {"kind": "ai", "executor": "ai"},
+    "sample": {"kind": "tool", "executor": "script", "toolId": "mock.check-links"},
+    "format": {"kind": "ai", "executor": "ai"},
+    "review": {"kind": "decision", "executor": "user"},
+    "paused": {"kind": "user", "executor": "user"},
+    "future": {"kind": "observation", "executor": "user", "seconds": 60}
+  },
+  "tools": [
+    {"id": "mock.import", "tags": ["simulation"]},
+    {"id": "mock.check-links", "tags": ["simulation"]}
+  ],
+  "wait": {
+    "nodeId": "index",
+    "reason": "【模拟】索引初稿已准备，等待外部校对，释放席位"
+  }
+}

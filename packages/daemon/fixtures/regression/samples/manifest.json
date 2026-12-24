@@ -1,0 +1,73 @@
+{
+  "description": "【模拟】Hive 第二轮/第三轮 4 份历史 SQLite 样本原文指纹清单（只读存档，重放仅操作临时副本）",
+  "sourceDir": "/tmp/hive-r3-offline.xinpgcgY/tmp",
+  "original61Tests": {
+    "file": "../original-61/progress.test.ts.orig",
+    "sha256": "6d94c00826c4e5a7beb9d1efc0b644c8b4d5bc9b3c9a78cab7e4680ff3930220",
+    "expectedTests": 61
+  },
+  "conflicts": [
+    {
+      "name": "【模拟】无用途反馈稿接本人操作（R2重拟 vs R3签收）",
+      "file": "../conflicts/prefix-user.json",
+      "sha256": "50f72832bfde90608a2eb9872b191f8b375c12a3b59148899961394e321d1ca1",
+      "r2Expected": "redraft",
+      "r3Expected": "active_signoff_n1"
+    },
+    {
+      "name": "【模拟】无用途反馈稿接本人决策（R2重拟 vs R3签收）",
+      "file": "../conflicts/prefix-decision.json",
+      "sha256": "f4b716ab8e2149fdc53a49a98b2b6606fd3f7f6221f2334d91abc1ff5d46c72c",
+      "r2Expected": "redraft",
+      "r3Expected": "active_signoff_n1"
+    }
+  ],
+  "samples": [
+    {
+      "id": "r2-mixed",
+      "name": "【模拟】R2无用途旁支",
+      "originalFile": "tmp/fc8b9612-b8d3-4a71-b8a7-383877558ee7.db",
+      "file": "r2-mixed.db",
+      "sha256": "145db4eed86c01820052e837e4d0ea7c681cc3560119b2b09c164922601dbf59",
+      "round": "R2",
+      "events": 13,
+      "expectedStage": "signed",
+      "expectedSigned": 1,
+      "expectedManifestNodes": ["left", "right"]
+    },
+    {
+      "id": "r2-only",
+      "name": "【模拟】R2无用途仅参考",
+      "originalFile": "tmp/fa776af4-c432-43b1-911d-e63414c68a82.db",
+      "file": "r2-only.db",
+      "sha256": "7f7db07a1370a7631481dfc2d0b8a1516f119b36bc29d78fc36a82c10a4d028a",
+      "round": "R2",
+      "events": 7,
+      "expectedStage": "draft",
+      "expectedSigned": 0,
+      "expectedManifestNodes": []
+    },
+    {
+      "id": "r3-mixed",
+      "name": "【模拟】R3无用途旁支（误签 notes）",
+      "originalFile": "tmp/62cc90b7-35cd-4382-ad21-5d05792a998d.db",
+      "file": "r3-mixed.db",
+      "sha256": "b00448aaa3266118509b630e21e30a81a57b10994de499cf82525fc79f164856",
+      "round": "R3",
+      "events": 13,
+      "expectedCoreError": "PREVIEW_MISMATCH",
+      "expectedIsolationReason": "PREVIEW_MISMATCH"
+    },
+    {
+      "id": "r3-only",
+      "name": "【模拟】R3无用途仅参考（误签 reference）",
+      "originalFile": "tmp/2158d548-0417-4395-80de-a94354ba88de.db",
+      "file": "r3-only.db",
+      "sha256": "260966bd5b9568c0f90135d47b8a2932325e8206cf1d1953f4008b6e5374117f",
+      "round": "R3",
+      "events": 7,
+      "expectedCoreError": "STALE_CARD",
+      "expectedIsolationReason": "STALE_CARD"
+    }
+  ]
+}

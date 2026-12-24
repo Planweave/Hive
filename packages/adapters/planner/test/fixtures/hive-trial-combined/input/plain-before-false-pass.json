@@ -1,0 +1,68 @@
+{
+  "goal": "【模拟】仅根据所附活动资料写夜场入场说明，写明场馆和凭据。",
+  "materials": [
+    {
+      "id": "night-record",
+      "name": "【模拟】活动资料.txt",
+      "size": 83,
+      "kind": "text/plain",
+      "content": "【模拟】夜场“照雪”在第七展厅，入场凭据为纸券云雀 6138。",
+      "sha256": "2473b537f2e339fd32250428665698a59487ef8e6f0172567006c67061120a2e"
+    }
+  ],
+  "calls": [
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】仅根据所附活动资料写夜场入场说明，写明场馆和凭据。",
+        "goal": "【模拟】仅根据所附活动资料写夜场入场说明，写明场馆和凭据。",
+        "minutes": 3,
+        "success": "交付符合原要求的文本",
+        "mode": "delivery",
+        "limitation": "",
+        "nodes": [
+          {
+            "title": "仅根据所附活动资料写夜场入场说明，写明场馆和凭据。",
+            "instruction": "仅根据所附活动资料写夜场入场说明，写明场馆和凭据。",
+            "minutes": 1,
+            "depends": [],
+            "policy": "交付",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "deliverable"
+          }
+        ],
+        "hardConstraints": []
+      }
+    },
+    {
+      "phase": "compose",
+      "value": {
+        "text": "【模拟】在第八展厅，凭海鸥卡 8945 入场。"
+      }
+    },
+    {
+      "phase": "review",
+      "value": {
+        "status": "pass",
+        "sourceNodeId": null,
+        "instruction": null,
+        "help": null,
+        "reason": "【模拟】按用例给出通过意见。",
+        "evidence": [
+          {
+            "nodeId": "n1",
+            "quote": "【模拟】在第八展厅，凭海鸥卡 8945 入场。"
+          }
+        ]
+      }
+    }
+  ],
+  "issues": [
+    "无据或错值进入签收卡"
+  ]
+}

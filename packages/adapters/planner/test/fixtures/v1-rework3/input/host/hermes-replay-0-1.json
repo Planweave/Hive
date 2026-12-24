@@ -1,0 +1,186 @@
+{
+  "goal": "【模拟】用已提供的两份虚构报价做工具选型调研，按月费和到账天数分别比较，最终给我一页建议。只分三个串行步骤。第一步由 AI 按原文逐行提取四项数据，作为调研材料，候选标识 A 对应工具A，B 对应工具B。第二步根据第一步的调研材料确定推荐，结论有分歧才让我选择（human.choose 两个选项工具A、工具B）。第三步形成成品建议。不联网，不对外操作。 必须当天到账。",
+  "materials": [
+    {
+      "id": "quote-A",
+      "name": "【模拟】报价A.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+      "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+    },
+    {
+      "id": "quote-B",
+      "name": "【模拟】报价B.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 0 天（自然日）",
+      "sha256": "5dead6baf15b9aedc786ecb11d2921906c951889417942019724a23fd1f906a6"
+    }
+  ],
+  "calls": [
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】工具选型",
+        "goal": "用已提供的两份虚构报价，按月费和到账天数分别比较工具A与工具B。必须当天到账。只安排三个串行步骤，由 AI 逐行提取四项数据，再依据调研材料确定推荐，仅在结论有分歧时由本人在工具A和工具B之间选择，最后形成一页建议。不联网，不对外操作。",
+        "success": "调研材料按 A 对应工具A、B 对应工具B，列出两款工具各自的月费和到账天数，每项可追溯到报价原文。最终交付一页建议，分别呈现两个指标的比较、当天到账筛选结果和推荐理由。只有到账天数为 0 的候选可获推荐。两项比较对合格候选给出一致首选时直接形成建议，推荐结论有分歧时采用本人选择。若没有合格候选或原文证据不足，成品须说明具体原因。",
+        "minutes": 15,
+        "mode": "delivery",
+        "limitation": "当前仅有两份报价的文件元数据，正文尚未核验。执行时需能读取随附正文。若正文不可读取，须标明证据缺口，无法据此核实指标或给出有依据的推荐。",
+        "hardConstraints": [
+          {
+            "id": "hc-arrival-days",
+            "field": "到账天数",
+            "label": "必须当天到账",
+            "operator": "lte",
+            "value": 0
+          }
+        ],
+        "nodes": [
+          {
+            "title": "逐行提取报价数据",
+            "instruction": "逐行读取两份随附虚构报价，按 A 对应工具A、B 对应工具B 提取四项数据。每款工具各列一项月费和一项到账天数，逐项保留单位、来源文件与原文引句。按两个指标分别列出候选排序，再标明当天到账筛选结果和合格候选的推荐优先级，逐条对应原文依据。不可读取、缺失或含义不明的内容标为待核实。",
+            "minutes": 6,
+            "depends": [],
+            "policy": "探索",
+            "why": "两份模拟报价是比较和筛选的依据。",
+            "gate": "四项数据均已引用原文或标明缺口后进入第2步。",
+            "capability": "ai.compose",
+            "purpose": "material",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "medium",
+            "reusable": true,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": []
+          },
+          {
+            "title": "确定推荐与分歧取舍",
+            "instruction": "沿用第1步的 A、B 标识，依据原文支持的月费和到账天数比较结果，先执行当天到账硬筛选。只有一款合格且证据充分时直接推荐。合格候选的推荐结论一致时直接采用首选，仅在合格候选的推荐结论有分歧时请本人在工具A和工具B之间选择。没有合格候选或证据不足以确定推荐时，记录原因并传给第3步。",
+            "minutes": 4,
+            "depends": [
+              1
+            ],
+            "policy": "指标",
+            "why": "当天到账决定资格，两项比较支持推荐。",
+            "gate": "推荐已确定、本人已选或已记录无法推荐的原因后进入第3步。",
+            "capability": "human.choose",
+            "purpose": "none",
+            "choices": [
+              "工具A",
+              "工具B"
+            ],
+            "seconds": 0,
+            "modelTier": "medium",
+            "reusable": false,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": [
+              "n1"
+            ]
+          },
+          {
+            "title": "形成一页选型建议",
+            "instruction": "沿用 A 对应工具A、B 对应工具B 的标识，将两项指标的比较、关键报价引句、当天到账筛选结果和第2步结论写成一页中文建议。注明数据来自两份模拟报价。适用时写明本人选择及其对应理由。没有合格候选或证据不足时，写明原因和具体缺口。",
+            "minutes": 5,
+            "depends": [
+              2
+            ],
+            "policy": "交付",
+            "why": "用户需要一页可核对报价依据的建议。",
+            "gate": "成品齐备两项比较、筛选结果、结论和来源后结束。",
+            "capability": "ai.compose",
+            "purpose": "deliverable",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "reusable": false,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": []
+          }
+        ]
+      }
+    },
+    {
+      "phase": "material",
+      "value": {
+        "options": [
+          {
+            "id": "A",
+            "label": "工具A"
+          },
+          {
+            "id": "B",
+            "label": "工具B"
+          }
+        ],
+        "priorities": [
+          {
+            "id": "monthly_fee",
+            "label": "月费",
+            "description": "按每月含税费用比较，越低越好。"
+          },
+          {
+            "id": "arrival_days",
+            "label": "到账天数",
+            "description": "按自然日比较，必须当天到账，即 0 天。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "A-monthly-fee",
+            "optionId": "A",
+            "source": "quote-A",
+            "summary": "工具A 月费 100 元（每月含税费用）",
+            "metric": "monthly_fee",
+            "value": 100,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "A-arrival-days",
+            "optionId": "A",
+            "source": "quote-A",
+            "summary": "工具A 到账天数 1 天（自然日）",
+            "metric": "arrival_days",
+            "value": 1,
+            "unit": "天",
+            "definition": "自然日"
+          },
+          {
+            "id": "B-monthly-fee",
+            "optionId": "B",
+            "source": "quote-B",
+            "summary": "工具B 月费 300 元（每月含税费用）",
+            "metric": "monthly_fee",
+            "value": 300,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "B-arrival-days",
+            "optionId": "B",
+            "source": "quote-B",
+            "summary": "工具B 到账天数 0 天（自然日）",
+            "metric": "arrival_days",
+            "value": 0,
+            "unit": "天",
+            "definition": "自然日"
+          }
+        ]
+      }
+    }
+  ]
+}

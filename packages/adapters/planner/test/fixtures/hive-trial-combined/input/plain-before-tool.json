@@ -1,0 +1,99 @@
+{
+  "goal": "【模拟】先写活动初稿、本地复核后另写一份摘要",
+  "materials": [],
+  "calls": [
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】先写活动初稿、本地复核后另写一份摘要",
+        "goal": "【模拟】先写活动初稿、本地复核后另写一份摘要",
+        "minutes": 3,
+        "success": "交付符合原要求的文本",
+        "mode": "delivery",
+        "limitation": "",
+        "nodes": [
+          {
+            "title": "写活动初稿",
+            "instruction": "写活动初稿",
+            "minutes": 1,
+            "depends": [],
+            "policy": "交付",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "deliverable"
+          },
+          {
+            "title": "核对初稿",
+            "instruction": "核对初稿",
+            "minutes": 1,
+            "depends": [
+              1
+            ],
+            "policy": "交付",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "verify.review",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "check"
+          },
+          {
+            "title": "根据初稿和本地核实回执写摘要",
+            "instruction": "根据初稿和本地核实回执写摘要",
+            "minutes": 1,
+            "depends": [
+              1,
+              2
+            ],
+            "policy": "交付",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "deliverable"
+          }
+        ],
+        "hardConstraints": []
+      }
+    },
+    {
+      "phase": "compose",
+      "value": {
+        "text": "【模拟】写活动初稿，9 点入场。"
+      }
+    },
+    {
+      "phase": "review",
+      "value": {
+        "status": "pass",
+        "sourceNodeId": null,
+        "instruction": null,
+        "help": null,
+        "reason": "【模拟】按用例给出通过意见。",
+        "evidence": [
+          {
+            "nodeId": "n1",
+            "quote": "【模拟】写活动初稿，9 点入场。"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "compose",
+      "value": {
+        "text": "【模拟】根据初稿和本地核实回执写摘要，9 点入场。"
+      }
+    }
+  ],
+  "issues": [
+    "无可签收结果"
+  ],
+  "tool": "{\"check\":\"verify.review\",\"scope\":\"仅核对非空正文、版本、已批准任务单与 SHA256，内容仍需本人验收\",\"runId\":\"01MAH76196E3XQ62C9EZAMQRNB\",\"packetHash\":\"e58f9c3556447fe9e5cef33d7c163217bcbb6ebb7a8075ffedc05e764418ac60\",\"approvalCardId\":\"118e1f81-e7fd-4e2f-8551-4a7dd1f22246:1\",\"subject\":{\"nodeId\":\"n1\",\"version\":1,\"runId\":\"01MAH7618VRC4MQRDES78GSHY4\",\"path\":\"n1-v1-3ce304d24d76a0a895f8490420448b07d9e8fa4b29cd5579fe5cee470d42364e.txt\",\"sha256\":\"3ce304d24d76a0a895f8490420448b07d9e8fa4b29cd5579fe5cee470d42364e\"}}"
+}

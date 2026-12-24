@@ -1,0 +1,142 @@
+{
+  "source": "纯模拟，无真实用户内容",
+  "at": "2026-12-22T00:00:00-08:00",
+  "plans": [
+    {
+      "id": "archive",
+      "name": "【模拟】六周个人资料整理",
+      "goal": "整理个人资料并演练恢复",
+      "success": "留存清单、校验报告及签收依据",
+      "nodes": [
+        {
+          "id": "inventory",
+          "title": "签收旧清单",
+          "policy": "结果",
+          "status": "done",
+          "why": "历史签收",
+          "gate": null,
+          "dependsOn": []
+        },
+        {
+          "id": "aborted",
+          "title": "导入旧候选",
+          "policy": "积累",
+          "status": "failed",
+          "why": "历史失败",
+          "gate": null,
+          "dependsOn": []
+        },
+        {
+          "id": "restore",
+          "title": "起草本轮恢复步骤",
+          "policy": "交付",
+          "status": "running",
+          "why": "产出恢复步骤",
+          "gate": "人工验收",
+          "dependsOn": [
+            "inventory"
+          ]
+        },
+        {
+          "id": "index",
+          "title": "起草索引交付件",
+          "policy": "交付",
+          "status": "running",
+          "why": "产出导航",
+          "gate": null,
+          "dependsOn": [
+            "inventory"
+          ]
+        },
+        {
+          "id": "sample",
+          "title": "抽查十条引用",
+          "policy": "指标",
+          "status": "running",
+          "why": "至少九条可打开",
+          "gate": null,
+          "dependsOn": []
+        },
+        {
+          "id": "format",
+          "title": "试验两种目录结构",
+          "policy": "探索",
+          "status": "running",
+          "why": "保留两版证据",
+          "gate": null,
+          "dependsOn": []
+        },
+        {
+          "id": "review",
+          "title": "等候人工意见",
+          "policy": "反馈",
+          "status": "waiting",
+          "why": "下一轮要带审阅意见",
+          "gate": "人工反馈",
+          "dependsOn": []
+        },
+        {
+          "id": "paused",
+          "title": "补录已暂停的历史笔记",
+          "policy": "积累",
+          "status": "paused",
+          "why": "当前已暂停",
+          "gate": null,
+          "dependsOn": []
+        },
+        {
+          "id": "future",
+          "title": "结项复盘提醒",
+          "policy": "时间",
+          "status": "planned",
+          "why": "等交付完成后开始",
+          "gate": null,
+          "dependsOn": [
+            "restore",
+            "index"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "name": "【模拟】独立资料收纳",
+      "goal": "整理个人资料并演练恢复",
+      "success": "留存清单、校验报告及签收依据",
+      "nodes": [
+        {
+          "id": "restore",
+          "title": "起草独立目录",
+          "policy": "交付",
+          "status": "running",
+          "why": "与 archive 无依赖",
+          "gate": null,
+          "dependsOn": []
+        },
+        {
+          "id": "other-done",
+          "title": "签收独立清单",
+          "policy": "结果",
+          "status": "done",
+          "why": "独立签收",
+          "gate": null,
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "signedArtifacts": {
+    "archive/inventory": "inventory-v1",
+    "other/other-done": "other-v1"
+  },
+  "suggestion": {
+    "id": "suggest-1",
+    "planId": "archive",
+    "nodeId": "restore",
+    "current": "交付",
+    "target": "反馈",
+    "trialId": "restore-feedback-v1",
+    "why": "先让审阅者试走恢复流程",
+    "at": "2026-12-22T00:10:00-08:00"
+  }
+}

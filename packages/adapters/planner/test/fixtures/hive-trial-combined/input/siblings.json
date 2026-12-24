@@ -1,0 +1,270 @@
+{
+  "different": {
+    "goal": "【模拟】写邀请函",
+    "success": "可预览",
+    "nodes": [
+      {
+        "id": "n1",
+        "title": "共用 S",
+        "dependsOn": [],
+        "purpose": "material",
+        "instruction": "共用 S",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "探索",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n2",
+        "title": "来源 T",
+        "dependsOn": [],
+        "purpose": "material",
+        "instruction": "来源 T",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "探索",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n3",
+        "title": "交付 a",
+        "dependsOn": [
+          "n1"
+        ],
+        "purpose": "deliverable",
+        "instruction": "交付 a",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n4",
+        "title": "交付 b",
+        "dependsOn": [
+          "n1",
+          "n2"
+        ],
+        "purpose": "deliverable",
+        "instruction": "交付 b",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      }
+    ]
+  },
+  "fail": {
+    "goal": "【模拟】写邀请函",
+    "success": "可预览",
+    "nodes": [
+      {
+        "id": "n1",
+        "title": "共用 S",
+        "dependsOn": [],
+        "purpose": "material",
+        "instruction": "共用 S",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "探索",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n2",
+        "title": "来源 T",
+        "dependsOn": [],
+        "purpose": "material",
+        "instruction": "来源 T",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "探索",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n3",
+        "title": "交付 a",
+        "dependsOn": [
+          "n1"
+        ],
+        "purpose": "deliverable",
+        "instruction": "交付 a",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n4",
+        "title": "交付 b",
+        "dependsOn": [
+          "n1",
+          "n2"
+        ],
+        "purpose": "deliverable",
+        "instruction": "交付 b",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      }
+    ]
+  },
+  "pass": {
+    "goal": "【模拟】写邀请函",
+    "success": "可预览",
+    "nodes": [
+      {
+        "id": "n1",
+        "title": "共用 S",
+        "dependsOn": [],
+        "purpose": "material",
+        "instruction": "共用 S",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "探索",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n2",
+        "title": "来源 T",
+        "dependsOn": [],
+        "purpose": "material",
+        "instruction": "来源 T",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "探索",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n3",
+        "title": "交付 a",
+        "dependsOn": [
+          "n1"
+        ],
+        "purpose": "deliverable",
+        "instruction": "交付 a",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n4",
+        "title": "交付 b",
+        "dependsOn": [
+          "n1",
+          "n2"
+        ],
+        "purpose": "deliverable",
+        "instruction": "交付 b",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      }
+    ]
+  },
+  "same": {
+    "goal": "【模拟】写邀请函",
+    "success": "可预览",
+    "nodes": [
+      {
+        "id": "n1",
+        "title": "共用 S",
+        "dependsOn": [],
+        "purpose": "material",
+        "instruction": "共用 S",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "探索",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n2",
+        "title": "来源 T",
+        "dependsOn": [],
+        "purpose": "material",
+        "instruction": "来源 T",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "探索",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n3",
+        "title": "交付 a",
+        "dependsOn": [
+          "n1"
+        ],
+        "purpose": "deliverable",
+        "instruction": "交付 a",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      },
+      {
+        "id": "n4",
+        "title": "交付 b",
+        "dependsOn": [
+          "n1",
+          "n2"
+        ],
+        "purpose": "deliverable",
+        "instruction": "交付 b",
+        "minutes": 1,
+        "choices": [],
+        "capability": "ai.compose",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "modelTier": "cheap"
+      }
+    ]
+  }
+}

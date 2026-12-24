@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../../dist/connect/src",
+    "outDir": "../../dist/connect/app",
+    "rewriteRelativeImportExtensions": true,
+    "noEmitOnError": true
+  },
+  "include": ["../../dist/connect/src/daemon/*.ts"]
+}

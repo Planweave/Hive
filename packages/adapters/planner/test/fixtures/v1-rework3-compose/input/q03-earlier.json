@@ -1,0 +1,324 @@
+{
+  "goal": "【模拟】用已提供的两份虚构报价做工具选型调研，按月费和到账天数分别比较，最终给我一页建议。只分三个串行步骤。第一步由 AI 按原文逐行提取四项数据，作为调研材料，候选标识 A 对应工具A，B 对应工具B。第二步根据第一步的调研材料确定推荐，结论有分歧才让我选择（human.choose 两个选项工具A、工具B）。第三步形成成品建议。不联网，不对外操作。 必须当天到账。",
+  "materials": [
+    {
+      "id": "quote-A",
+      "name": "【模拟】报价A.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+      "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+    },
+    {
+      "id": "quote-B",
+      "name": "【模拟】报价B.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 0 天（自然日）",
+      "sha256": "5dead6baf15b9aedc786ecb11d2921906c951889417942019724a23fd1f906a6"
+    }
+  ],
+  "body": "# 工具选型建议\n\n**暂无可确认的合格推荐。** 当天到账是硬性条件，须从报价原文确认到账天数为 0。现有输入仅写有「工具B」，未提供两份虚构报价的原文，因此无法确认 B 或 A 满足当天到账条件，也无法验证推荐 B 的依据。\n\n| 指标 | A（工具A） | B（工具B） | 对比结果 |\n|---|---|---|---|\n| 月费 | 未提供 | 未提供 | 无法判断哪款月费更低 |\n| 到账天数 | 未提供 | 未提供 | 无法判断哪款到账更快 |\n| 当天到账核对 | 无法确认是否为 0 天 | 无法确认是否为 0 天 | 暂无候选可确认满足条件 |\n\n**待核实**：两份报价均为虚构材料。A、B 各自的报价文件名、月费与到账天数所在的原文行号及引文均未提供。取得原文后，逐项记录这四项数据的出处，先核对到账天数是否为 0，再分别比较月费和到账天数。仅当合格候选的推荐依据确有分歧时，请本人选择。",
+  "decision": {
+    "nodeId": "n2",
+    "cardId": "",
+    "questionVersion": 1,
+    "evidenceVersion": "5abdb64e19160091325dbd69623e0966ca80afaa21fea07bda76ae11b3296352",
+    "actor": "system",
+    "outcome": "auto_resolved",
+    "selectedOptionId": "B",
+    "recommendedOptionId": "B",
+    "reason": "唯一候选为「工具B」",
+    "basis": {
+      "summary": "工具A的到账天数为1天，不符合「必须当天到账」",
+      "columns": [
+        "候选方案",
+        "数据来源",
+        "每月含税费用（元）",
+        "到账天数（自然日）",
+        "当天到账要求"
+      ],
+      "rows": [
+        [
+          "工具A",
+          "quote-A",
+          "100",
+          "1",
+          "不满足"
+        ],
+        [
+          "工具B",
+          "quote-B",
+          "300",
+          "0",
+          "满足"
+        ]
+      ],
+      "sources": [
+        "quote-A",
+        "quote-A",
+        "quote-B",
+        "quote-B"
+      ]
+    },
+    "at": "2026-12-23T08:06:33.833Z",
+    "scope": "plan"
+  },
+  "calls": [
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】工具选型",
+        "goal": "仅依据已提供的两份虚构报价选型，分别比较月费和到账天数，最终交付一页建议。必须当天到账。严格采用三个串行步骤，先由 AI 按原文逐行提取四项数据，候选 A 对应工具A，B 对应工具B。再依据调研材料确定推荐，仅在结论有分歧时由本人在工具A和工具B之间选择。最后形成成品。不联网，不对外操作。",
+        "success": "路线图只有三个串行步骤。执行时，两份报价各提取月费和到账天数两项数据，每项均可回查对应原文。取舍先核对到账天数是否为 0，再分别比较两项指标。推荐一致时无需本人回复，仅在合格候选的推荐依据确有分歧时请本人选择。一页建议包含两项指标的对比结果、当天到账核对结果、推荐及依据。若无法确认任何候选满足当天到账，明确写出暂无可确认的合格推荐及原因。",
+        "minutes": 20,
+        "mode": "delivery",
+        "limitation": "当前材料清单仅列出两份报价的文件元数据。第一步需要读取报价正文才能提取和核实数据。",
+        "hardConstraints": [
+          {
+            "id": "hc-arrival-days",
+            "field": "到账天数",
+            "label": "必须当天到账",
+            "operator": "lte",
+            "value": 0
+          }
+        ],
+        "nodes": [
+          {
+            "title": "逐行提取报价",
+            "instruction": "逐行读取【模拟】报价A.txt和【模拟】报价B.txt。固定 A 为工具A，B 为工具B。各提取月费和到账天数，共四项，每项记录文件名、原文行号、逐字引文、数值和单位。分别按月费从低到高、到账天数从短到长记录候选优先级，并标注并列及当天到账的核对结果。缺失、含混或无法读取的内容标为待核实。",
+            "minutes": 8,
+            "depends": [],
+            "policy": "探索",
+            "why": "两份虚构报价是本次选型的唯一资料来源。",
+            "gate": "四项均有原文依据或待核实标记后进入第2步。",
+            "capability": "ai.compose",
+            "purpose": "material",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "reusable": true,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": []
+          },
+          {
+            "title": "依据报价确定推荐",
+            "instruction": "沿用 A 和 B 的候选标识及第1步逐项原文依据。分别核对月费和到账天数的比较结果，仅将确认当天到账的候选纳入推荐。只有一个合格候选或依据指向一致首选时，直接记录推荐及理由。仅当合格候选的推荐依据确有分歧时，展示证据并请本人在工具A、工具B中选择。若没有可确认的合格候选，记录暂无合格推荐及原因。交给第3步的结论应包含候选标识、取舍理由和触发人工选择时的选择结果。",
+            "minutes": 5,
+            "depends": [
+              1
+            ],
+            "policy": "结果",
+            "why": "当天到账是硬门槛，报价依据决定是否需要本人取舍。",
+            "gate": "记录推荐、本人选择或暂无合格推荐后进入第3步。",
+            "capability": "human.choose",
+            "purpose": "none",
+            "choices": [
+              "工具A",
+              "工具B"
+            ],
+            "seconds": 0,
+            "modelTier": "medium",
+            "reusable": false,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": [
+              "n1"
+            ]
+          },
+          {
+            "title": "形成一页选型建议",
+            "instruction": "把第2步结论写成一页中文建议，沿用 A 和 B 的候选标识。分别展示月费和到账天数的对比，标明每款工具的当天到账核对结果，给出推荐及理由，并附可回查的报价文件名、原文行号和引文。若暂无可确认的合格推荐，写清原因及待核实项。注明两份报价均为虚构材料。",
+            "minutes": 7,
+            "depends": [
+              2
+            ],
+            "policy": "交付",
+            "why": "一页建议需呈现可回查的比较依据和最终取舍。",
+            "gate": "两项比较、到账核对和结论齐备后供本人预览。",
+            "capability": "ai.compose",
+            "purpose": "deliverable",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "reusable": false,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": []
+          }
+        ]
+      },
+      "oldHash": "f7fd80ea7dfb6bf41f54e6cbead3a25cb770d249d79db11889eccfacfe323fe7"
+    },
+    {
+      "phase": "material",
+      "value": {
+        "options": [
+          {
+            "id": "A",
+            "label": "工具A"
+          },
+          {
+            "id": "B",
+            "label": "工具B"
+          }
+        ],
+        "priorities": [
+          {
+            "id": "monthly_fee",
+            "label": "月费",
+            "description": "按每月含税费用从低到高比较。"
+          },
+          {
+            "id": "settlement_days",
+            "label": "到账天数",
+            "description": "按自然日从短到长比较，必须当天到账。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "a_monthly_fee",
+            "optionId": "A",
+            "source": "quote-A",
+            "summary": "工具A 月费 100 元（每月含税费用）",
+            "metric": "月费",
+            "value": 100,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "a_settlement_days",
+            "optionId": "A",
+            "source": "quote-A",
+            "summary": "工具A 到账天数 1 天（自然日）",
+            "metric": "到账天数",
+            "value": 1,
+            "unit": "天",
+            "definition": "自然日"
+          },
+          {
+            "id": "b_monthly_fee",
+            "optionId": "B",
+            "source": "quote-B",
+            "summary": "工具B 月费 300 元（每月含税费用）",
+            "metric": "月费",
+            "value": 300,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "b_settlement_days",
+            "optionId": "B",
+            "source": "quote-B",
+            "summary": "工具B 到账天数 0 天（自然日）",
+            "metric": "到账天数",
+            "value": 0,
+            "unit": "天",
+            "definition": "自然日"
+          }
+        ]
+      },
+      "oldHash": "331d8b7699e73b8e6541c548b8bb66965a66f3224d016fd2b7eb7b161803264d"
+    },
+    {
+      "phase": "judge",
+      "value": {
+        "evidenceComparable": true,
+        "missingEvidence": [],
+        "conflicts": [],
+        "usedHardConstraints": [
+          "hc-arrival-days"
+        ],
+        "usedPreferences": [],
+        "excludedOptions": [
+          {
+            "optionId": "A",
+            "constraintId": "hc-arrival-days",
+            "evidenceIds": [
+              "a_settlement_days"
+            ],
+            "reason": "工具A需1个自然日到账，超过当天到账所要求的0天。"
+          }
+        ],
+        "preferenceComparisons": [
+          {
+            "priorityId": "monthly_fee",
+            "topOptionId": "B",
+            "ranking": [
+              "B"
+            ],
+            "reason": "工具B是唯一满足当天到账要求的候选，每月含税费用为300元。"
+          },
+          {
+            "priorityId": "settlement_days",
+            "topOptionId": "B",
+            "ranking": [
+              "B"
+            ],
+            "reason": "工具B的到账天数为0个自然日，是唯一满足当天到账要求的候选。"
+          }
+        ],
+        "recommendedOptionId": "B",
+        "conditionalConclusion": "推荐工具B。它每月含税费用为300元，满足当天到账要求。工具A每月含税费用为100元，需1个自然日到账，按硬约束排除。两个优先级下的首选均为工具B，无需请用户选择。",
+        "basis": {
+          "summary": "数据来自两份虚构报价。四条证据均已标记为已核实且适用于本次计划，月费和到账天数的口径分别一致。",
+          "columns": [
+            "候选方案",
+            "数据来源",
+            "每月含税费用（元）",
+            "到账天数（自然日）",
+            "当天到账要求"
+          ],
+          "rows": [
+            [
+              "工具A",
+              "quote-A",
+              "100",
+              "1",
+              "不满足"
+            ],
+            [
+              "工具B",
+              "quote-B",
+              "300",
+              "0",
+              "满足"
+            ]
+          ],
+          "sourceIds": [
+            "a_monthly_fee",
+            "a_settlement_days",
+            "b_monthly_fee",
+            "b_settlement_days"
+          ]
+        },
+        "tradeoffQuestion": {
+          "prompt": "",
+          "recommendation": "",
+          "hint": "",
+          "options": []
+        },
+        "withdrawalReason": "",
+        "nodeAssessments": []
+      },
+      "oldHash": "0b9c6fab5b632888b6fb5381ef6bc65543199f4127e5558680b52ed378193793"
+    },
+    {
+      "phase": "compose",
+      "value": {
+        "text": "# 工具选型建议\n\n**暂无可确认的合格推荐。** 当天到账是硬性条件，须从报价原文确认到账天数为 0。现有输入仅写有「工具B」，未提供两份虚构报价的原文，因此无法确认 B 或 A 满足当天到账条件，也无法验证推荐 B 的依据。\n\n| 指标 | A（工具A） | B（工具B） | 对比结果 |\n|---|---|---|---|\n| 月费 | 未提供 | 未提供 | 无法判断哪款月费更低 |\n| 到账天数 | 未提供 | 未提供 | 无法判断哪款到账更快 |\n| 当天到账核对 | 无法确认是否为 0 天 | 无法确认是否为 0 天 | 暂无候选可确认满足条件 |\n\n**待核实**：两份报价均为虚构材料。A、B 各自的报价文件名、月费与到账天数所在的原文行号及引文均未提供。取得原文后，逐项记录这四项数据的出处，先核对到账天数是否为 0，再分别比较月费和到账天数。仅当合格候选的推荐依据确有分歧时，请本人选择。"
+      },
+      "oldHash": "473f6d25507f01b27e64161dc947227005df826fabc2a0994f653f2f272a609c"
+    }
+  ]
+}

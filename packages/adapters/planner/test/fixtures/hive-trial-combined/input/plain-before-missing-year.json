@@ -1,0 +1,68 @@
+{
+  "goal": "【模拟】请依据两县记录，写明调查年份与新增馆藏量",
+  "materials": [
+    {
+      "id": "night-record",
+      "name": "【模拟】活动资料.txt",
+      "size": 94,
+      "kind": "text/plain",
+      "content": "【模拟】甲县2025年新增馆藏一百册。乙县新增三百册，调查年份未知。",
+      "sha256": "3e84518836f7f7b4ccb10c941c08f2bab0f3451071134d0d5835a4e9f884c9eb"
+    }
+  ],
+  "calls": [
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】请依据两县记录，写明调查年份与新增馆藏量",
+        "goal": "【模拟】请依据两县记录，写明调查年份与新增馆藏量",
+        "minutes": 3,
+        "success": "交付符合原要求的文本",
+        "mode": "delivery",
+        "limitation": "",
+        "nodes": [
+          {
+            "title": "请依据两县记录，写明调查年份与新增馆藏量",
+            "instruction": "请依据两县记录，写明调查年份与新增馆藏量",
+            "minutes": 1,
+            "depends": [],
+            "policy": "交付",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "deliverable"
+          }
+        ],
+        "hardConstraints": []
+      }
+    },
+    {
+      "phase": "compose",
+      "value": {
+        "text": "【模拟】乙县在 2025 年新增馆藏三百册。"
+      }
+    },
+    {
+      "phase": "review",
+      "value": {
+        "status": "pass",
+        "sourceNodeId": null,
+        "instruction": null,
+        "help": null,
+        "reason": "【模拟】按用例给出通过意见。",
+        "evidence": [
+          {
+            "nodeId": "n1",
+            "quote": "【模拟】乙县在 2025 年新增馆藏三百册。"
+          }
+        ]
+      }
+    }
+  ],
+  "issues": [
+    "无据或错值进入签收卡"
+  ]
+}

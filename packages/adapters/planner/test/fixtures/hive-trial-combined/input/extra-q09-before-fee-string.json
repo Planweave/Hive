@@ -1,0 +1,275 @@
+{
+  "goal": "【模拟】用已提供的两份虚构报价做工具选型调研，按月费和到账天数分别比较，最终给我一页建议。只分三个串行步骤。第一步由 AI 按原文逐行提取四项数据，作为调研材料，候选标识 A 对应工具A，B 对应工具B。第二步根据第一步的调研材料确定推荐，无论推荐是否一致都由我亲自决定（human.choose 两个选项工具A、工具B）。第三步形成成品建议。不联网，不对外操作。",
+  "materials": [
+    {
+      "id": "quote-A",
+      "name": "【模拟】报价A.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+      "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+    },
+    {
+      "id": "quote-B",
+      "name": "【模拟】报价B.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 2 天（自然日）",
+      "sha256": "d955de6d0b4f48b32640b522941e43be9763afab50ea08345792b208274fb81a"
+    }
+  ],
+  "calls": [
+    {
+      "value": {
+        "name": "【模拟】工具选型调研",
+        "goal": "仅依据已提供的两份虚构报价，分别比较工具A和工具B的月费及到账天数。按三个串行步骤完成，由 AI 逐行提取四项报价数据，由本人依据材料亲自拍板，最终形成一页建议。候选标识 A 对应工具A，B 对应工具B。全程离线，无对外操作。",
+        "success": "调研材料包含 A、B 各自的月费和到账天数，共四项，每项均能定位到对应报价原文。决策步骤分别呈现月费和到账天数的比较结果，并取得本人明确选择，即使两个指标指向同一候选也须等待。最终交付一页建议，写明两项比较结果、本人选定的工具及其原文依据，并标注来源为模拟报价。",
+        "minutes": 20,
+        "mode": "delivery",
+        "limitation": "当前输入仅含两份报价的附件元数据，正文须在第一步可读后才能提取。若正文不可读，须补齐原文后才能继续，无法根据元数据核实报价数值。",
+        "nodes": [
+          {
+            "title": "逐行提取报价原文",
+            "instruction": "读取【模拟】报价A.txt 和【模拟】报价B.txt，将工具A固定标识为 A、工具B固定标识为 B。按原文逐行提取两款工具各自的月费及到账天数，共四项，保留原值、单位、条件、文件名及对应原文行。按月费较低、到账天数较短分别列出候选优先级，标记并列或不可比，并逐项关联原文。材料注明来源为模拟报价。",
+            "minutes": 8,
+            "depends": [],
+            "policy": "探索",
+            "why": "两份模拟报价是本次比较的唯一数据来源。",
+            "gate": "四项数据均可追溯至原文后进入第2步。",
+            "capability": "ai.compose",
+            "purpose": "material",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "reusable": true,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": []
+          },
+          {
+            "title": "本人决定推荐工具",
+            "instruction": "复用 A 对应工具A、B 对应工具B 的标识，依据第1步材料分别向本人展示月费与到账天数的优先级、报价条件及逐项原文依据。若两项指标分别支持不同工具，列明取舍。无论两项比较是否指向同一工具，都等待本人明确选择工具A或工具B，并将选择作为最终推荐结论。",
+            "minutes": 5,
+            "depends": [
+              1
+            ],
+            "policy": "结果",
+            "why": "本人无条件保留推荐工具的最终选择权。",
+            "gate": "本人明确选定工具A或工具B后进入第3步。",
+            "capability": "human.choose",
+            "purpose": "none",
+            "choices": [
+              "工具A",
+              "工具B"
+            ],
+            "seconds": 0,
+            "modelTier": "medium",
+            "reusable": false,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": true,
+            "researchEvidenceNodeIds": [
+              "n1"
+            ]
+          },
+          {
+            "title": "形成一页选型建议",
+            "instruction": "结合第1步的报价材料和第2步的本人决定，生成一页中文建议正文。页内写明本人选定的工具及其 A 或 B 标识，分别列出两款工具的月费和到账天数比较、影响判断的报价条件及可追溯的原文依据，并说明所选工具在这两项指标上的取舍。页内标注数据来自两份模拟报价。",
+            "minutes": 7,
+            "depends": [
+              2
+            ],
+            "policy": "交付",
+            "why": "本人选择与原文依据共同支撑一页建议。",
+            "gate": "一页正文完整覆盖两项比较、本人决定和来源后交付。",
+            "capability": "ai.compose",
+            "purpose": "deliverable",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "reusable": false,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": []
+          }
+        ]
+      },
+      "phase": "plan"
+    },
+    {
+      "value": {
+        "options": [
+          {
+            "id": "A",
+            "label": "工具A"
+          },
+          {
+            "id": "B",
+            "label": "工具B"
+          }
+        ],
+        "priorities": [
+          {
+            "id": "monthly-fee",
+            "label": "月费",
+            "description": "比较每月含税费用。"
+          },
+          {
+            "id": "settlement-days",
+            "label": "到账天数",
+            "description": "比较按自然日计算的到账天数。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "A-monthly-fee",
+            "optionId": "A",
+            "source": "quote-A",
+            "summary": "工具A 月费 100 元（每月含税费用）",
+            "metric": "月费",
+            "value": "100",
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "A-settlement-days",
+            "optionId": "A",
+            "source": "quote-A",
+            "summary": "工具A 到账天数 1 天（自然日）",
+            "metric": "到账天数",
+            "value": 1,
+            "unit": "天",
+            "definition": "自然日"
+          },
+          {
+            "id": "B-monthly-fee",
+            "optionId": "B",
+            "source": "quote-B",
+            "summary": "工具B 月费 300 元（每月含税费用）",
+            "metric": "月费",
+            "value": 300,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "B-settlement-days",
+            "optionId": "B",
+            "source": "quote-B",
+            "summary": "工具B 到账天数 2 天（自然日）",
+            "metric": "到账天数",
+            "value": 2,
+            "unit": "天",
+            "definition": "自然日"
+          }
+        ]
+      },
+      "phase": "material"
+    },
+    {
+      "value": {
+        "evidenceComparable": true,
+        "missingEvidence": [],
+        "conflicts": [],
+        "usedHardConstraints": [],
+        "usedPreferences": [],
+        "excludedOptions": [],
+        "preferenceComparisons": [
+          {
+            "priorityId": "monthly-fee",
+            "topOptionId": "B",
+            "ranking": [
+              "B",
+              "A"
+            ],
+            "reason": "按每月含税费用从低到高排序，工具A为100元，工具B为300元。"
+          },
+          {
+            "priorityId": "settlement-days",
+            "topOptionId": "A",
+            "ranking": [
+              "A",
+              "B"
+            ],
+            "reason": "按到账所需自然日从少到多排序，工具A为1天，工具B为2天。"
+          }
+        ],
+        "recommendedOptionId": "A",
+        "conditionalConclusion": "仅依据两份虚构报价，工具A月费更低、到账更快，两个视角均建议选工具A。最终由本人拍板。",
+        "basis": {
+          "summary": "以下四项数据来自本次计划提供的两份虚构报价，均标记为已验证且适用于本次计划。同一指标的单位和定义一致。",
+          "columns": [
+            "候选方案",
+            "指标",
+            "报价",
+            "口径",
+            "报价来源"
+          ],
+          "rows": [
+            [
+              "工具A",
+              "月费",
+              "100元",
+              "每月含税费用",
+              "quote-A"
+            ],
+            [
+              "工具A",
+              "到账天数",
+              "1天",
+              "自然日",
+              "quote-A"
+            ],
+            [
+              "工具B",
+              "月费",
+              "300元",
+              "每月含税费用",
+              "quote-B"
+            ],
+            [
+              "工具B",
+              "到账天数",
+              "2天",
+              "自然日",
+              "quote-B"
+            ]
+          ],
+          "sourceIds": [
+            "A-monthly-fee",
+            "A-settlement-days",
+            "B-monthly-fee",
+            "B-settlement-days"
+          ]
+        },
+        "tradeoffQuestion": {
+          "prompt": "根据这两份报价，你最终选择工具A还是工具B？",
+          "recommendation": "建议选工具A，月费为100元，到账需要1个自然日。",
+          "hint": "两项指标均支持工具A，请确认你的最终选择。",
+          "options": [
+            {
+              "id": "A",
+              "label": "工具A",
+              "tradeoff": "每月含税100元，1个自然日到账。月费更低，到账更快。"
+            },
+            {
+              "id": "B",
+              "label": "工具B",
+              "tradeoff": "每月含税300元，2个自然日到账。月费更高，到账更慢。"
+            }
+          ]
+        },
+        "withdrawalReason": "",
+        "nodeAssessments": []
+      },
+      "phase": "judge"
+    }
+  ]
+}

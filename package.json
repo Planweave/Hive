@@ -1,0 +1,23 @@
+{
+  "name": "hive-workspace",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/core --noEmit",
+    "connect:build": "node packages/daemon/build.mjs",
+    "connect": "pnpm connect:build && node dist/connect/app/daemon/main.js",
+    "connect:test": "pnpm connect:build && node --test packages/daemon/test/*.check.mjs",
+    "connect:browser": "pnpm connect:build && node packages/daemon/test/browser.mjs",
+    "connect:smoke": "pnpm connect:build && node packages/daemon/test/smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

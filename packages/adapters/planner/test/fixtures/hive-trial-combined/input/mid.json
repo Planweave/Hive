@@ -1,0 +1,76 @@
+{
+  "name": "【模拟】邀请函",
+  "goal": "【模拟】写邀请函",
+  "success": "可预览",
+  "minutes": 3,
+  "mode": "delivery",
+  "limitation": "",
+  "nodes": [
+    {
+      "kind": "ai",
+      "executor": "ai",
+      "purpose": "material",
+      "id": "n1",
+      "title": "核对活动地点",
+      "instruction": "核对活动地点",
+      "minutes": 1,
+      "capability": "ai.compose",
+      "type": "ai",
+      "policy": "探索",
+      "why": "需验证",
+      "gate": "本人审核",
+      "dependsOn": [],
+      "choices": [],
+      "seconds": 0,
+      "modelTier": "cheap",
+      "status": "planned"
+    },
+    {
+      "kind": "ai",
+      "executor": "ai",
+      "purpose": "deliverable",
+      "id": "n2",
+      "title": "写邀请函",
+      "instruction": "写邀请函",
+      "minutes": 1,
+      "capability": "ai.compose",
+      "type": "ai",
+      "policy": "交付",
+      "why": "需验证",
+      "gate": "本人审核",
+      "dependsOn": [
+        "n1"
+      ],
+      "choices": [],
+      "seconds": 0,
+      "modelTier": "cheap",
+      "status": "planned"
+    },
+    {
+      "kind": "ai",
+      "executor": "ai",
+      "purpose": "deliverable",
+      "id": "n3",
+      "title": "写路线图",
+      "instruction": "写路线图",
+      "minutes": 1,
+      "capability": "ai.compose",
+      "type": "ai",
+      "policy": "交付",
+      "why": "需验证",
+      "gate": "本人审核",
+      "dependsOn": [
+        "n1"
+      ],
+      "choices": [],
+      "seconds": 0,
+      "modelTier": "cheap",
+      "status": "planned"
+    }
+  ],
+  "examples": [
+    "【模拟】核对活动地点，周四东馆正门集合。",
+    "【模拟】写邀请函，周四东馆正门集合。",
+    "【模拟】写路线图，周四东馆正门集合。"
+  ]
+}
