@@ -6,6 +6,8 @@
 
 ## 固定副本与独立启动
 
+当前源码用 `pnpm connect:build` 直接从 `packages/` 编译。本节及下文的 snapshot.mjs、sources.json 和 .connect-src 仅存在于已封存的历史副本。
+
 在 hive-connect 根目录进入第 2 轮固定副本。使用 Node 24.17。副本含已编译的宿主、规划器与核心、正式桌面、原始白名单源码、测试脚本和开发证据。无需构建、切换分支或访问并行工作区。副本下 dist/connect/app 是指向副本内 app 的相对链接，供测试脚本使用。
 
 ```sh
@@ -42,7 +44,7 @@ node packages/daemon/test/isolated.mjs human-last
 
 | 清单 | SHA256 |
 |---|---|
-| [sources.json](sources.json)，23 份依赖源码及样本 | c92759c0c8262694830ab4799abd1a99cc41376dd44ee48837621526aaff51a9 |
+| 副本内 sources.json，23 份依赖源码及样本 | c92759c0c8262694830ab4799abd1a99cc41376dd44ee48837621526aaff51a9 |
 | 核心，定版清单中的 7 份运行源码 | 89fd91ec4e274fb253d8fa5a36289d635c0b55071ffd1d177237d76861fab8c9 |
 | 规划，6 份运行源码 | 9d4d5ce77e464e46feeaa294d97774971aeb3bf4829d180c20ed52b19be908bc |
 | 桌面，5 份源码 | b6f63f21524d782a79c4b2b5a66c2566ff5a3021b592d1b7d82eb9b71d6cee5a |

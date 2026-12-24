@@ -11,7 +11,7 @@ import { fixture } from './fixture.mjs'
 export async function prepareP04() {
   const report = JSON.parse(
     execFileSync(process.execPath, [
-      '.connect-src/fixtures/multi-policy/p04-replay.mjs',
+      'packages/daemon/test/fixtures/multi-policy/p04-replay.mjs',
       'dist/connect/app/core/src/progress/index.js',
       'dist/connect/app/web',
     ]),

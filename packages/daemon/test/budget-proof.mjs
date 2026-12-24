@@ -4,12 +4,16 @@ import {
   extractReconciliationProof,
   verifyReconciliationProof,
 } from '../../../dist/connect/app/core/src/progress/index.js'
-import { writeFileSync, readFileSync } from 'node:fs'
+import { writeFileSync, readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 const sha = (s) => createHash('sha256').update(s).digest('hex')
 const before = process.argv.includes('--before')
-const source = sha(readFileSync('packages/daemon/sources.json'))
+// The archived defect run is pinned to its snapshot manifest. A current run identifies the compiled core.
+const core = 'dist/connect/app/core/src/progress/'
+const source = before
+  ? sha(readFileSync('packages/daemon/sources.json'))
+  : sha(readdirSync(core).sort().map((f) => sha(readFileSync(core + f))).join('\n'))
 if (before) assert.equal(source, '023ea0781aea7b1f8eabc5549194073e3a650f11122c1e609e326b5aa8052013')
 const bDb = new Progress(':memory:', { workspaceId: 'sim', deviceId: 'local' })
 try {

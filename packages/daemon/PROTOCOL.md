@@ -503,5 +503,5 @@ const receipt = await service.decide(p.id, request, meta)
      - `updateEvidence` 提交 `expectedRevision`、`expectedQuestionVersion`、`expectedEvidenceVersion`、`expectedPhase` 乐观并发条件；`withdrawDecision` 必须携带同证据版本的 `decision`（含完整 `profiles` 与 `options[].ranks`）并保留 `cardVersion`；`correctDecision` 以节点最新 `decision.evidenceVersion` 为准。
      - `trustedRuleVersion` 仅由可信旧库记录传给 `inspect`/`replay`，绝不从客户端或模型推定；`budget.usd: null` 合法放行；`rejectForgedSource` 拒绝任何非 `'hive-v1'` 的客户端显式 `ruleVersion`。
   3. **`hive-timeline`（桌面正式 5 文件 + `index.html`）**：
-     - 宿主静态白名单提供 5 文件 + CSP 兼容 `web/index.html`（外链 `/client.js`，严格 `script-src 'self'` 无 `unsafe-inline`），`sources.json` 同时记录桌面 5 文件与上游 `packages/desktop/index.html`。
+     - 宿主静态白名单提供 5 文件 + CSP 兼容 `web/index.html`（外链 `/client.js`，严格 `script-src 'self'` 无 `unsafe-inline`），`sources.mjs` 列出桌面 5 文件与上游 `packages/desktop/index.html`。
      - 桌面按结构化路由/属性处理含冒号的真实 `card.id`（`<planId>:<seq>`）与隐式终态签收卡；按 `withdrawal` 与 `decisionRecord.actor === 'system'` 区分系统撤回/系统推荐与本人决定；以 `Boolean(service?.correctDecision)` 接入原节点 `POST /api/correctDecision` 纠正入口。

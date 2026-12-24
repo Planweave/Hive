@@ -1,4 +1,4 @@
-// Run in a new private directory; never rebuild the original dist/connect, change the pinned snapshot or reuse old logs.
+// Run in a new private directory; never rebuild the original dist/connect or reuse old logs.
 import { createHash } from 'node:crypto'
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -17,7 +17,9 @@ mkdirSync(join(out, 'temp'), { mode: 0o700 })
 copy(join(root, 'package.json'), 'package.json')
 copy(join(root, 'tsconfig.base.json'), 'tsconfig.base.json')
 copy(join(evidence, 'before/packages/core/src/types.ts'), 'packages/core/src/types.ts')
-copy(join(evidence, mode === 'before' ? 'baseline/.connect-src' : 'desktop2/.connect-src'), '.connect-src')
+if (mode === 'before') copy(join(evidence, 'baseline/.connect-src'), '.connect-src')
+// The archived host brings its own snapshot builder. The current one builds from packages/.
+if (mode !== 'before') copy(join(evidence, 'desktop2/.connect-src/packages'), 'packages')
 copy(mode === 'before' ? join(evidence, 'baseline/daemon') : join(root, 'packages/daemon'), 'packages/daemon')
 if (mode === 'before') {
   copy(join(root, 'packages/daemon/test/budget-proof.mjs'), 'packages/daemon/test/budget-proof.mjs')
@@ -36,11 +38,9 @@ if (mode === 'before') {
       const entry = manifest.sources.find((s) => s.path === 'packages/adapters/planner/' + name)
       assert(entry)
       assert.equal(hash(join(evidence, 'contract-src', name)), sha)
-      copy(join(evidence, 'contract-src', name), '.connect-src/' + entry.path)
-      entry.sha256 = sha
+      copy(join(evidence, 'contract-src', name), entry.path)
     }
   }
-  writeFileSync(join(out, 'packages/daemon/sources.json'), JSON.stringify(manifest, null, 2) + '\n')
 }
 const invoke = (log, ...args) => {
   const result = spawnSync(process.execPath, args, {

@@ -12,13 +12,13 @@ import {
   symlinkSync,
   writeFileSync,
 } from 'node:fs'
-import { dirname, join, relative, resolve } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import assert from 'node:assert/strict'
+import { copyAssets, sources, stageSources } from './sources.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
 process.chdir(root)
 
-const BASELINE = '7f1fd4999bab17259de45c5b60c475d13bf67a8e'
 const PROTECTED_R4 = 'dist/connect-r4-5ab1ca06bc23'
 
 const hashBytes = (buf) => createHash('sha256').update(buf).digest('hex')
@@ -59,46 +59,15 @@ function fingerprintProtectedR4() {
   )
 }
 
-const args = process.argv.slice(2)
-const fromWorkspaces = args.includes('--from-workspaces')
-const manifestArgIdx = args.indexOf('--manifest')
-const manifestPath =
-  manifestArgIdx >= 0 && args[manifestArgIdx + 1]
-    ? resolve(args[manifestArgIdx + 1])
-    : join(root, 'packages/daemon/sources.json')
-
 const r4Before = fingerprintProtectedR4()
-const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-assert.equal(manifest.baseline, BASELINE, '基线提交号不匹配')
-assert(Array.isArray(manifest.sources) && manifest.sources.length > 0, '源码清单为空')
-
-// Verify and load real source files strictly (never reading prebuilt dist/latest).
-const resolvedSources = manifest.sources.map((entry) => {
-  assert(!entry.path.includes('/dist/') && !entry.path.startsWith('dist/'), '禁止引用旧 dist 产物')
-  const baseDir = fromWorkspaces
-    ? resolve(root, '..', entry.workspace)
-    : join(root, '.connect-src')
-  if (fromWorkspaces) {
-    assert.equal(
-      execFileSync('git', ['-C', baseDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-      BASELINE,
-      `${entry.workspace} 基线不一致`,
-    )
-  }
-  const file = join(baseDir, entry.path)
-  assert.equal(realpathSync(file), file, '拒绝符号链接源码: ' + file)
-  assert(lstatSync(file).isFile(), '源码缺失: ' + file)
-  const bytes = readFileSync(file)
-  const actualSha = hashBytes(bytes)
-  if (!fromWorkspaces) {
-    assert.equal(actualSha, entry.sha256, `源码摘要不匹配: ${entry.path}`)
-  }
-  return { ...entry, sha256: actualSha, bytes }
-})
-
 const effectiveManifest = {
-  baseline: BASELINE,
-  sources: resolvedSources.map(({ bytes: _b, ...rest }) => rest),
+  sources: Object.entries(sources).flatMap(([group, files]) =>
+    files.map((path) => {
+      assert.equal(realpathSync(path), join(root, path), '拒绝符号链接源码: ' + path)
+      assert(lstatSync(path).isFile(), '源码缺失: ' + path)
+      return { group, path, sha256: hashFile(path) }
+    }),
+  ),
 }
 const manifestJson = JSON.stringify(effectiveManifest, null, 2) + '\n'
 const daemonFiles = walkFiles(join(root, 'packages/daemon/src')).concat(
@@ -124,23 +93,16 @@ assert.notEqual(resolve(releaseDir), resolve(PROTECTED_R4), '绝不允许覆盖 
 rmSync(releaseDir, { recursive: true, force: true })
 mkdirSync(releaseDir, { recursive: true })
 
-// 1. Copy verified sources into isolated release .connect-src and stage/src
-const relConnectSrc = join(releaseDir, '.connect-src')
+// 1. Stage the sources and keep a copy of every input in the release
 const stageSrc = join(releaseDir, 'stage-src')
 const outApp = join(releaseDir, 'app')
 const verifyOut = join(releaseDir, 'recompile-verify')
 
-for (const entry of resolvedSources) {
-  const dest = join(relConnectSrc, entry.path)
-  mkdirSync(dirname(dest), { recursive: true })
-  writeFileSync(dest, entry.bytes)
+for (const entry of effectiveManifest.sources) {
+  cpSync(entry.path, join(releaseDir, entry.path))
 }
 
-for (const sub of ['core/src/progress', 'adapters/planner']) {
-  cpSync(join(relConnectSrc, 'packages', sub), join(stageSrc, sub), { recursive: true })
-}
-cpSync(join(root, 'packages/core/src/types.ts'), join(stageSrc, 'core/src/types.ts'))
-cpSync(join(root, 'packages/daemon/src'), join(stageSrc, 'daemon'), { recursive: true })
+stageSources(stageSrc)
 
 // Write isolated tsconfig and compile from real sources ONLY
 const isoTsconfig = join(releaseDir, 'tsconfig.build.json')
@@ -183,15 +145,7 @@ rmSync(stageSrc, { recursive: true, force: true })
 rmSync(isoTsconfig, { force: true })
 
 // 2. Copy non-TS runtime assets (SKILL.md, hermes.py, desktop web, daemon web)
-for (const name of ['SKILL.md', 'hermes.py']) {
-  cpSync(
-    join(relConnectSrc, 'packages/adapters/planner', name),
-    join(outApp, 'adapters/planner', name),
-  )
-}
-mkdirSync(join(outApp, 'web'), { recursive: true })
-cpSync(join(relConnectSrc, 'packages/desktop'), join(outApp, 'web'), { recursive: true })
-cpSync(join(root, 'packages/daemon/web'), join(outApp, 'web'), { recursive: true })
+copyAssets(outApp)
 
 // 3. Copy host package metadata, daemon sources/tests/docs/fixtures, and create dist/connect/app symlink
 cpSync(join(root, 'package.json'), join(releaseDir, 'package.json'))
@@ -211,11 +165,11 @@ const hostManifest = sha256Manifest(releaseDir, hostFiles)
 writeFileSync(join(releaseDir, 'runtime.sha256'), runtimeManifest)
 writeFileSync(join(releaseDir, 'host.sha256'), hostManifest)
 
-const groupDigest = (ws) =>
+const groupDigest = (group) =>
   hashBytes(
     Buffer.from(
       effectiveManifest.sources
-        .filter((s) => s.workspace === ws)
+        .filter((s) => s.group === group)
         .map((s) => `${s.sha256}  ${s.path}`)
         .join('\n') + '\n',
     ),
@@ -224,8 +178,6 @@ const groupDigest = (ws) =>
 const summary = {
   release: releaseName,
   path: `dist/${releaseName}`,
-  baseline: BASELINE,
-  sourceMode: fromWorkspaces ? 'workspaces' : 'snapshot',
   builtAt: new Date().toISOString(),
   compiledJsFiles: compiledA.length,
   runtimeFileCount: runtimeFiles.length,
@@ -238,10 +190,9 @@ const summary = {
   },
   digests: {
     sourcesJson: hashBytes(Buffer.from(manifestJson)),
-    core: groupDigest('hive-progress'),
-    planner: groupDigest('hive-planner'),
-    desktop: groupDigest('hive-timeline'),
-    evidence: groupDigest('hive-evidence'),
+    core: groupDigest('core'),
+    planner: groupDigest('planner'),
+    desktop: groupDigest('desktop'),
     runtimeSha256: hashBytes(Buffer.from(runtimeManifest)),
     hostSha256: hashBytes(Buffer.from(hostManifest)),
   },

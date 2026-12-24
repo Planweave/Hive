@@ -40,7 +40,7 @@ assert.equal(origTestHashBefore, manifest.original61Tests.sha256, '61 项原测�
 const origStage = mkdtempSync(join(tmpdir(), 'hive-orig61-'))
 mkdirSync(join(origStage, 'packages/core/src/progress'), { recursive: true })
 mkdirSync(join(origStage, 'packages/core/test'), { recursive: true })
-// Copy real source files from .connect-src/packages/core/src/progress + packages/core/src/types.ts
+// Copy real source files from packages/core/src/progress + packages/core/src/types.ts
 for (const f of [
   'types.ts',
   'corrections.ts',
@@ -57,7 +57,7 @@ for (const f of [
   'index.ts',
 ]) {
   copyFileSync(
-    join(root, '.connect-src/packages/core/src/progress', f),
+    join(root, 'packages/core/src/progress', f),
     join(origStage, 'packages/core/src/progress', f),
   )
 }

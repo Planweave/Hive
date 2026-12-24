@@ -17,14 +17,11 @@
 - 浏览器联调依赖本机 Chrome 及已有 `dist/connect/browser/node_modules/playwright`
 - 真实 Hermes 小目标抽检依赖本机已有 `.hive-python/bin/python` 与已登录 Codex（不复制依赖缓存或用户配置）
 
-## 2. 保护性核对（R4 封存副本与冻结快照）
+## 2. 保护性核对（R4 封存副本）
 
 ```sh
 # 确认 R4 封存副本完全未改动
 (cd dist/connect-r4-5ab1ca06bc23 && shasum -a 256 -c runtime.sha256 && shasum -a 256 -c host.sha256)
-
-# 校验当前 29 份真实源文件快照与 packages/daemon/sources.json 一致
-fnm exec --using=24.17.0 node packages/daemon/snapshot.mjs
 ```
 
 ## 3. 第 2 轮返工的固定副本复跑
@@ -54,7 +51,7 @@ bash dist/v1-host-rework-1/resumed/replay-question.sh
 - `replay-desktop3.sh` 使用 9de09e4a3d0c，桌面第 3 轮，其他运行源码同上。首次编译后按清单核对新版测试脚本，在单独目录执行。复合硬约束 4 组业务失败使进程退出码为 1，查看输出目录的 `check/multi.log`。三份 replay 脚本均可加参数 `build`，仅做隔离构建复核。
 - `replay-question.sh` 使用 71863049eb9e，包含新增的原题事实及原视角重启核对，也保留独立双稿和复合条件失败。
 - `rerun-host.mjs host` 和 `contract` 仅供回溯核心第 2 轮和规划器旧对照。旧版实测材料见 `dist/v1-host-rework-1/resumed/integration/docs-pre-integration/`。
-- 原 `.connect-src` 仍为旧开发快照。直接在根目录运行 connect:build 会覆盖历史编译目录，不能用于复现返工后结果。
+- connect:build 直接编译当前 `packages/`，不再使用 `.connect-src` 快照。在根目录运行会覆盖历史编译目录，不能用于复现返工后结果。
 
 ## 4. 旧快照的隔离样本入口
 
