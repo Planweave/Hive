@@ -1,0 +1,132 @@
+[
+  {
+    "modelOutput": {
+      "name": "【模拟】5 天交流会",
+      "goal": "【模拟】筹备一场 40 人交流会，改成 5 天，增加预算审批步骤，交付预算表和执行清单",
+      "minutes": 7200,
+      "success": "可预览",
+      "mode": "delivery",
+      "limitation": "",
+      "nodes": [
+        {
+          "title": "确认参会名单",
+          "instruction": "确认参会名单",
+          "minutes": 1,
+          "depends": [],
+          "policy": "反馈",
+          "why": "需验证",
+          "gate": "本人审核",
+          "capability": "human.choose",
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "purpose": "none"
+        },
+        {
+          "title": "预算审批",
+          "instruction": "预算审批",
+          "minutes": 1,
+          "depends": [
+            1
+          ],
+          "policy": "反馈",
+          "why": "需验证",
+          "gate": "本人审核",
+          "capability": "human.choose",
+          "choices": [
+            "批准",
+            "暂缓"
+          ],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "purpose": "none"
+        },
+        {
+          "title": "预算表",
+          "instruction": "预算表",
+          "minutes": 1,
+          "depends": [
+            2
+          ],
+          "policy": "交付",
+          "why": "需验证",
+          "gate": "本人审核",
+          "capability": "ai.compose",
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "purpose": "deliverable"
+        },
+        {
+          "title": "执行清单",
+          "instruction": "执行清单",
+          "minutes": 1,
+          "depends": [
+            2
+          ],
+          "policy": "交付",
+          "why": "需验证",
+          "gate": "本人审核",
+          "capability": "ai.compose",
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "purpose": "deliverable"
+        }
+      ]
+    },
+    "data": "【模拟】计划、目标、文件名与模型响应。真实本机 HTTP、SQLite、Chrome 和正式页面",
+    "retainedDraft": {
+      "sourceGoal": "【模拟】筹备一场 40 人交流会",
+      "goal": "【模拟】筹备一场 40 人交流会",
+      "name": "【模拟】筹备一场 40 人交流会",
+      "minutes": 30,
+      "nodes": [
+        {
+          "kind": "user",
+          "executor": "user",
+          "id": "n1",
+          "title": "确认参会名单",
+          "instruction": "确认参会名单",
+          "minutes": 1,
+          "capability": "human.choose",
+          "type": "decision",
+          "policy": "反馈",
+          "why": "需验证",
+          "gate": "本人审核",
+          "dependsOn": [],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        },
+        {
+          "kind": "ai",
+          "executor": "ai",
+          "purpose": "deliverable",
+          "id": "n2",
+          "title": "活动方案",
+          "instruction": "活动方案",
+          "minutes": 1,
+          "capability": "ai.compose",
+          "type": "ai",
+          "policy": "交付",
+          "why": "需验证",
+          "gate": "本人审核",
+          "dependsOn": [
+            "n1"
+          ],
+          "choices": [],
+          "seconds": 0,
+          "modelTier": "cheap",
+          "status": "planned"
+        }
+      ]
+    },
+    "request": {
+      "request": {
+        "text": "改成 5 天，增加预算审批步骤，交付预算表和执行清单"
+      }
+    }
+  }
+]

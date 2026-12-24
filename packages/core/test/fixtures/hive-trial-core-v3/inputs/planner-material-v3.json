@@ -1,0 +1,144 @@
+{
+  "materials": [
+    {
+      "id": "east-quote",
+      "name": "【模拟】east-quote",
+      "content": "甲记录 101",
+      "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+    },
+    {
+      "id": "west-quote",
+      "name": "【模拟】west-quote",
+      "content": "乙记录 257",
+      "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+    },
+    {
+      "id": "shared",
+      "name": "【模拟】shared",
+      "content": "共享说明",
+      "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "choices": [
+        "甲",
+        "乙"
+      ],
+      "dependsOn": [],
+      "materialRefs": []
+    },
+    {
+      "id": "n2",
+      "dependsOn": [
+        "n1"
+      ],
+      "optionExclusive": true,
+      "exclusiveDecisionNodeId": "n1",
+      "exclusiveForOptionId": "甲",
+      "materialRefs": [
+        {
+          "id": "east-quote",
+          "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+        },
+        {
+          "id": "shared",
+          "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "dependsOn": [
+        "n1"
+      ],
+      "optionExclusive": true,
+      "exclusiveDecisionNodeId": "n1",
+      "exclusiveForOptionId": "乙",
+      "materialRefs": [
+        {
+          "id": "west-quote",
+          "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+        },
+        {
+          "id": "shared",
+          "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "dependsOn": [
+        "n2",
+        "n3"
+      ],
+      "researchEvidenceNodeIds": [
+        "n2",
+        "n3"
+      ],
+      "materialRefs": []
+    },
+    {
+      "id": "n5",
+      "dependsOn": [
+        "n4"
+      ],
+      "materialRefs": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "【模拟】甲合法",
+      "nodeId": "n2",
+      "refs": [
+        {
+          "id": "east-quote",
+          "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+        },
+        {
+          "id": "shared",
+          "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "【模拟】甲越界",
+      "nodeId": "n2",
+      "refs": [
+        {
+          "id": "west-quote",
+          "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "【模拟】甲错摘要",
+      "nodeId": "n2",
+      "refs": [
+        {
+          "id": "east-quote",
+          "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "【模拟】乙合法",
+      "nodeId": "n3",
+      "refs": [
+        {
+          "id": "west-quote",
+          "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+        },
+        {
+          "id": "shared",
+          "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+        }
+      ],
+      "ok": true
+    }
+  ]
+}

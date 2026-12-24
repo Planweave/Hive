@@ -1,0 +1,78 @@
+{
+  "sha256": "e478e2e29e2561dfaf0778e937c5442eff0bfffccd55ac14f2797d29a38d0d29",
+  "events": [
+    {
+      "command": {
+        "plan": {
+          "name": "【模拟】邀请函",
+          "goal": "【模拟】写邀请函",
+          "success": "可预览",
+          "nodes": [
+            {
+              "kind": "ai",
+              "executor": "ai",
+              "purpose": "material",
+              "id": "n1",
+              "title": "共同资料",
+              "instruction": "共同资料",
+              "minutes": 1,
+              "capability": "ai.compose",
+              "type": "ai",
+              "policy": "探索",
+              "why": "需验证",
+              "gate": "本人审核",
+              "dependsOn": [],
+              "choices": [],
+              "seconds": 0,
+              "modelTier": "cheap",
+              "status": "planned"
+            },
+            {
+              "kind": "ai",
+              "executor": "ai",
+              "purpose": "deliverable",
+              "id": "n2",
+              "title": "甲",
+              "instruction": "甲",
+              "minutes": 1,
+              "capability": "ai.compose",
+              "type": "ai",
+              "policy": "交付",
+              "why": "需验证",
+              "gate": "本人审核",
+              "dependsOn": [
+                "n1"
+              ],
+              "choices": [],
+              "seconds": 0,
+              "modelTier": "cheap",
+              "status": "planned"
+            },
+            {
+              "kind": "ai",
+              "executor": "ai",
+              "purpose": "deliverable",
+              "id": "n3",
+              "title": "乙",
+              "instruction": "乙",
+              "minutes": 1,
+              "capability": "ai.compose",
+              "type": "ai",
+              "policy": "交付",
+              "why": "需验证",
+              "gate": "本人审核",
+              "dependsOn": [
+                "n1"
+              ],
+              "choices": [],
+              "seconds": 0,
+              "modelTier": "cheap",
+              "status": "planned"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "calls": []
+}

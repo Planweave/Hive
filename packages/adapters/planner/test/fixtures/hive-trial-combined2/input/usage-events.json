@@ -1,0 +1,797 @@
+{
+  "source": "【模拟】两件并行，实际核心与 SQLite，调用日志仅为模拟",
+  "calls": [
+    {
+      "actor": "chief",
+      "command": {
+        "type": "create",
+        "plan": {
+          "id": "sim",
+          "ruleVersion": "hive-v1",
+          "mode": "delivery",
+          "name": "【模拟】两篇朗读稿",
+          "goal": "【模拟】写两篇寓言",
+          "success": "【模拟】有完整正文",
+          "nodes": [
+            {
+              "id": "a",
+              "title": "【模拟】a",
+              "policy": "交付",
+              "why": "【模拟】说明",
+              "gate": "【模拟】预览",
+              "kind": "ai",
+              "purpose": "deliverable",
+              "dependsOn": []
+            },
+            {
+              "id": "b",
+              "title": "【模拟】b",
+              "policy": "交付",
+              "why": "【模拟】说明",
+              "gate": "【模拟】预览",
+              "kind": "ai",
+              "purpose": "deliverable",
+              "dependsOn": []
+            }
+          ],
+          "budget": {
+            "tokens": 5
+          }
+        }
+      },
+      "key": "r1",
+      "id": "01MAHCBHG06PAS4HRNN8R8VAHV",
+      "duplicate": false
+    },
+    {
+      "actor": "user",
+      "command": {
+        "type": "decide",
+        "cardId": "sim:1",
+        "version": 1,
+        "approve": true
+      },
+      "key": "r2",
+      "id": "01MAHCBHG0ZDKDP30A7VWF9PQX",
+      "duplicate": false
+    },
+    {
+      "actor": "system",
+      "command": {
+        "type": "dispatch",
+        "nodeId": "a",
+        "revision": 2
+      },
+      "key": "r3",
+      "id": "01MAHCBHG0X5RNPPRD17REAKZW",
+      "duplicate": false
+    },
+    {
+      "actor": "system",
+      "command": {
+        "type": "dispatch",
+        "nodeId": "b",
+        "revision": 3
+      },
+      "key": "r4",
+      "id": "01MAHCBHG0RDAPE320NN0YJYWH",
+      "duplicate": false
+    },
+    {
+      "actor": "system",
+      "command": {
+        "type": "recordUsage",
+        "callId": "execution-0",
+        "nodeId": "a",
+        "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+        "phase": "execution",
+        "usage": {
+          "tokens": 3,
+          "usd": 0
+        }
+      },
+      "key": "r5",
+      "id": "01MAHCBHG0SFQ1SR5K0CQKMDA2",
+      "duplicate": false
+    },
+    {
+      "actor": "system",
+      "command": {
+        "type": "recordUsage",
+        "callId": "execution-1",
+        "nodeId": "b",
+        "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+        "phase": "execution",
+        "usage": {
+          "tokens": 3,
+          "usd": 0
+        }
+      },
+      "key": "r6",
+      "id": "01MAHCBHG003Y7SJRPKQ4R8Z3C",
+      "duplicate": false
+    },
+    {
+      "actor": "system",
+      "command": {
+        "type": "recordUsage",
+        "callId": "execution-1",
+        "nodeId": "b",
+        "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+        "phase": "execution",
+        "usage": {
+          "tokens": 3,
+          "usd": 0
+        }
+      },
+      "key": "duplicate",
+      "id": "01MAHCBHG003Y7SJRPKQ4R8Z3C",
+      "duplicate": true
+    },
+    {
+      "actor": "worker",
+      "command": {
+        "type": "submit",
+        "nodeId": "a",
+        "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+        "result": {
+          "summary": "【模拟】已返回",
+          "artifacts": [
+            {
+              "path": "sim/a",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        }
+      },
+      "key": "r7",
+      "id": "01MAHCBHG08HBCJACG0890QPRD",
+      "duplicate": false
+    },
+    {
+      "actor": "worker",
+      "command": {
+        "type": "submit",
+        "nodeId": "b",
+        "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+        "result": {
+          "summary": "【模拟】已返回",
+          "artifacts": [
+            {
+              "path": "sim/b",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ]
+        }
+      },
+      "key": "r8",
+      "id": "01MAHCBHG0XZYYBSHZJFJPE4R8",
+      "duplicate": false
+    },
+    {
+      "actor": "system",
+      "command": {
+        "type": "verify",
+        "nodeId": "a",
+        "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+        "ok": true,
+        "reason": "【模拟】已核对"
+      },
+      "key": "r9",
+      "error": "NOT_ACTIVE"
+    },
+    {
+      "actor": "user",
+      "command": {
+        "type": "decide",
+        "cardId": "sim:2",
+        "version": 2,
+        "approve": true,
+        "extend": {
+          "tokens": 1
+        }
+      },
+      "key": "r10",
+      "error": "BUDGET_EXHAUSTED"
+    },
+    {
+      "actor": "user",
+      "command": {
+        "type": "decide",
+        "cardId": "sim:2",
+        "version": 2,
+        "approve": true,
+        "extend": {
+          "tokens": 5
+        }
+      },
+      "key": "r11",
+      "id": "01MAHCBHG0Z5FRFBF9GDGX7B88",
+      "duplicate": false
+    },
+    {
+      "actor": "system",
+      "command": {
+        "type": "recordUsage",
+        "callId": "review-0",
+        "nodeId": "a",
+        "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+        "phase": "review",
+        "usage": {
+          "tokens": 1,
+          "usd": 0.01
+        }
+      },
+      "key": "r12",
+      "id": "01MAHCBHG0KKCQFHBGS1YX4DQA",
+      "duplicate": false
+    },
+    {
+      "actor": "system",
+      "command": {
+        "type": "verify",
+        "nodeId": "a",
+        "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+        "ok": true,
+        "reason": "【模拟】已核对"
+      },
+      "key": "r13",
+      "id": "01MAHCBHG0NHBZAA125227KS97",
+      "duplicate": false
+    },
+    {
+      "actor": "system",
+      "command": {
+        "type": "recordUsage",
+        "callId": "review-1",
+        "nodeId": "b",
+        "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+        "phase": "review",
+        "usage": {
+          "tokens": 1
+        }
+      },
+      "key": "r14",
+      "id": "01MAHCBHG0JBY6NZ52JC0PANAH",
+      "duplicate": false
+    },
+    {
+      "actor": "system",
+      "command": {
+        "type": "verify",
+        "nodeId": "b",
+        "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+        "ok": true,
+        "reason": "【模拟】已核对"
+      },
+      "key": "r15",
+      "id": "01MAHCBHG0W31TZ51YNCDK35SJ",
+      "duplicate": false
+    },
+    {
+      "actor": "user",
+      "command": {
+        "type": "decide",
+        "cardId": "sim:3",
+        "version": 3,
+        "approve": true,
+        "previewed": [
+          {
+            "nodeId": "a",
+            "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+            "version": 1,
+            "path": "sim/a",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "nodeId": "b",
+            "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+            "version": 1,
+            "path": "sim/b",
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      },
+      "key": "r16",
+      "id": "01MAHCBHG0W7JFS68DSJW82QMH",
+      "duplicate": false
+    }
+  ],
+  "states": [
+    {
+      "name": "两件调用均已返回，合计触顶，尚未收件",
+      "stage": "tripped",
+      "revision": 6,
+      "usage": {
+        "tokens": 6,
+        "usd": 0,
+        "activeMinutes": 0
+      },
+      "nodes": [
+        [
+          "a",
+          "running",
+          "running",
+          "01MAHCBHG0X5RNPPRD17REAKZW"
+        ],
+        [
+          "b",
+          "running",
+          "running",
+          "01MAHCBHG0RDAPE320NN0YJYWH"
+        ]
+      ],
+      "checks": [],
+      "dispatchable": [],
+      "cards": [
+        {
+          "id": "sim:2",
+          "version": 2,
+          "kind": "budget",
+          "targets": []
+        }
+      ]
+    },
+    {
+      "name": "触顶后保留两件结果，检查不启动",
+      "stage": "tripped",
+      "revision": 8,
+      "usage": {
+        "tokens": 6,
+        "usd": 0,
+        "activeMinutes": 0
+      },
+      "nodes": [
+        [
+          "a",
+          "submitted",
+          "paused",
+          null
+        ],
+        [
+          "b",
+          "submitted",
+          "paused",
+          null
+        ]
+      ],
+      "checks": [],
+      "dispatchable": [],
+      "cards": [
+        {
+          "id": "sim:2",
+          "version": 2,
+          "kind": "budget",
+          "targets": []
+        }
+      ]
+    },
+    {
+      "name": "本人扩额后待验两件，无须重派",
+      "stage": "active",
+      "revision": 9,
+      "usage": {
+        "tokens": 6,
+        "usd": 0,
+        "activeMinutes": 0
+      },
+      "nodes": [
+        [
+          "a",
+          "submitted",
+          "waiting",
+          null
+        ],
+        [
+          "b",
+          "submitted",
+          "waiting",
+          null
+        ]
+      ],
+      "checks": [
+        "a",
+        "b"
+      ],
+      "dispatchable": [],
+      "cards": []
+    },
+    {
+      "name": "签收重启",
+      "stage": "signed",
+      "revision": 14,
+      "usage": {
+        "tokens": 8,
+        "usd": 0.01,
+        "activeMinutes": 0
+      },
+      "usageUnknown": {
+        "tokens": 0,
+        "usd": 1
+      },
+      "nodes": [
+        [
+          "a",
+          "done",
+          "done",
+          null
+        ],
+        [
+          "b",
+          "done",
+          "done",
+          null
+        ]
+      ],
+      "checks": [],
+      "dispatchable": [],
+      "cards": []
+    }
+  ],
+  "reopens": 3,
+  "events": [
+    {
+      "id": "01MAHCBHG06PAS4HRNN8R8VAHV",
+      "requestId": "r1",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "chief",
+      "command": {
+        "type": "create",
+        "plan": {
+          "id": "sim",
+          "ruleVersion": "hive-v1",
+          "mode": "delivery",
+          "name": "【模拟】两篇朗读稿",
+          "goal": "【模拟】写两篇寓言",
+          "success": "【模拟】有完整正文",
+          "nodes": [
+            {
+              "id": "a",
+              "title": "【模拟】a",
+              "policy": "交付",
+              "why": "【模拟】说明",
+              "gate": "【模拟】预览",
+              "kind": "ai",
+              "purpose": "deliverable",
+              "dependsOn": []
+            },
+            {
+              "id": "b",
+              "title": "【模拟】b",
+              "policy": "交付",
+              "why": "【模拟】说明",
+              "gate": "【模拟】预览",
+              "kind": "ai",
+              "purpose": "deliverable",
+              "dependsOn": []
+            }
+          ],
+          "budget": {
+            "tokens": 5
+          }
+        }
+      },
+      "revision": 1,
+      "correctionVersion": 1,
+      "tools": [],
+      "materialScopeVersion": 1
+    },
+    {
+      "id": "01MAHCBHG0ZDKDP30A7VWF9PQX",
+      "requestId": "r2",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "user",
+      "command": {
+        "type": "decide",
+        "cardId": "sim:1",
+        "version": 1,
+        "approve": true
+      },
+      "revision": 2,
+      "materialScopeVersion": 1,
+      "usageVersion": 1
+    },
+    {
+      "id": "01MAHCBHG0X5RNPPRD17REAKZW",
+      "requestId": "r3",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "system",
+      "command": {
+        "type": "dispatch",
+        "nodeId": "a",
+        "revision": 2
+      },
+      "revision": 3,
+      "materialScopeVersion": 1,
+      "usageVersion": 1
+    },
+    {
+      "id": "01MAHCBHG0RDAPE320NN0YJYWH",
+      "requestId": "r4",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "system",
+      "command": {
+        "type": "dispatch",
+        "nodeId": "b",
+        "revision": 3
+      },
+      "revision": 4,
+      "materialScopeVersion": 1,
+      "usageVersion": 1
+    },
+    {
+      "id": "01MAHCBHG0SFQ1SR5K0CQKMDA2",
+      "requestId": "r5",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "system",
+      "command": {
+        "type": "recordUsage",
+        "callId": "execution-0",
+        "nodeId": "a",
+        "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+        "phase": "execution",
+        "usage": {
+          "tokens": 3,
+          "usd": 0
+        }
+      },
+      "revision": 5,
+      "usageVersion": 1
+    },
+    {
+      "id": "01MAHCBHG003Y7SJRPKQ4R8Z3C",
+      "requestId": "r6",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "system",
+      "command": {
+        "type": "recordUsage",
+        "callId": "execution-1",
+        "nodeId": "b",
+        "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+        "phase": "execution",
+        "usage": {
+          "tokens": 3,
+          "usd": 0
+        }
+      },
+      "revision": 6,
+      "usageVersion": 1
+    },
+    {
+      "id": "01MAHCBHG08HBCJACG0890QPRD",
+      "requestId": "r7",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "worker",
+      "command": {
+        "type": "submit",
+        "nodeId": "a",
+        "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+        "result": {
+          "summary": "【模拟】已返回",
+          "artifacts": [
+            {
+              "path": "sim/a",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        }
+      },
+      "revision": 7
+    },
+    {
+      "id": "01MAHCBHG0XZYYBSHZJFJPE4R8",
+      "requestId": "r8",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "worker",
+      "command": {
+        "type": "submit",
+        "nodeId": "b",
+        "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+        "result": {
+          "summary": "【模拟】已返回",
+          "artifacts": [
+            {
+              "path": "sim/b",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ]
+        }
+      },
+      "revision": 8
+    },
+    {
+      "id": "01MAHCBHG0Z5FRFBF9GDGX7B88",
+      "requestId": "r11",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "user",
+      "command": {
+        "type": "decide",
+        "cardId": "sim:2",
+        "version": 2,
+        "approve": true,
+        "extend": {
+          "tokens": 5
+        }
+      },
+      "revision": 9
+    },
+    {
+      "id": "01MAHCBHG0KKCQFHBGS1YX4DQA",
+      "requestId": "r12",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "system",
+      "command": {
+        "type": "recordUsage",
+        "callId": "review-0",
+        "nodeId": "a",
+        "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+        "phase": "review",
+        "usage": {
+          "tokens": 1,
+          "usd": 0.01
+        }
+      },
+      "revision": 10,
+      "usageVersion": 1
+    },
+    {
+      "id": "01MAHCBHG0NHBZAA125227KS97",
+      "requestId": "r13",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "system",
+      "command": {
+        "type": "verify",
+        "nodeId": "a",
+        "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+        "ok": true,
+        "reason": "【模拟】已核对"
+      },
+      "revision": 11,
+      "correctionVersion": 1
+    },
+    {
+      "id": "01MAHCBHG0JBY6NZ52JC0PANAH",
+      "requestId": "r14",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "system",
+      "command": {
+        "type": "recordUsage",
+        "callId": "review-1",
+        "nodeId": "b",
+        "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+        "phase": "review",
+        "usage": {
+          "tokens": 1
+        }
+      },
+      "revision": 12,
+      "usageVersion": 1
+    },
+    {
+      "id": "01MAHCBHG0W31TZ51YNCDK35SJ",
+      "requestId": "r15",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "system",
+      "command": {
+        "type": "verify",
+        "nodeId": "b",
+        "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+        "ok": true,
+        "reason": "【模拟】已核对"
+      },
+      "revision": 13,
+      "correctionVersion": 1
+    },
+    {
+      "id": "01MAHCBHG0W7JFS68DSJW82QMH",
+      "requestId": "r16",
+      "at": "2026-12-23T12:00:00Z",
+      "workspaceId": "local",
+      "deviceId": "sim",
+      "planId": "sim",
+      "actor": "user",
+      "command": {
+        "type": "decide",
+        "cardId": "sim:3",
+        "version": 3,
+        "approve": true,
+        "previewed": [
+          {
+            "nodeId": "a",
+            "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+            "version": 1,
+            "path": "sim/a",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "nodeId": "b",
+            "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+            "version": 1,
+            "path": "sim/b",
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      },
+      "revision": 14
+    }
+  ],
+  "packets": [
+    {
+      "planId": "sim",
+      "goal": "【模拟】写两篇寓言",
+      "success": "【模拟】有完整正文",
+      "contextFiles": [],
+      "nodeId": "a",
+      "kind": "ai",
+      "runId": "01MAHCBHG0X5RNPPRD17REAKZW",
+      "version": 1,
+      "modelTier": "medium",
+      "instruction": "【模拟】a",
+      "policy": "交付",
+      "why": "【模拟】说明",
+      "gate": "【模拟】预览",
+      "approvalCardId": "sim:1",
+      "inputs": [],
+      "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+      "purpose": "deliverable"
+    },
+    {
+      "planId": "sim",
+      "goal": "【模拟】写两篇寓言",
+      "success": "【模拟】有完整正文",
+      "contextFiles": [],
+      "nodeId": "b",
+      "kind": "ai",
+      "runId": "01MAHCBHG0RDAPE320NN0YJYWH",
+      "version": 1,
+      "modelTier": "medium",
+      "instruction": "【模拟】b",
+      "policy": "交付",
+      "why": "【模拟】说明",
+      "gate": "【模拟】预览",
+      "approvalCardId": "sim:1",
+      "inputs": [],
+      "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+      "purpose": "deliverable"
+    }
+  ]
+}

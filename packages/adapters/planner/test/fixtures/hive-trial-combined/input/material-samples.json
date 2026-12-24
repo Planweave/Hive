@@ -1,0 +1,756 @@
+[
+  {
+    "id": "F01",
+    "title": "⑥ 原始规划器样例，从甲换路并核对共享与签收",
+    "source": "【模拟】模型、任务、执行与快照，真实核心 SQLite",
+    "confirmation": {
+      "body": {
+        "draftId": "p",
+        "draftRevision": 1,
+        "deliverables": [
+          {
+            "nodeId": "n5",
+            "title": "【模拟】n5",
+            "purpose": "deliverable",
+            "kind": "ai"
+          }
+        ],
+        "budget": {},
+        "autoCorrectionLimit": 1,
+        "materialRefs": [
+          {
+            "nodeId": "n1",
+            "materialRefs": []
+          },
+          {
+            "nodeId": "n2",
+            "materialRefs": [
+              {
+                "id": "east-quote",
+                "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+              },
+              {
+                "id": "shared",
+                "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+              }
+            ]
+          },
+          {
+            "nodeId": "n3",
+            "materialRefs": [
+              {
+                "id": "west-quote",
+                "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+              },
+              {
+                "id": "shared",
+                "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+              }
+            ]
+          },
+          {
+            "nodeId": "n4",
+            "materialRefs": []
+          },
+          {
+            "nodeId": "n5",
+            "materialRefs": []
+          }
+        ]
+      },
+      "scopeDigest": "978ce871e30047252e74e49addcec20210d77b4112fec68a7fdaa1f2ad29d31f"
+    },
+    "packets": [
+      {
+        "revision": 4,
+        "body": {
+          "inputs": [
+            {
+              "id": "n1",
+              "answer": "甲"
+            }
+          ],
+          "materialRefs": [
+            {
+              "id": "east-quote",
+              "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+            },
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            }
+          ]
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "materialRefs": [
+            {
+              "id": "east-quote",
+              "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+            },
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            }
+          ],
+          "nodeId": "n2",
+          "kind": "ai",
+          "runId": "01MAH21YM0DRB2E4FR1PF6GP4G",
+          "version": 1,
+          "modelTier": "medium",
+          "instruction": "【模拟】n2",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "approvalCardId": "p:1",
+          "inputs": [
+            {
+              "id": "n1",
+              "answer": "甲"
+            }
+          ],
+          "inputDigest": "34ae5e60847dcde78a14e8a93ba548a8a5ec5f6c3961f8ae258d8a1656f81b40",
+          "purpose": "material"
+        }
+      },
+      {
+        "revision": 8,
+        "body": {
+          "inputs": [
+            {
+              "id": "n4",
+              "answer": "【模拟】A"
+            }
+          ],
+          "materialRefs": []
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "materialRefs": [],
+          "nodeId": "n5",
+          "kind": "ai",
+          "runId": "01MAH21YM0DD4B7NX52CS49ATA",
+          "version": 1,
+          "modelTier": "medium",
+          "instruction": "【模拟】n5",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "approvalCardId": "p:1",
+          "inputs": [
+            {
+              "id": "n4",
+              "answer": "【模拟】A"
+            }
+          ],
+          "inputDigest": "046df43e292911c629dc5cf130143c148d7fe6c99919c52a6ac04894a7e205bf",
+          "purpose": "deliverable"
+        }
+      },
+      {
+        "revision": 13,
+        "body": {
+          "inputs": [
+            {
+              "id": "n1",
+              "answer": "乙"
+            }
+          ],
+          "materialRefs": [
+            {
+              "id": "west-quote",
+              "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+            },
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            }
+          ]
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "materialRefs": [
+            {
+              "id": "west-quote",
+              "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+            },
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            }
+          ],
+          "nodeId": "n3",
+          "kind": "ai",
+          "runId": "01MAH21YM02FD9M2CYCETVGK6A",
+          "version": 1,
+          "modelTier": "medium",
+          "instruction": "【模拟】n3",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "approvalCardId": "p:1",
+          "inputs": [
+            {
+              "id": "n1",
+              "answer": "乙"
+            }
+          ],
+          "inputDigest": "c6397d81591a88ebf3fa7725fc566693abd12a5048374612a14ca8c2e748a42b",
+          "purpose": "material"
+        }
+      },
+      {
+        "revision": 17,
+        "body": {
+          "inputs": [
+            {
+              "id": "n4",
+              "answer": "【模拟】A"
+            }
+          ],
+          "materialRefs": []
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "materialRefs": [],
+          "nodeId": "n5",
+          "kind": "ai",
+          "runId": "01MAH21YM0S8ARXVWE16631GER",
+          "version": 2,
+          "modelTier": "medium",
+          "instruction": "【模拟】n5",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "approvalCardId": "01MAH21YM0A1TD1Q4934GANSTX",
+          "inputs": [
+            {
+              "id": "n4",
+              "answer": "【模拟】A"
+            }
+          ],
+          "inputDigest": "046df43e292911c629dc5cf130143c148d7fe6c99919c52a6ac04894a7e205bf",
+          "purpose": "deliverable"
+        }
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "title": "⑥ 原始规划器样例，从乙换路并核对共享与签收",
+    "source": "【模拟】模型、任务、执行与快照，真实核心 SQLite",
+    "confirmation": {
+      "body": {
+        "draftId": "p",
+        "draftRevision": 1,
+        "deliverables": [
+          {
+            "nodeId": "n5",
+            "title": "【模拟】n5",
+            "purpose": "deliverable",
+            "kind": "ai"
+          }
+        ],
+        "budget": {},
+        "autoCorrectionLimit": 1,
+        "materialRefs": [
+          {
+            "nodeId": "n1",
+            "materialRefs": []
+          },
+          {
+            "nodeId": "n2",
+            "materialRefs": [
+              {
+                "id": "east-quote",
+                "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+              },
+              {
+                "id": "shared",
+                "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+              }
+            ]
+          },
+          {
+            "nodeId": "n3",
+            "materialRefs": [
+              {
+                "id": "west-quote",
+                "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+              },
+              {
+                "id": "shared",
+                "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+              }
+            ]
+          },
+          {
+            "nodeId": "n4",
+            "materialRefs": []
+          },
+          {
+            "nodeId": "n5",
+            "materialRefs": []
+          }
+        ]
+      },
+      "scopeDigest": "978ce871e30047252e74e49addcec20210d77b4112fec68a7fdaa1f2ad29d31f"
+    },
+    "packets": [
+      {
+        "revision": 4,
+        "body": {
+          "inputs": [
+            {
+              "id": "n1",
+              "answer": "乙"
+            }
+          ],
+          "materialRefs": [
+            {
+              "id": "west-quote",
+              "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+            },
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            }
+          ]
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "materialRefs": [
+            {
+              "id": "west-quote",
+              "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+            },
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            }
+          ],
+          "nodeId": "n3",
+          "kind": "ai",
+          "runId": "01MAH21YM0XFHYFKCNA2R899DB",
+          "version": 1,
+          "modelTier": "medium",
+          "instruction": "【模拟】n3",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "approvalCardId": "p:1",
+          "inputs": [
+            {
+              "id": "n1",
+              "answer": "乙"
+            }
+          ],
+          "inputDigest": "c6397d81591a88ebf3fa7725fc566693abd12a5048374612a14ca8c2e748a42b",
+          "purpose": "material"
+        }
+      },
+      {
+        "revision": 8,
+        "body": {
+          "inputs": [
+            {
+              "id": "n4",
+              "answer": "【模拟】A"
+            }
+          ],
+          "materialRefs": []
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "materialRefs": [],
+          "nodeId": "n5",
+          "kind": "ai",
+          "runId": "01MAH21YM04J2F4GY583T05HTC",
+          "version": 1,
+          "modelTier": "medium",
+          "instruction": "【模拟】n5",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "approvalCardId": "p:1",
+          "inputs": [
+            {
+              "id": "n4",
+              "answer": "【模拟】A"
+            }
+          ],
+          "inputDigest": "046df43e292911c629dc5cf130143c148d7fe6c99919c52a6ac04894a7e205bf",
+          "purpose": "deliverable"
+        }
+      },
+      {
+        "revision": 13,
+        "body": {
+          "inputs": [
+            {
+              "id": "n1",
+              "answer": "甲"
+            }
+          ],
+          "materialRefs": [
+            {
+              "id": "east-quote",
+              "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+            },
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            }
+          ]
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "materialRefs": [
+            {
+              "id": "east-quote",
+              "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+            },
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            }
+          ],
+          "nodeId": "n2",
+          "kind": "ai",
+          "runId": "01MAH21YM0TDTZ9XNJ1GCX8JXK",
+          "version": 1,
+          "modelTier": "medium",
+          "instruction": "【模拟】n2",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "approvalCardId": "p:1",
+          "inputs": [
+            {
+              "id": "n1",
+              "answer": "甲"
+            }
+          ],
+          "inputDigest": "34ae5e60847dcde78a14e8a93ba548a8a5ec5f6c3961f8ae258d8a1656f81b40",
+          "purpose": "material"
+        }
+      },
+      {
+        "revision": 17,
+        "body": {
+          "inputs": [
+            {
+              "id": "n4",
+              "answer": "【模拟】A"
+            }
+          ],
+          "materialRefs": []
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "materialRefs": [],
+          "nodeId": "n5",
+          "kind": "ai",
+          "runId": "01MAH21YM0Q6GAMPHJGJ6NESB7",
+          "version": 2,
+          "modelTier": "medium",
+          "instruction": "【模拟】n5",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "approvalCardId": "01MAH21YM0G504PFPAJ63XQYCR",
+          "inputs": [
+            {
+              "id": "n4",
+              "answer": "【模拟】A"
+            }
+          ],
+          "inputDigest": "046df43e292911c629dc5cf130143c148d7fe6c99919c52a6ac04894a7e205bf",
+          "purpose": "deliverable"
+        }
+      }
+    ]
+  },
+  {
+    "id": "F15",
+    "title": "⑥ 节点声明顺序参与批准，指令改版不能换件",
+    "source": "【模拟】模型、任务、执行与快照，真实核心 SQLite",
+    "confirmation": {
+      "body": {
+        "draftId": "p",
+        "draftRevision": 1,
+        "deliverables": [
+          {
+            "nodeId": "draft",
+            "title": "【模拟】draft",
+            "purpose": "deliverable",
+            "kind": "ai"
+          }
+        ],
+        "budget": {
+          "tokens": 200,
+          "usd": 2
+        },
+        "autoCorrectionLimit": 0,
+        "authorization": {
+          "capabilities": [
+            "ai.compose"
+          ],
+          "denyToolTags": [],
+          "scope": "simulation",
+          "allowExternalActions": false,
+          "allowPurchase": false,
+          "requiresExplicitConfirmation": true
+        },
+        "materialRefs": [
+          {
+            "nodeId": "draft",
+            "materialRefs": [
+              {
+                "id": "shared",
+                "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+              },
+              {
+                "id": "east-quote",
+                "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+              }
+            ]
+          }
+        ]
+      },
+      "scopeDigest": "3da9c98a7228628b242353904bc01f447acc665dc0b0988dbc4ceb4606e82628"
+    },
+    "packets": [
+      {
+        "revision": 3,
+        "body": {
+          "inputs": [],
+          "materialRefs": [
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            },
+            {
+              "id": "east-quote",
+              "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+            }
+          ]
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "materialRefs": [
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            },
+            {
+              "id": "east-quote",
+              "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+            }
+          ],
+          "nodeId": "draft",
+          "kind": "ai",
+          "runId": "01MAH21YM09TQPZTS3RZ6DRND8",
+          "version": 1,
+          "modelTier": "medium",
+          "instruction": "【模拟】draft",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "approvalCardId": "p:1",
+          "inputs": [],
+          "inputDigest": "e6aec97928c50b6eb203ff672b646ec2ad8881b7957c5b4db4815c75eb0ff2a0",
+          "purpose": "deliverable"
+        }
+      },
+      {
+        "revision": 7,
+        "body": {
+          "inputs": [],
+          "materialRefs": [
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            },
+            {
+              "id": "east-quote",
+              "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+            }
+          ]
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "materialRefs": [
+            {
+              "id": "shared",
+              "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+            },
+            {
+              "id": "east-quote",
+              "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+            }
+          ],
+          "nodeId": "draft",
+          "kind": "ai",
+          "runId": "01MAH21YM0HMBGX7C6SK48JMVD",
+          "version": 2,
+          "modelTier": "medium",
+          "instruction": "【模拟】更新写作要求",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "feedback": "从此节点重新开始",
+          "approvalCardId": "01MAH21YM0FER8GN1YCK7TK272",
+          "inputs": [],
+          "inputDigest": "e6aec97928c50b6eb203ff672b646ec2ad8881b7957c5b4db4815c75eb0ff2a0",
+          "purpose": "deliverable"
+        }
+      }
+    ]
+  },
+  {
+    "id": "F14",
+    "title": "⑥ 无附件旧式创作不补材料字段和摘要",
+    "source": "【模拟】模型、任务、执行与快照，真实核心 SQLite",
+    "confirmation": {
+      "body": {
+        "draftId": "p",
+        "draftRevision": 1,
+        "deliverables": [
+          {
+            "nodeId": "draft",
+            "title": "【模拟】draft",
+            "purpose": "deliverable",
+            "kind": "ai"
+          }
+        ],
+        "budget": {},
+        "autoCorrectionLimit": 1
+      },
+      "scopeDigest": "b306203dfac077cbb1bb61b7eb3aefd61e4d7be6d771c8e31b9659903466fd2a"
+    },
+    "packets": [
+      {
+        "revision": 3,
+        "body": {
+          "inputs": []
+        },
+        "packet": {
+          "planId": "p",
+          "goal": "【模拟】写一篇双人朗读的童话",
+          "success": "【模拟】可排练的全文",
+          "contextFiles": [],
+          "nodeId": "draft",
+          "kind": "ai",
+          "runId": "01MAH21YM0EN1NBJHDKCJKQN3M",
+          "version": 1,
+          "modelTier": "medium",
+          "instruction": "【模拟】draft",
+          "policy": "交付",
+          "why": "【模拟】准备内容",
+          "gate": "【模拟】核对依据",
+          "approvalCardId": "p:1",
+          "inputs": [],
+          "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+          "purpose": "deliverable"
+        }
+      }
+    ]
+  },
+  {
+    "id": "L01",
+    "source": "【模拟】core-v3 编译版建库，带材料版两次打开，保留首包与确认",
+    "original": {
+      "planId": "old",
+      "goal": "【模拟】撰写说明",
+      "success": "【模拟】可预览",
+      "contextFiles": [
+        "old/east.txt",
+        "old/west.txt"
+      ],
+      "nodeId": "report",
+      "kind": "ai",
+      "runId": "01MAH21YM03XH1KSA364ABXWQ2",
+      "version": 1,
+      "modelTier": "medium",
+      "instruction": "【模拟】写说明",
+      "policy": "交付",
+      "why": "【模拟】说明",
+      "gate": "【模拟】检查",
+      "approvalCardId": "old:1",
+      "inputs": [],
+      "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+      "purpose": "deliverable"
+    },
+    "current": {
+      "planId": "old",
+      "goal": "【模拟】撰写说明",
+      "success": "【模拟】可预览",
+      "contextFiles": [
+        "old/east.txt",
+        "old/west.txt"
+      ],
+      "nodeId": "report",
+      "kind": "ai",
+      "runId": "01MAH21YM03XH1KSA364ABXWQ2",
+      "version": 1,
+      "modelTier": "medium",
+      "instruction": "【模拟】写说明",
+      "policy": "交付",
+      "why": "【模拟】说明",
+      "gate": "【模拟】检查",
+      "approvalCardId": "old:1",
+      "inputs": [],
+      "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+      "purpose": "deliverable"
+    },
+    "preview": {
+      "planId": "old",
+      "nodeId": "report",
+      "revision": 5,
+      "action": "restart",
+      "reason": "从此节点重新开始",
+      "affectedNodeIds": [
+        "report"
+      ],
+      "reusedNodeIds": [],
+      "attempt": 0,
+      "limit": 1,
+      "blockers": [
+        "MATERIAL_AUTHORIZATION_REQUIRED"
+      ],
+      "allowed": false,
+      "estimatedMinutes": null
+    }
+  }
+]

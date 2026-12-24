@@ -1,0 +1,57 @@
+{
+  "goal": "【模拟】写一首轻快的海浪短诗",
+  "materials": [],
+  "calls": [
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】写一首轻快的海浪短诗",
+        "goal": "【模拟】写一首轻快的海浪短诗",
+        "minutes": 3,
+        "success": "交付符合原要求的文本",
+        "mode": "delivery",
+        "limitation": "",
+        "nodes": [
+          {
+            "title": "写一首轻快的海浪短诗",
+            "instruction": "写一首轻快的海浪短诗",
+            "minutes": 1,
+            "depends": [],
+            "policy": "交付",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "deliverable"
+          }
+        ],
+        "hardConstraints": []
+      }
+    },
+    {
+      "phase": "compose",
+      "value": {
+        "text": "【模拟】海浪把小舟轻轻托高，今天或明天一同出发。"
+      }
+    },
+    {
+      "phase": "review",
+      "value": {
+        "status": "pass",
+        "sourceNodeId": null,
+        "instruction": null,
+        "help": null,
+        "reason": "【模拟】按用例给出通过意见。",
+        "evidence": [
+          {
+            "nodeId": "n1",
+            "quote": "【模拟】海浪把小舟轻轻托高，今天或明天一同出发。"
+          }
+        ]
+      }
+    }
+  ],
+  "issues": []
+}

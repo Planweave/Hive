@@ -1,0 +1,1350 @@
+[
+  {
+    "key": "R01",
+    "source": "【模拟】模型、任务、执行与快照，真实核心 SQLite",
+    "packets": {
+      "original": {
+        "planId": "p",
+        "goal": "【模拟】写一篇双人朗读的童话",
+        "success": "【模拟】可排练的全文",
+        "contextFiles": [],
+        "nodeId": "draft",
+        "kind": "ai",
+        "runId": "01MAH21YM0DNJ7PPTCD5EZ9WWK",
+        "version": 1,
+        "modelTier": "medium",
+        "instruction": "【模拟】draft",
+        "policy": "交付",
+        "why": "【模拟】准备内容",
+        "gate": "【模拟】核对依据",
+        "approvalCardId": "p:1",
+        "inputs": [],
+        "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+        "purpose": "deliverable"
+      },
+      "current": {
+        "planId": "p",
+        "goal": "【模拟】写一篇双人朗读的童话",
+        "success": "【模拟】可排练的全文",
+        "contextFiles": [],
+        "nodeId": "draft",
+        "kind": "ai",
+        "runId": "01MAH21YM0Q1P83RFKQMSBDE61",
+        "version": 3,
+        "modelTier": "medium",
+        "instruction": "【模拟】修改 0",
+        "policy": "交付",
+        "why": "【模拟】准备内容",
+        "gate": "【模拟】核对依据",
+        "feedback": "从此节点重新开始",
+        "approvalCardId": "01MAH21YM05DYE0VRZ0T59QHD0",
+        "inputs": [],
+        "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+        "purpose": "deliverable"
+      }
+    },
+    "proof": {
+      "planId": "p",
+      "eventId": "01MAH21YM0ZZC6P3AD05PYY7RK",
+      "runId": "01MAH21YM0DNJ7PPTCD5EZ9WWK",
+      "version": 1,
+      "callId": "call-a",
+      "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b",
+      "verifyEventId": "01MAH21YM02RN4EEABPWPSGFKP",
+      "ok": false,
+      "dispatchRevision": 3,
+      "reconcileRevision": 5,
+      "verifyRevision": 6,
+      "successorRunId": "01MAH21YM0Q1P83RFKQMSBDE61",
+      "successorVersion": 3,
+      "successorDispatchRevision": 8,
+      "reason": "【模拟】核回稿件 A",
+      "verifyReason": "【模拟】未回应开头",
+      "events": [
+        {
+          "revision": 3,
+          "eventId": "01MAH21YM0DNJ7PPTCD5EZ9WWK",
+          "type": "dispatch",
+          "nodeId": "draft",
+          "runId": "01MAH21YM0DNJ7PPTCD5EZ9WWK",
+          "version": 1
+        },
+        {
+          "revision": 5,
+          "eventId": "01MAH21YM0ZZC6P3AD05PYY7RK",
+          "type": "reconcile",
+          "nodeId": "draft",
+          "runId": "01MAH21YM0DNJ7PPTCD5EZ9WWK",
+          "version": 1,
+          "reason": "【模拟】核回稿件 A",
+          "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b"
+        },
+        {
+          "revision": 6,
+          "eventId": "01MAH21YM02RN4EEABPWPSGFKP",
+          "type": "verify",
+          "nodeId": "draft",
+          "runId": "01MAH21YM0DNJ7PPTCD5EZ9WWK",
+          "version": 1,
+          "ok": false,
+          "reason": "【模拟】未回应开头"
+        },
+        {
+          "revision": 8,
+          "eventId": "01MAH21YM0Q1P83RFKQMSBDE61",
+          "type": "dispatch",
+          "nodeId": "draft",
+          "runId": "01MAH21YM0Q1P83RFKQMSBDE61",
+          "version": 3
+        }
+      ],
+      "versionSteps": [
+        {
+          "revision": 6,
+          "eventId": "01MAH21YM02RN4EEABPWPSGFKP",
+          "actor": "system",
+          "command": "verify",
+          "nodeId": "draft",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "fromApprovalCardId": "p:1",
+          "toApprovalCardId": "p:1",
+          "sourceNodeId": "draft",
+          "affectedNodeIds": [
+            "draft"
+          ]
+        },
+        {
+          "revision": 7,
+          "eventId": "01MAH21YM05DYE0VRZ0T59QHD0",
+          "actor": "user",
+          "command": "correctBranch",
+          "nodeId": "draft",
+          "fromVersion": 2,
+          "toVersion": 3,
+          "fromApprovalCardId": "p:1",
+          "toApprovalCardId": "01MAH21YM05DYE0VRZ0T59QHD0",
+          "sourceNodeId": "draft",
+          "affectedNodeIds": [
+            "draft"
+          ]
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "01MAH21YM0J3SB2VJX875ZX9BN",
+        "requestId": "req-1",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "chief",
+        "command": {
+          "type": "create",
+          "plan": {
+            "id": "p",
+            "ruleVersion": "hive-v1",
+            "name": "【模拟】双人朗读",
+            "mode": "delivery",
+            "origin": "new",
+            "goal": "【模拟】写一篇双人朗读的童话",
+            "success": "【模拟】可排练的全文",
+            "nodes": [
+              {
+                "id": "draft",
+                "title": "【模拟】draft",
+                "dependsOn": [],
+                "why": "【模拟】准备内容",
+                "gate": "【模拟】核对依据",
+                "policy": "交付",
+                "kind": "ai",
+                "minutes": 2,
+                "purpose": "deliverable"
+              }
+            ],
+            "autoCorrectionLimit": 1
+          }
+        },
+        "revision": 1,
+        "correctionVersion": 1,
+        "tools": [
+          {
+            "id": "opaque",
+            "tags": [
+              "purchase"
+            ]
+          },
+          {
+            "id": "verify.review",
+            "tags": []
+          },
+          {
+            "id": "send",
+            "tags": [
+              "external_write"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01MAH21YM01P5QX90CX974Z08D",
+        "requestId": "req-2",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "user",
+        "command": {
+          "type": "decide",
+          "approve": true,
+          "cardId": "p:1",
+          "version": 1
+        },
+        "revision": 2
+      },
+      {
+        "id": "01MAH21YM0DNJ7PPTCD5EZ9WWK",
+        "requestId": "req-3",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "dispatch",
+          "nodeId": "draft",
+          "revision": 2
+        },
+        "revision": 3
+      },
+      {
+        "id": "01MAH21YM00RXDKAGRBZV0BRTY",
+        "requestId": "req-4",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "recover"
+        },
+        "revision": 4
+      },
+      {
+        "id": "01MAH21YM0ZZC6P3AD05PYY7RK",
+        "requestId": "req-5",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "reconcile",
+          "nodeId": "draft",
+          "runId": "01MAH21YM0DNJ7PPTCD5EZ9WWK",
+          "version": 1,
+          "reason": "【模拟】核回稿件 A",
+          "result": {
+            "summary": "【模拟】recovered",
+            "artifacts": [
+              {
+                "path": "sim/recovered.md",
+                "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b"
+              }
+            ]
+          }
+        },
+        "revision": 5
+      },
+      {
+        "id": "01MAH21YM02RN4EEABPWPSGFKP",
+        "requestId": "req-6",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "verify",
+          "nodeId": "draft",
+          "runId": "01MAH21YM0DNJ7PPTCD5EZ9WWK",
+          "ok": false,
+          "reason": "【模拟】未回应开头"
+        },
+        "revision": 6,
+        "correctionVersion": 1
+      },
+      {
+        "id": "01MAH21YM05DYE0VRZ0T59QHD0",
+        "requestId": "req-7",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "user",
+        "command": {
+          "type": "correctBranch",
+          "nodeId": "draft",
+          "revision": 6,
+          "action": "revise",
+          "instruction": "【模拟】修改 0"
+        },
+        "revision": 7,
+        "correctionVersion": 1
+      },
+      {
+        "id": "01MAH21YM0Q1P83RFKQMSBDE61",
+        "requestId": "req-8",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "dispatch",
+          "nodeId": "draft",
+          "revision": 7
+        },
+        "revision": 8
+      },
+      {
+        "id": "01MAH21YM0QPK44VN98FZFQG4P",
+        "requestId": "req-9",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "recover"
+        },
+        "revision": 9
+      }
+    ],
+    "snapshots": [
+      {
+        "runId": "01MAH21YM0DNJ7PPTCD5EZ9WWK",
+        "planId": "p",
+        "nodeId": "draft",
+        "version": 1,
+        "state": "ready",
+        "callId": "call-a",
+        "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b",
+        "approvalCardId": "p:1"
+      },
+      {
+        "runId": "01MAH21YM0Q1P83RFKQMSBDE61",
+        "planId": "p",
+        "nodeId": "draft",
+        "version": 3,
+        "state": "running",
+        "callId": "call-b",
+        "approvalCardId": "01MAH21YM05DYE0VRZ0T59QHD0"
+      }
+    ]
+  },
+  {
+    "key": "R02",
+    "source": "【模拟】模型、任务、执行与快照，真实核心 SQLite",
+    "packets": {
+      "original": {
+        "planId": "p",
+        "goal": "【模拟】写一篇双人朗读的童话",
+        "success": "【模拟】可排练的全文",
+        "contextFiles": [],
+        "nodeId": "draft",
+        "kind": "ai",
+        "runId": "01MAH21YM06H1KGJQ6Z9ENPSYK",
+        "version": 1,
+        "modelTier": "medium",
+        "instruction": "【模拟】draft",
+        "policy": "交付",
+        "why": "【模拟】准备内容",
+        "gate": "【模拟】核对依据",
+        "approvalCardId": "p:1",
+        "inputs": [],
+        "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+        "purpose": "deliverable"
+      },
+      "current": {
+        "planId": "p",
+        "goal": "【模拟】写一篇双人朗读的童话",
+        "success": "【模拟】可排练的全文",
+        "contextFiles": [],
+        "nodeId": "draft",
+        "kind": "ai",
+        "runId": "01MAH21YM0T4048CMWEHPSF0DZ",
+        "version": 2,
+        "modelTier": "medium",
+        "instruction": "【模拟】draft",
+        "policy": "交付",
+        "why": "【模拟】准备内容",
+        "gate": "【模拟】核对依据",
+        "feedback": "【模拟】未回应开头",
+        "approvalCardId": "01MAH21YM06X3Y2HF9AEEH5YTS",
+        "inputs": [],
+        "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+        "purpose": "deliverable"
+      }
+    },
+    "proof": {
+      "planId": "p",
+      "eventId": "01MAH21YM08N7PESEZ08PRY6TP",
+      "runId": "01MAH21YM06H1KGJQ6Z9ENPSYK",
+      "version": 1,
+      "callId": "call-a",
+      "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b",
+      "verifyEventId": "01MAH21YM07PN1FZ9QG4R8EBZJ",
+      "ok": false,
+      "dispatchRevision": 3,
+      "reconcileRevision": 5,
+      "verifyRevision": 6,
+      "successorRunId": "01MAH21YM0T4048CMWEHPSF0DZ",
+      "successorVersion": 2,
+      "successorDispatchRevision": 8,
+      "reason": "【模拟】核回稿件 A",
+      "verifyReason": "【模拟】未回应开头",
+      "events": [
+        {
+          "revision": 3,
+          "eventId": "01MAH21YM06H1KGJQ6Z9ENPSYK",
+          "type": "dispatch",
+          "nodeId": "draft",
+          "runId": "01MAH21YM06H1KGJQ6Z9ENPSYK",
+          "version": 1
+        },
+        {
+          "revision": 5,
+          "eventId": "01MAH21YM08N7PESEZ08PRY6TP",
+          "type": "reconcile",
+          "nodeId": "draft",
+          "runId": "01MAH21YM06H1KGJQ6Z9ENPSYK",
+          "version": 1,
+          "reason": "【模拟】核回稿件 A",
+          "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b"
+        },
+        {
+          "revision": 6,
+          "eventId": "01MAH21YM07PN1FZ9QG4R8EBZJ",
+          "type": "verify",
+          "nodeId": "draft",
+          "runId": "01MAH21YM06H1KGJQ6Z9ENPSYK",
+          "version": 1,
+          "ok": false,
+          "reason": "【模拟】未回应开头"
+        },
+        {
+          "revision": 8,
+          "eventId": "01MAH21YM0T4048CMWEHPSF0DZ",
+          "type": "dispatch",
+          "nodeId": "draft",
+          "runId": "01MAH21YM0T4048CMWEHPSF0DZ",
+          "version": 2
+        }
+      ],
+      "versionSteps": [
+        {
+          "revision": 7,
+          "eventId": "01MAH21YM06X3Y2HF9AEEH5YTS",
+          "actor": "user",
+          "command": "correctBranch",
+          "nodeId": "draft",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "fromApprovalCardId": "p:1",
+          "toApprovalCardId": "01MAH21YM06X3Y2HF9AEEH5YTS",
+          "sourceNodeId": "draft",
+          "affectedNodeIds": [
+            "draft"
+          ]
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "01MAH21YM08XFKDA4VX9J9HSKF",
+        "requestId": "req-1",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "chief",
+        "command": {
+          "type": "create",
+          "plan": {
+            "id": "p",
+            "ruleVersion": "hive-v1",
+            "name": "【模拟】双人朗读",
+            "mode": "delivery",
+            "origin": "new",
+            "goal": "【模拟】写一篇双人朗读的童话",
+            "success": "【模拟】可排练的全文",
+            "nodes": [
+              {
+                "id": "draft",
+                "title": "【模拟】draft",
+                "dependsOn": [],
+                "why": "【模拟】准备内容",
+                "gate": "【模拟】核对依据",
+                "policy": "交付",
+                "kind": "ai",
+                "minutes": 2,
+                "purpose": "deliverable"
+              }
+            ],
+            "autoCorrectionLimit": 0
+          }
+        },
+        "revision": 1,
+        "correctionVersion": 1,
+        "tools": [
+          {
+            "id": "opaque",
+            "tags": [
+              "purchase"
+            ]
+          },
+          {
+            "id": "verify.review",
+            "tags": []
+          },
+          {
+            "id": "send",
+            "tags": [
+              "external_write"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01MAH21YM0122MCQWC9DHZETX5",
+        "requestId": "req-2",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "user",
+        "command": {
+          "type": "decide",
+          "approve": true,
+          "cardId": "p:1",
+          "version": 1
+        },
+        "revision": 2
+      },
+      {
+        "id": "01MAH21YM06H1KGJQ6Z9ENPSYK",
+        "requestId": "req-3",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "dispatch",
+          "nodeId": "draft",
+          "revision": 2
+        },
+        "revision": 3
+      },
+      {
+        "id": "01MAH21YM0SMFBYMPN9TACA22J",
+        "requestId": "req-4",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "recover"
+        },
+        "revision": 4
+      },
+      {
+        "id": "01MAH21YM08N7PESEZ08PRY6TP",
+        "requestId": "req-5",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "reconcile",
+          "nodeId": "draft",
+          "runId": "01MAH21YM06H1KGJQ6Z9ENPSYK",
+          "version": 1,
+          "reason": "【模拟】核回稿件 A",
+          "result": {
+            "summary": "【模拟】recovered",
+            "artifacts": [
+              {
+                "path": "sim/recovered.md",
+                "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b"
+              }
+            ]
+          }
+        },
+        "revision": 5
+      },
+      {
+        "id": "01MAH21YM07PN1FZ9QG4R8EBZJ",
+        "requestId": "req-6",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "verify",
+          "nodeId": "draft",
+          "runId": "01MAH21YM06H1KGJQ6Z9ENPSYK",
+          "ok": false,
+          "reason": "【模拟】未回应开头"
+        },
+        "revision": 6,
+        "correctionVersion": 1
+      },
+      {
+        "id": "01MAH21YM06X3Y2HF9AEEH5YTS",
+        "requestId": "grant-01MAH21YM07PN1FZ9QG4R8EBZJ",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "user",
+        "command": {
+          "type": "correctBranch",
+          "nodeId": "draft",
+          "revision": 6,
+          "action": "retry",
+          "correctionId": "01MAH21YM07PN1FZ9QG4R8EBZJ"
+        },
+        "revision": 7,
+        "correctionVersion": 1
+      },
+      {
+        "id": "01MAH21YM0T4048CMWEHPSF0DZ",
+        "requestId": "req-8",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "dispatch",
+          "nodeId": "draft",
+          "revision": 7
+        },
+        "revision": 8
+      },
+      {
+        "id": "01MAH21YM0YF415YXPMQNAJ0VY",
+        "requestId": "req-9",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "recover"
+        },
+        "revision": 9
+      }
+    ],
+    "snapshots": [
+      {
+        "runId": "01MAH21YM06H1KGJQ6Z9ENPSYK",
+        "planId": "p",
+        "nodeId": "draft",
+        "version": 1,
+        "state": "ready",
+        "callId": "call-a",
+        "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b",
+        "approvalCardId": "p:1"
+      },
+      {
+        "runId": "01MAH21YM0T4048CMWEHPSF0DZ",
+        "planId": "p",
+        "nodeId": "draft",
+        "version": 2,
+        "state": "running",
+        "callId": "call-b",
+        "approvalCardId": "01MAH21YM06X3Y2HF9AEEH5YTS"
+      }
+    ]
+  },
+  {
+    "key": "R03",
+    "source": "【模拟】模型、任务、执行与快照，真实核心 SQLite",
+    "packets": {
+      "original": {
+        "planId": "p",
+        "goal": "【模拟】写一篇双人朗读的童话",
+        "success": "【模拟】可排练的全文",
+        "contextFiles": [],
+        "nodeId": "draft",
+        "kind": "ai",
+        "runId": "01MAH21YM066FDZBM67FHYPEPC",
+        "version": 1,
+        "modelTier": "medium",
+        "instruction": "【模拟】draft",
+        "policy": "交付",
+        "why": "【模拟】准备内容",
+        "gate": "【模拟】核对依据",
+        "approvalCardId": "p:1",
+        "inputs": [],
+        "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+        "purpose": "deliverable"
+      },
+      "current": {
+        "planId": "p",
+        "goal": "【模拟】写一篇双人朗读的童话",
+        "success": "【模拟】可排练的全文",
+        "contextFiles": [],
+        "nodeId": "draft",
+        "kind": "ai",
+        "runId": "01MAH21YM0ENPZAYXB4FGMWDA9",
+        "version": 4,
+        "modelTier": "medium",
+        "instruction": "【模拟】修改 1",
+        "policy": "交付",
+        "why": "【模拟】准备内容",
+        "gate": "【模拟】核对依据",
+        "feedback": "从此节点重新开始",
+        "approvalCardId": "01MAH21YM09FSW0D4M0WP0CW7X",
+        "inputs": [],
+        "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+        "purpose": "deliverable"
+      }
+    },
+    "proof": {
+      "planId": "p",
+      "eventId": "01MAH21YM0SS4KSZ6ZMKK7CAEX",
+      "runId": "01MAH21YM066FDZBM67FHYPEPC",
+      "version": 1,
+      "callId": "call-a",
+      "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b",
+      "verifyEventId": "01MAH21YM0ZWQRCQBB36RHPYQ6",
+      "ok": false,
+      "dispatchRevision": 3,
+      "reconcileRevision": 5,
+      "verifyRevision": 6,
+      "successorRunId": "01MAH21YM0ENPZAYXB4FGMWDA9",
+      "successorVersion": 4,
+      "successorDispatchRevision": 9,
+      "reason": "【模拟】核回稿件 A",
+      "verifyReason": "【模拟】未回应开头",
+      "events": [
+        {
+          "revision": 3,
+          "eventId": "01MAH21YM066FDZBM67FHYPEPC",
+          "type": "dispatch",
+          "nodeId": "draft",
+          "runId": "01MAH21YM066FDZBM67FHYPEPC",
+          "version": 1
+        },
+        {
+          "revision": 5,
+          "eventId": "01MAH21YM0SS4KSZ6ZMKK7CAEX",
+          "type": "reconcile",
+          "nodeId": "draft",
+          "runId": "01MAH21YM066FDZBM67FHYPEPC",
+          "version": 1,
+          "reason": "【模拟】核回稿件 A",
+          "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b"
+        },
+        {
+          "revision": 6,
+          "eventId": "01MAH21YM0ZWQRCQBB36RHPYQ6",
+          "type": "verify",
+          "nodeId": "draft",
+          "runId": "01MAH21YM066FDZBM67FHYPEPC",
+          "version": 1,
+          "ok": false,
+          "reason": "【模拟】未回应开头"
+        },
+        {
+          "revision": 9,
+          "eventId": "01MAH21YM0ENPZAYXB4FGMWDA9",
+          "type": "dispatch",
+          "nodeId": "draft",
+          "runId": "01MAH21YM0ENPZAYXB4FGMWDA9",
+          "version": 4
+        }
+      ],
+      "versionSteps": [
+        {
+          "revision": 6,
+          "eventId": "01MAH21YM0ZWQRCQBB36RHPYQ6",
+          "actor": "system",
+          "command": "verify",
+          "nodeId": "draft",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "fromApprovalCardId": "p:1",
+          "toApprovalCardId": "p:1",
+          "sourceNodeId": "draft",
+          "affectedNodeIds": [
+            "draft"
+          ]
+        },
+        {
+          "revision": 7,
+          "eventId": "01MAH21YM0PTYDDKBRTJ8TSV4X",
+          "actor": "user",
+          "command": "correctBranch",
+          "nodeId": "draft",
+          "fromVersion": 2,
+          "toVersion": 3,
+          "fromApprovalCardId": "p:1",
+          "toApprovalCardId": "01MAH21YM0PTYDDKBRTJ8TSV4X",
+          "sourceNodeId": "draft",
+          "affectedNodeIds": [
+            "draft"
+          ]
+        },
+        {
+          "revision": 8,
+          "eventId": "01MAH21YM09FSW0D4M0WP0CW7X",
+          "actor": "user",
+          "command": "correctBranch",
+          "nodeId": "draft",
+          "fromVersion": 3,
+          "toVersion": 4,
+          "fromApprovalCardId": "01MAH21YM0PTYDDKBRTJ8TSV4X",
+          "toApprovalCardId": "01MAH21YM09FSW0D4M0WP0CW7X",
+          "sourceNodeId": "draft",
+          "affectedNodeIds": [
+            "draft"
+          ]
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "01MAH21YM09F8A0GC71EGGDVN1",
+        "requestId": "req-1",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "chief",
+        "command": {
+          "type": "create",
+          "plan": {
+            "id": "p",
+            "ruleVersion": "hive-v1",
+            "name": "【模拟】双人朗读",
+            "mode": "delivery",
+            "origin": "new",
+            "goal": "【模拟】写一篇双人朗读的童话",
+            "success": "【模拟】可排练的全文",
+            "nodes": [
+              {
+                "id": "draft",
+                "title": "【模拟】draft",
+                "dependsOn": [],
+                "why": "【模拟】准备内容",
+                "gate": "【模拟】核对依据",
+                "policy": "交付",
+                "kind": "ai",
+                "minutes": 2,
+                "purpose": "deliverable"
+              }
+            ],
+            "autoCorrectionLimit": 1
+          }
+        },
+        "revision": 1,
+        "correctionVersion": 1,
+        "tools": [
+          {
+            "id": "opaque",
+            "tags": [
+              "purchase"
+            ]
+          },
+          {
+            "id": "verify.review",
+            "tags": []
+          },
+          {
+            "id": "send",
+            "tags": [
+              "external_write"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01MAH21YM004J0MQKP1VT9PA7Q",
+        "requestId": "req-2",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "user",
+        "command": {
+          "type": "decide",
+          "approve": true,
+          "cardId": "p:1",
+          "version": 1
+        },
+        "revision": 2
+      },
+      {
+        "id": "01MAH21YM066FDZBM67FHYPEPC",
+        "requestId": "req-3",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "dispatch",
+          "nodeId": "draft",
+          "revision": 2
+        },
+        "revision": 3
+      },
+      {
+        "id": "01MAH21YM0MD3EKNGVPJ7SVNFQ",
+        "requestId": "req-4",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "recover"
+        },
+        "revision": 4
+      },
+      {
+        "id": "01MAH21YM0SS4KSZ6ZMKK7CAEX",
+        "requestId": "req-5",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "reconcile",
+          "nodeId": "draft",
+          "runId": "01MAH21YM066FDZBM67FHYPEPC",
+          "version": 1,
+          "reason": "【模拟】核回稿件 A",
+          "result": {
+            "summary": "【模拟】recovered",
+            "artifacts": [
+              {
+                "path": "sim/recovered.md",
+                "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b"
+              }
+            ]
+          }
+        },
+        "revision": 5
+      },
+      {
+        "id": "01MAH21YM0ZWQRCQBB36RHPYQ6",
+        "requestId": "req-6",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "verify",
+          "nodeId": "draft",
+          "runId": "01MAH21YM066FDZBM67FHYPEPC",
+          "ok": false,
+          "reason": "【模拟】未回应开头"
+        },
+        "revision": 6,
+        "correctionVersion": 1
+      },
+      {
+        "id": "01MAH21YM0PTYDDKBRTJ8TSV4X",
+        "requestId": "req-7",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "user",
+        "command": {
+          "type": "correctBranch",
+          "nodeId": "draft",
+          "revision": 6,
+          "action": "revise",
+          "instruction": "【模拟】修改 0"
+        },
+        "revision": 7,
+        "correctionVersion": 1
+      },
+      {
+        "id": "01MAH21YM09FSW0D4M0WP0CW7X",
+        "requestId": "req-8",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "user",
+        "command": {
+          "type": "correctBranch",
+          "nodeId": "draft",
+          "revision": 7,
+          "action": "revise",
+          "instruction": "【模拟】修改 1"
+        },
+        "revision": 8,
+        "correctionVersion": 1
+      },
+      {
+        "id": "01MAH21YM0ENPZAYXB4FGMWDA9",
+        "requestId": "req-9",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "dispatch",
+          "nodeId": "draft",
+          "revision": 8
+        },
+        "revision": 9
+      },
+      {
+        "id": "01MAH21YM07C1QS7Z5B603PK3T",
+        "requestId": "req-10",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "recover"
+        },
+        "revision": 10
+      }
+    ],
+    "snapshots": [
+      {
+        "runId": "01MAH21YM066FDZBM67FHYPEPC",
+        "planId": "p",
+        "nodeId": "draft",
+        "version": 1,
+        "state": "ready",
+        "callId": "call-a",
+        "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b",
+        "approvalCardId": "p:1"
+      },
+      {
+        "runId": "01MAH21YM0ENPZAYXB4FGMWDA9",
+        "planId": "p",
+        "nodeId": "draft",
+        "version": 4,
+        "state": "running",
+        "callId": "call-b",
+        "approvalCardId": "01MAH21YM09FSW0D4M0WP0CW7X"
+      }
+    ]
+  },
+  {
+    "key": "R04",
+    "source": "【模拟】模型、任务、执行与快照，真实核心 SQLite",
+    "packets": {
+      "original": {
+        "planId": "p",
+        "goal": "【模拟】写一篇双人朗读的童话",
+        "success": "【模拟】可排练的全文",
+        "contextFiles": [],
+        "nodeId": "draft",
+        "kind": "ai",
+        "runId": "01MAH21YM04Z7J2Q0GJQ6FDFES",
+        "version": 1,
+        "modelTier": "medium",
+        "instruction": "【模拟】draft",
+        "policy": "交付",
+        "why": "【模拟】准备内容",
+        "gate": "【模拟】核对依据",
+        "approvalCardId": "p:1",
+        "inputs": [],
+        "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+        "purpose": "deliverable"
+      },
+      "current": {
+        "planId": "p",
+        "goal": "【模拟】写一篇双人朗读的童话",
+        "success": "【模拟】可排练的全文",
+        "contextFiles": [],
+        "nodeId": "draft",
+        "kind": "ai",
+        "runId": "01MAH21YM08RW238XP7NKGEJ18",
+        "version": 2,
+        "modelTier": "medium",
+        "instruction": "【模拟】draft",
+        "policy": "交付",
+        "why": "【模拟】准备内容",
+        "gate": "【模拟】核对依据",
+        "feedback": "【模拟】未回应开头",
+        "approvalCardId": "p:1",
+        "inputs": [],
+        "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+        "purpose": "deliverable"
+      }
+    },
+    "proof": {
+      "planId": "p",
+      "eventId": "01MAH21YM0CSG2YXAMEQ47Q6CP",
+      "runId": "01MAH21YM04Z7J2Q0GJQ6FDFES",
+      "version": 1,
+      "callId": "call-a",
+      "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b",
+      "verifyEventId": "01MAH21YM0STZYCY07CXEYTJC5",
+      "ok": false,
+      "dispatchRevision": 3,
+      "reconcileRevision": 5,
+      "verifyRevision": 6,
+      "successorRunId": "01MAH21YM08RW238XP7NKGEJ18",
+      "successorVersion": 2,
+      "successorDispatchRevision": 7,
+      "reason": "【模拟】核回稿件 A",
+      "verifyReason": "【模拟】未回应开头",
+      "events": [
+        {
+          "revision": 3,
+          "eventId": "01MAH21YM04Z7J2Q0GJQ6FDFES",
+          "type": "dispatch",
+          "nodeId": "draft",
+          "runId": "01MAH21YM04Z7J2Q0GJQ6FDFES",
+          "version": 1
+        },
+        {
+          "revision": 5,
+          "eventId": "01MAH21YM0CSG2YXAMEQ47Q6CP",
+          "type": "reconcile",
+          "nodeId": "draft",
+          "runId": "01MAH21YM04Z7J2Q0GJQ6FDFES",
+          "version": 1,
+          "reason": "【模拟】核回稿件 A",
+          "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b"
+        },
+        {
+          "revision": 6,
+          "eventId": "01MAH21YM0STZYCY07CXEYTJC5",
+          "type": "verify",
+          "nodeId": "draft",
+          "runId": "01MAH21YM04Z7J2Q0GJQ6FDFES",
+          "version": 1,
+          "ok": false,
+          "reason": "【模拟】未回应开头"
+        },
+        {
+          "revision": 7,
+          "eventId": "01MAH21YM08RW238XP7NKGEJ18",
+          "type": "dispatch",
+          "nodeId": "draft",
+          "runId": "01MAH21YM08RW238XP7NKGEJ18",
+          "version": 2
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "01MAH21YM0MX5DBGQY084RKVPJ",
+        "requestId": "req-1",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "chief",
+        "command": {
+          "type": "create",
+          "plan": {
+            "id": "p",
+            "ruleVersion": "hive-v1",
+            "name": "【模拟】双人朗读",
+            "mode": "delivery",
+            "origin": "new",
+            "goal": "【模拟】写一篇双人朗读的童话",
+            "success": "【模拟】可排练的全文",
+            "nodes": [
+              {
+                "id": "draft",
+                "title": "【模拟】draft",
+                "dependsOn": [],
+                "why": "【模拟】准备内容",
+                "gate": "【模拟】核对依据",
+                "policy": "交付",
+                "kind": "ai",
+                "minutes": 2,
+                "purpose": "deliverable"
+              }
+            ],
+            "autoCorrectionLimit": 1
+          }
+        },
+        "revision": 1,
+        "correctionVersion": 1,
+        "tools": [
+          {
+            "id": "opaque",
+            "tags": [
+              "purchase"
+            ]
+          },
+          {
+            "id": "verify.review",
+            "tags": []
+          },
+          {
+            "id": "send",
+            "tags": [
+              "external_write"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01MAH21YM0G92XZQ9ZT9VG9W0A",
+        "requestId": "req-2",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "user",
+        "command": {
+          "type": "decide",
+          "approve": true,
+          "cardId": "p:1",
+          "version": 1
+        },
+        "revision": 2
+      },
+      {
+        "id": "01MAH21YM04Z7J2Q0GJQ6FDFES",
+        "requestId": "req-3",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "dispatch",
+          "nodeId": "draft",
+          "revision": 2
+        },
+        "revision": 3
+      },
+      {
+        "id": "01MAH21YM0HV19427Y5QN9C368",
+        "requestId": "req-4",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "recover"
+        },
+        "revision": 4
+      },
+      {
+        "id": "01MAH21YM0CSG2YXAMEQ47Q6CP",
+        "requestId": "req-5",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "reconcile",
+          "nodeId": "draft",
+          "runId": "01MAH21YM04Z7J2Q0GJQ6FDFES",
+          "version": 1,
+          "reason": "【模拟】核回稿件 A",
+          "result": {
+            "summary": "【模拟】recovered",
+            "artifacts": [
+              {
+                "path": "sim/recovered.md",
+                "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b"
+              }
+            ]
+          }
+        },
+        "revision": 5
+      },
+      {
+        "id": "01MAH21YM0STZYCY07CXEYTJC5",
+        "requestId": "req-6",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "verify",
+          "nodeId": "draft",
+          "runId": "01MAH21YM04Z7J2Q0GJQ6FDFES",
+          "ok": false,
+          "reason": "【模拟】未回应开头"
+        },
+        "revision": 6,
+        "correctionVersion": 1
+      },
+      {
+        "id": "01MAH21YM08RW238XP7NKGEJ18",
+        "requestId": "req-7",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "dispatch",
+          "nodeId": "draft",
+          "revision": 6
+        },
+        "revision": 7
+      },
+      {
+        "id": "01MAH21YM0YW1Y8R50X0Y3W80E",
+        "requestId": "req-8",
+        "at": "2026-12-23T09:00:00Z",
+        "workspaceId": "simulation",
+        "deviceId": "dev1",
+        "planId": "p",
+        "actor": "system",
+        "command": {
+          "type": "recover"
+        },
+        "revision": 8
+      }
+    ],
+    "snapshots": [
+      {
+        "runId": "01MAH21YM04Z7J2Q0GJQ6FDFES",
+        "planId": "p",
+        "nodeId": "draft",
+        "version": 1,
+        "state": "ready",
+        "callId": "call-a",
+        "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b",
+        "approvalCardId": "p:1"
+      },
+      {
+        "runId": "01MAH21YM08RW238XP7NKGEJ18",
+        "planId": "p",
+        "nodeId": "draft",
+        "version": 2,
+        "state": "running",
+        "callId": "call-b",
+        "approvalCardId": "p:1"
+      }
+    ]
+  }
+]

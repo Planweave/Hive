@@ -1,0 +1,414 @@
+{
+  "events": [
+    {
+      "id": "01MAH6KBDYZ3GWDY9MHR23TM6N",
+      "requestId": "create",
+      "at": "2026-12-23T10:19:24.478Z",
+      "workspaceId": "simulation",
+      "deviceId": "local",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "actor": "chief",
+      "command": {
+        "type": "create",
+        "plan": {
+          "id": "283cd230-a74a-492b-b60e-b22d163f0d39",
+          "name": "【模拟】邀请函",
+          "goal": "【模拟】写邀请函",
+          "success": "可预览",
+          "mode": "delivery",
+          "draftId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+          "draftRevision": 1,
+          "autoCorrectionLimit": 1,
+          "origin": "new",
+          "ruleVersion": "hive-v1",
+          "authorization": {
+            "capabilities": [
+              "ai.compose",
+              "human.choose",
+              "human.signoff",
+              "verify.review"
+            ],
+            "denyToolTags": [],
+            "scope": "simulation",
+            "allowExternalActions": false,
+            "allowPurchase": false
+          },
+          "deliverables": [
+            {
+              "nodeId": "n1",
+              "title": "交付一份活动日程",
+              "purpose": "deliverable",
+              "kind": "ai",
+              "capability": "ai.compose"
+            }
+          ],
+          "validation": {
+            "status": "valid",
+            "repairCount": 0,
+            "message": "校验通过，已锁定 1 件成品与授权范围，可确认并开始",
+            "question": null,
+            "choices": [],
+            "missing": [],
+            "canConfirm": true
+          },
+          "planningCalls": 1,
+          "nodes": [
+            {
+              "kind": "ai",
+              "executor": "ai",
+              "purpose": "deliverable",
+              "id": "n1",
+              "title": "交付一份活动日程",
+              "instruction": "交付一份活动日程",
+              "minutes": 1,
+              "capability": "ai.compose",
+              "type": "ai",
+              "policy": "交付",
+              "why": "需验证",
+              "gate": "本人审核",
+              "dependsOn": [],
+              "choices": [],
+              "seconds": 0,
+              "modelTier": "cheap",
+              "status": "planned"
+            }
+          ]
+        }
+      },
+      "revision": 1,
+      "correctionVersion": 1,
+      "tools": [
+        {
+          "id": "verify.review",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "01MAH6KBDZVFCAG19K1JM52WZH",
+      "requestId": "approve-ef6e64ca-602c-459a-bbaf-80b4325974a8",
+      "at": "2026-12-23T10:19:24.479Z",
+      "workspaceId": "simulation",
+      "deviceId": "local",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "actor": "user",
+      "command": {
+        "type": "decide",
+        "cardId": "283cd230-a74a-492b-b60e-b22d163f0d39:1",
+        "version": 1,
+        "approve": true,
+        "draftId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+        "draftRevision": 1,
+        "autoCorrectionLimit": 1,
+        "deliverables": [
+          {
+            "nodeId": "n1",
+            "title": "交付一份活动日程",
+            "purpose": "deliverable",
+            "kind": "ai",
+            "capability": "ai.compose"
+          }
+        ],
+        "budget": {},
+        "authorization": {
+          "capabilities": [
+            "ai.compose",
+            "human.choose",
+            "human.signoff",
+            "verify.review"
+          ],
+          "denyToolTags": [],
+          "scope": "simulation",
+          "externalActionsAllowed": false,
+          "requiresExplicitConfirmation": true,
+          "allowExternalActions": false,
+          "allowPurchase": false
+        }
+      },
+      "revision": 2
+    },
+    {
+      "id": "01MAH6KBE2K4WRE564CQ0E80DM",
+      "requestId": "b1a7975d-160f-4f1f-90c6-feb32b686e35",
+      "at": "2026-12-23T10:19:24.482Z",
+      "workspaceId": "simulation",
+      "deviceId": "local",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "actor": "system",
+      "command": {
+        "type": "dispatch",
+        "nodeId": "n1",
+        "revision": 2
+      },
+      "revision": 3
+    },
+    {
+      "id": "01MAH6KBFY8X0XFBJPW4BJQHMZ",
+      "requestId": "aaf2b49e-2e1b-477b-a3ac-ed9083122a75",
+      "at": "2026-12-23T10:19:24.542Z",
+      "workspaceId": "simulation",
+      "deviceId": "local",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "actor": "system",
+      "command": {
+        "type": "recover"
+      },
+      "revision": 4
+    },
+    {
+      "id": "01MAH6KBG1KPQMF29C55RN7T0X",
+      "requestId": "016ea40e-467e-4091-92c9-bd15a54115d1",
+      "at": "2026-12-23T10:19:24.545Z",
+      "workspaceId": "simulation",
+      "deviceId": "local",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "actor": "system",
+      "command": {
+        "type": "reconcile",
+        "nodeId": "n1",
+        "runId": "01MAH6KBE2K4WRE564CQ0E80DM",
+        "version": 1,
+        "reason": "已验证原轮次规划快照和内容摘要",
+        "result": {
+          "summary": "【模拟】开会。",
+          "artifacts": [
+            {
+              "path": "n1-v1-1eea56860d7dc992f65a292aa65a901edff9e3ff9221e665674bda5afbed623f.txt",
+              "sha256": "1eea56860d7dc992f65a292aa65a901edff9e3ff9221e665674bda5afbed623f"
+            }
+          ]
+        }
+      },
+      "revision": 5
+    },
+    {
+      "id": "01MAH6KBHFJKQ4S10QXHKQ6PX5",
+      "requestId": "verify-01MAH6KBE2K4WRE564CQ0E80DM",
+      "at": "2026-12-23T10:19:24.591Z",
+      "workspaceId": "simulation",
+      "deviceId": "local",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "actor": "system",
+      "command": {
+        "type": "verify",
+        "nodeId": "n1",
+        "runId": "01MAH6KBE2K4WRE564CQ0E80DM",
+        "ok": false,
+        "reason": "【模拟】缺少时间。",
+        "correction": {
+          "nodeId": "n1",
+          "instruction": "【模拟】加上具体时间。",
+          "evidence": [
+            {
+              "nodeId": "n1",
+              "version": 1,
+              "runId": "01MAH6KBE2K4WRE564CQ0E80DM",
+              "sha256": "1eea56860d7dc992f65a292aa65a901edff9e3ff9221e665674bda5afbed623f",
+              "quote": "【模拟】开会。"
+            }
+          ]
+        }
+      },
+      "revision": 6,
+      "correctionVersion": 1
+    },
+    {
+      "id": "01MAH6KBJ8HS9XKKBZ28Q946YF",
+      "requestId": "user-778350d2-fe7f-496b-b092-b9ce748023a6",
+      "at": "2026-12-23T10:19:24.616Z",
+      "workspaceId": "simulation",
+      "deviceId": "local",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "actor": "user",
+      "command": {
+        "type": "correctBranch",
+        "nodeId": "n1",
+        "revision": 6,
+        "action": "revise",
+        "instruction": "【模拟】改成周一上午九点。"
+      },
+      "revision": 7,
+      "correctionVersion": 1
+    },
+    {
+      "id": "01MAH6KBJAM86WFJSATTGXASRJ",
+      "requestId": "cd53ceba-463d-44cb-8bc8-ca444e2942c6",
+      "at": "2026-12-23T10:19:24.618Z",
+      "workspaceId": "simulation",
+      "deviceId": "local",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "actor": "system",
+      "command": {
+        "type": "dispatch",
+        "nodeId": "n1",
+        "revision": 7
+      },
+      "revision": 8
+    },
+    {
+      "id": "01MAH6KBJKCDH4PRFXKS329SK9",
+      "requestId": "e578efcf-a459-45ea-aefe-b98c5b8a51f2",
+      "at": "2026-12-23T10:19:24.627Z",
+      "workspaceId": "simulation",
+      "deviceId": "local",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "actor": "system",
+      "command": {
+        "type": "recover"
+      },
+      "revision": 9
+    }
+  ],
+  "packets": [
+    {
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "goal": "【模拟】写邀请函",
+      "success": "可预览",
+      "contextFiles": [],
+      "nodeId": "n1",
+      "kind": "ai",
+      "capability": "ai.compose",
+      "runId": "01MAH6KBE2K4WRE564CQ0E80DM",
+      "version": 1,
+      "modelTier": "cheap",
+      "instruction": "交付一份活动日程",
+      "policy": "交付",
+      "why": "需验证",
+      "gate": "本人审核",
+      "approvalCardId": "283cd230-a74a-492b-b60e-b22d163f0d39:1",
+      "inputs": [],
+      "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+      "purpose": "deliverable",
+      "choices": []
+    },
+    {
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "goal": "【模拟】写邀请函",
+      "success": "可预览",
+      "contextFiles": [],
+      "nodeId": "n1",
+      "kind": "ai",
+      "capability": "ai.compose",
+      "runId": "01MAH6KBJAM86WFJSATTGXASRJ",
+      "version": 3,
+      "modelTier": "cheap",
+      "instruction": "【模拟】改成周一上午九点。",
+      "policy": "交付",
+      "why": "需验证",
+      "gate": "本人审核",
+      "feedback": "从此节点重新开始",
+      "approvalCardId": "01MAH6KBJ8HS9XKKBZ28Q946YF",
+      "inputs": [],
+      "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+      "purpose": "deliverable",
+      "choices": []
+    }
+  ],
+  "snapshots": [
+    {
+      "packet": {
+        "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+        "goal": "【模拟】写邀请函",
+        "success": "可预览",
+        "contextFiles": [],
+        "nodeId": "n1",
+        "kind": "ai",
+        "capability": "ai.compose",
+        "runId": "01MAH6KBE2K4WRE564CQ0E80DM",
+        "version": 1,
+        "modelTier": "cheap",
+        "instruction": "交付一份活动日程",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "approvalCardId": "283cd230-a74a-492b-b60e-b22d163f0d39:1",
+        "inputs": [],
+        "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+        "purpose": "deliverable",
+        "choices": []
+      },
+      "approvalCardId": "283cd230-a74a-492b-b60e-b22d163f0d39:1",
+      "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "nodeId": "n1",
+      "revision": 1,
+      "version": 1,
+      "runId": "01MAH6KBE2K4WRE564CQ0E80DM",
+      "feedback": null,
+      "packetHash": "c78779a8302750a4994f1e73faf89956369e46c01b9c520f6fc23f493e9da1b6",
+      "approvalHash": "657944d37838b96f343cce081fddadd4a832ea44421a0c8a77e24925fbe97375",
+      "inputsHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "instructionHash": "940b1b60e19e7f7e581bf71e19308f84770c36325b32508c0db6c94b58da1758",
+      "at": "2026-12-23T10:19:24.485Z",
+      "state": "ready",
+      "call": {
+        "id": "cd85e359-3375-4977-9ac6-fd3765bc76eb",
+        "kind": "compose",
+        "tier": "cheap",
+        "startedAt": "2026-12-23T10:19:24.483Z",
+        "inputHash": "f660d3b2d2009431e4dfb97a145af76ebc79f9d6b4e25438941d2f6fa1c4ab53",
+        "model": "mock",
+        "cost": null,
+        "usage": null,
+        "session": null,
+        "finishedAt": "2026-12-23T10:19:24.485Z",
+        "outputHash": "c63276c76d36ad49786698e1291ac595fe322a7ac2527f9f88fc2ad5a861ce64"
+      },
+      "artifact": {
+        "id": "b36a2386-7b71-4668-b1f1-416bdc8e7d2c",
+        "text": "【模拟】开会。",
+        "sha256": "1eea56860d7dc992f65a292aa65a901edff9e3ff9221e665674bda5afbed623f"
+      },
+      "next": "等待验收"
+    },
+    {
+      "packet": {
+        "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+        "goal": "【模拟】写邀请函",
+        "success": "可预览",
+        "contextFiles": [],
+        "nodeId": "n1",
+        "kind": "ai",
+        "capability": "ai.compose",
+        "runId": "01MAH6KBJAM86WFJSATTGXASRJ",
+        "version": 3,
+        "modelTier": "cheap",
+        "instruction": "【模拟】改成周一上午九点。",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "feedback": "从此节点重新开始",
+        "approvalCardId": "01MAH6KBJ8HS9XKKBZ28Q946YF",
+        "inputs": [],
+        "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+        "purpose": "deliverable",
+        "choices": []
+      },
+      "approvalCardId": "01MAH6KBJ8HS9XKKBZ28Q946YF",
+      "inputDigest": "62b512d8c76bbed3048fc81bd94bd2aeaab2de4d3b36edbed2f3d3dd8ff3e33e",
+      "planId": "283cd230-a74a-492b-b60e-b22d163f0d39",
+      "nodeId": "n1",
+      "revision": 1,
+      "version": 3,
+      "runId": "01MAH6KBJAM86WFJSATTGXASRJ",
+      "feedback": "从此节点重新开始",
+      "packetHash": "22c612ed93a886a6037aa1fd07a80146af18f229956ec97f50a805ad95ed2cdf",
+      "approvalHash": "657944d37838b96f343cce081fddadd4a832ea44421a0c8a77e24925fbe97375",
+      "inputsHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "instructionHash": "05feb649ca3fd3a99cf9d38df9ee3833c2f62acd8c7128803c9390e0ec6c1521",
+      "at": "2026-12-23T10:19:24.619Z",
+      "state": "running",
+      "call": {
+        "id": "73f6eabe-d5bd-4902-8817-b6c4c5d1af1b",
+        "kind": "compose",
+        "tier": "cheap",
+        "startedAt": "2026-12-23T10:19:24.619Z",
+        "inputHash": "02db1a96d2d7c2fca9de10529f4c9bc7501aa3f3537c9c8888e96c4b5c5669a9"
+      },
+      "next": "中断后人工核对，禁止自动重跑"
+    }
+  ],
+  "planner": "PREFIX_UNVERIFIED",
+  "source": "【模拟】宿主原实包与快照",
+  "mode": "gap"
+}

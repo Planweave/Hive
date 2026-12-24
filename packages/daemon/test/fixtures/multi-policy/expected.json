@@ -1,0 +1,14 @@
+{
+  "source": "纯模拟，固定验收预期",
+  "projection": [
+    {"id":"P01","active":[],"policies":[]},
+    {"id":"P02","active":["restore","index"],"policies":["交付"]},
+    {"id":"P03","active":["restore","index","sample"],"policies":["交付","指标"]},
+    {"id":"P04","active":["restore","index","sample","format","review"],"policies":["交付","指标","探索","反馈"]}
+  ],
+  "suggestionFlow": [
+    {"id":"P05","action":"suggest","nodePolicy":"交付","trialCount":0,"signedArtifactsChanged":false,"otherPlanChanged":false,"rerunNodeIds":[]},
+    {"id":"P06","action":"confirm","nodePolicy":"反馈","trialCount":1,"signedArtifactsChanged":false,"otherPlanChanged":false,"rerunNodeIds":[]},
+    {"id":"P07","action":"restore","nodePolicy":"交付","trialCount":1,"signedArtifactsChanged":false,"otherPlanChanged":false,"rerunNodeIds":[]}
+  ]
+}

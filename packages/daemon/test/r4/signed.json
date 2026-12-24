@@ -1,0 +1,301 @@
+[
+  {
+    "id": "01MAEJ4PX3R30V8YZFBT9BSZ94",
+    "requestId": "706dc8ca-e802-48d9-9d95-c1edb9c6a450",
+    "at": "2026-12-22T09:43:24.323Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "chief",
+    "command": {
+      "type": "create",
+      "plan": {
+        "id": "p",
+        "name": "【模拟】交付",
+        "goal": "交付",
+        "success": "签收原稿",
+        "mode": "delivery",
+        "nodes": [
+          {
+            "id": "left",
+            "title": "【模拟】left",
+            "kind": "ai",
+            "dependsOn": [],
+            "policy": "交付",
+            "why": "依据",
+            "gate": "核实"
+          },
+          {
+            "id": "right",
+            "title": "【模拟】right",
+            "kind": "ai",
+            "dependsOn": [],
+            "policy": "交付",
+            "why": "依据",
+            "gate": "核实"
+          },
+          {
+            "id": "notes",
+            "title": "【模拟】notes",
+            "kind": "ai",
+            "dependsOn": [],
+            "policy": "探索",
+            "why": "依据",
+            "gate": "核实"
+          },
+          {
+            "id": "u",
+            "title": "【模拟】u",
+            "kind": "user",
+            "dependsOn": [
+              "left",
+              "right",
+              "notes"
+            ],
+            "policy": "探索",
+            "why": "依据",
+            "gate": "核实",
+            "capability": "human.choose",
+            "choices": []
+          }
+        ]
+      }
+    },
+    "revision": 1,
+    "tools": []
+  },
+  {
+    "id": "01MAEJ4PX50TG3GDQJKEFYPPCT",
+    "requestId": "2a64e7ce-bb60-4a66-976f-2648210a5c6d",
+    "at": "2026-12-22T09:43:24.325Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "user",
+    "command": {
+      "type": "decide",
+      "cardId": "p:1",
+      "version": 1,
+      "approve": true,
+      "note": "甲"
+    },
+    "revision": 2
+  },
+  {
+    "id": "01MAEJ4PX5Y6Y2JY4DQAESAG1F",
+    "requestId": "76698cc7-23a6-4e41-9463-b5c4dc8fb4c3",
+    "at": "2026-12-22T09:43:24.325Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "system",
+    "command": {
+      "type": "dispatch",
+      "nodeId": "left",
+      "revision": 2
+    },
+    "revision": 3
+  },
+  {
+    "id": "01MAEJ4PX6TKAFY3APNYN0DDXF",
+    "requestId": "5fe82c5e-15e4-48cf-980f-a3e6fda33278",
+    "at": "2026-12-22T09:43:24.326Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "worker",
+    "command": {
+      "type": "submit",
+      "runId": "01MAEJ4PX5Y6Y2JY4DQAESAG1F",
+      "nodeId": "left",
+      "result": {
+        "summary": "【模拟】left",
+        "artifacts": [
+          {
+            "path": "left.txt",
+            "sha256": "73ca35ac9cc52f25e4c12ecd5e7629426aaa720e3ea66db87ffbd939e79772db"
+          }
+        ]
+      }
+    },
+    "revision": 4
+  },
+  {
+    "id": "01MAEJ4PX6WDAMEYAQWHTYBPCY",
+    "requestId": "82142117-089a-4605-a8b3-84882dfa83e7",
+    "at": "2026-12-22T09:43:24.326Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "system",
+    "command": {
+      "type": "verify",
+      "runId": "01MAEJ4PX5Y6Y2JY4DQAESAG1F",
+      "nodeId": "left",
+      "reason": "已核对",
+      "ok": true
+    },
+    "revision": 5
+  },
+  {
+    "id": "01MAEJ4PX624BGARRY11WCGGX7",
+    "requestId": "fe2e241b-d530-4f76-acd7-67009b0adff6",
+    "at": "2026-12-22T09:43:24.326Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "system",
+    "command": {
+      "type": "dispatch",
+      "nodeId": "right",
+      "revision": 5
+    },
+    "revision": 6
+  },
+  {
+    "id": "01MAEJ4PX7YZQ2BF7XYVC50F2P",
+    "requestId": "ca8ff7f6-864c-45a1-bf26-8531ce7ddc46",
+    "at": "2026-12-22T09:43:24.327Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "worker",
+    "command": {
+      "type": "submit",
+      "runId": "01MAEJ4PX624BGARRY11WCGGX7",
+      "nodeId": "right",
+      "result": {
+        "summary": "【模拟】right",
+        "artifacts": [
+          {
+            "path": "right.txt",
+            "sha256": "e20593f2180470d749b2abb35c41b108dfffdb2d44b5acce3b4ee86be6fc7dc1"
+          }
+        ]
+      }
+    },
+    "revision": 7
+  },
+  {
+    "id": "01MAEJ4PX70A8BRHN92X9954SD",
+    "requestId": "848b4076-e5be-4623-ad85-1acd0a3eb12a",
+    "at": "2026-12-22T09:43:24.327Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "system",
+    "command": {
+      "type": "verify",
+      "runId": "01MAEJ4PX624BGARRY11WCGGX7",
+      "nodeId": "right",
+      "reason": "已核对",
+      "ok": true
+    },
+    "revision": 8
+  },
+  {
+    "id": "01MAEJ4PX8TQ2MJGR1AD3J2XAX",
+    "requestId": "0091ad3e-d82c-4044-aa0f-47374d5cab3a",
+    "at": "2026-12-22T09:43:24.328Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "system",
+    "command": {
+      "type": "dispatch",
+      "nodeId": "notes",
+      "revision": 8
+    },
+    "revision": 9
+  },
+  {
+    "id": "01MAEJ4PX8C1XZPN8TEHEWPA5V",
+    "requestId": "bacf4f5e-b0d8-41bf-acd2-b1b5787bb6a7",
+    "at": "2026-12-22T09:43:24.328Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "worker",
+    "command": {
+      "type": "submit",
+      "runId": "01MAEJ4PX8TQ2MJGR1AD3J2XAX",
+      "nodeId": "notes",
+      "result": {
+        "summary": "【模拟】notes",
+        "artifacts": [
+          {
+            "path": "notes.txt",
+            "sha256": "af7ab0b698f773b17c5626d5da33425e5341290683bc245fdbb78f610217efd8"
+          }
+        ]
+      }
+    },
+    "revision": 10
+  },
+  {
+    "id": "01MAEJ4PX89N4JZJ3RSRQ5BYF3",
+    "requestId": "28d9c5b1-1aa4-40bf-8295-ecff0d7426de",
+    "at": "2026-12-22T09:43:24.328Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "system",
+    "command": {
+      "type": "verify",
+      "runId": "01MAEJ4PX8TQ2MJGR1AD3J2XAX",
+      "nodeId": "notes",
+      "reason": "已核对",
+      "ok": true
+    },
+    "revision": 11
+  },
+  {
+    "id": "01MAEJ4PX85KW23GWN9XR30B51",
+    "requestId": "926eeea5-d727-41e3-a5a9-3e3e5122d50e",
+    "at": "2026-12-22T09:43:24.328Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "user",
+    "command": {
+      "type": "done",
+      "nodeId": "u",
+      "version": 1,
+      "note": "【模拟】本人"
+    },
+    "revision": 12
+  },
+  {
+    "id": "01MAEJ4PX8FAJSC2FP1VCDT6EN",
+    "requestId": "09dff2cd-685a-4c04-9ee9-a9df68929ff0",
+    "at": "2026-12-22T09:43:24.328Z",
+    "workspaceId": "simulation",
+    "deviceId": "local",
+    "planId": "p",
+    "actor": "user",
+    "command": {
+      "type": "decide",
+      "cardId": "p:2",
+      "version": 2,
+      "approve": true,
+      "note": "甲",
+      "previewed": [
+        {
+          "nodeId": "left",
+          "runId": "01MAEJ4PX5Y6Y2JY4DQAESAG1F",
+          "version": 1,
+          "path": "left.txt",
+          "sha256": "73ca35ac9cc52f25e4c12ecd5e7629426aaa720e3ea66db87ffbd939e79772db"
+        },
+        {
+          "nodeId": "right",
+          "runId": "01MAEJ4PX624BGARRY11WCGGX7",
+          "version": 1,
+          "path": "right.txt",
+          "sha256": "e20593f2180470d749b2abb35c41b108dfffdb2d44b5acce3b4ee86be6fc7dc1"
+        }
+      ]
+    },
+    "revision": 13
+  }
+]

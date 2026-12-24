@@ -1,0 +1,84 @@
+{
+  "goal": "【模拟】用已提供的两份虚构报价做工具选型调研，按月费和到账天数分别比较，最终给我一页建议。只分三个串行步骤。第一步由 AI 按原文逐行提取四项数据，作为调研材料，候选标识 A 对应工具A，B 对应工具B。第二步根据第一步的调研材料确定推荐，无论推荐是否一致都由我亲自决定（human.choose 两个选项工具A、工具B）。第三步形成成品建议。不联网，不对外操作。",
+  "baseline": "【模拟】用已提供的两份虚构报价做工具选型调研，按月费和到账天数分别比较，最终给我一页建议。只分三个串行步骤。第一步由 AI 按原文逐行提取四项数据，作为调研材料，候选标识 A 对应工具A，B 对应工具B。第二步根据第一步的调研材料确定推荐，结论有分歧才让我选择（human.choose 两个选项工具A、工具B）。第三步形成成品建议。不联网，不对外操作。",
+  "draft": [
+    {
+      "kind": "ai",
+      "researchEvidenceNodeIds": [],
+      "requireUserDecision": false
+    },
+    {
+      "kind": "decision",
+      "researchEvidenceNodeIds": [
+        "n1"
+      ],
+      "requireUserDecision": true
+    },
+    {
+      "kind": "ai",
+      "researchEvidenceNodeIds": [],
+      "requireUserDecision": false
+    }
+  ],
+  "toProgress": [
+    {
+      "kind": "ai",
+      "researchEvidenceNodeIds": [],
+      "requireUserDecision": false
+    },
+    {
+      "kind": "decision",
+      "researchEvidenceNodeIds": [
+        "n1"
+      ],
+      "requireUserDecision": true
+    },
+    {
+      "kind": "ai",
+      "researchEvidenceNodeIds": [],
+      "requireUserDecision": false
+    }
+  ],
+  "materials": [
+    {
+      "id": "quote-A",
+      "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+    },
+    {
+      "id": "quote-B",
+      "sha256": "d955de6d0b4f48b32640b522941e43be9763afab50ea08345792b208274fb81a"
+    }
+  ],
+  "calls": [
+    {
+      "nodes": [
+        {
+          "capability": "ai.compose",
+          "purpose": "material",
+          "refs": [],
+          "reusable": true,
+          "requiresExplicitAuthorization": false,
+          "requireUserDecision": false
+        },
+        {
+          "capability": "human.choose",
+          "purpose": "none",
+          "refs": [
+            "n1"
+          ],
+          "reusable": false,
+          "requiresExplicitAuthorization": false,
+          "requireUserDecision": true
+        },
+        {
+          "capability": "ai.compose",
+          "purpose": "deliverable",
+          "refs": [],
+          "reusable": false,
+          "requiresExplicitAuthorization": false,
+          "requireUserDecision": false
+        }
+      ]
+    }
+  ]
+}

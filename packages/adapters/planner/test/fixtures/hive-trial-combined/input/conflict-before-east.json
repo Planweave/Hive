@@ -1,0 +1,578 @@
+{
+  "goal": "【模拟】让我先决定甲或乙。甲只用 east-quote，乙只用 west-quote，不能混用。比较工具A和工具B的月费及到账天数，必须当天到账。交付推荐。",
+  "materials": [
+    {
+      "name": "【模拟】路线甲报价.txt",
+      "id": "east-quote",
+      "content": "工具A 月费 101 元（每月含税费用）\n工具A 到账天数 1 天（自然日）\n工具B 月费 319 元（每月含税费用）\n工具B 到账天数 0 天（自然日）",
+      "size": 177,
+      "kind": "text/plain",
+      "sha256": "22f52e93fef163b4ca4e8920fa3f879a270d10ddfd9143c4e47a77e5d7db8254"
+    },
+    {
+      "name": "【模拟】路线乙报价.txt",
+      "id": "west-quote",
+      "content": "工具A 月费 257 元（每月含税费用）\n工具A 到账天数 0 天（自然日）\n工具B 月费 198 元（每月含税费用）\n工具B 到账天数 3 天（自然日）",
+      "size": 177,
+      "kind": "text/plain",
+      "sha256": "39d9d1e36805ac77c46ae954d133002c67b276f0cd234d97ea16faa6184ab130"
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "decision",
+      "executor": "user",
+      "id": "n1",
+      "title": "决定核对路线",
+      "instruction": "决定核对路线",
+      "minutes": 1,
+      "capability": "human.choose",
+      "type": "decision",
+      "policy": "反馈",
+      "why": "需验证",
+      "gate": "本人审核",
+      "dependsOn": [],
+      "choices": [
+        "甲",
+        "乙"
+      ],
+      "seconds": 0,
+      "modelTier": "cheap",
+      "status": "planned"
+    },
+    {
+      "kind": "ai",
+      "executor": "ai",
+      "purpose": "material",
+      "optionExclusive": true,
+      "exclusiveForOptionId": "甲",
+      "exclusiveDecisionNodeId": "n1",
+      "id": "n2",
+      "title": "核对甲，仅取 east-quote",
+      "instruction": "核对甲，仅取 east-quote",
+      "minutes": 1,
+      "capability": "ai.compose",
+      "type": "ai",
+      "policy": "探索",
+      "why": "需验证",
+      "gate": "本人审核",
+      "dependsOn": [
+        "n1"
+      ],
+      "choices": [],
+      "seconds": 0,
+      "modelTier": "cheap",
+      "status": "planned"
+    },
+    {
+      "kind": "ai",
+      "executor": "ai",
+      "purpose": "material",
+      "optionExclusive": true,
+      "exclusiveForOptionId": "乙",
+      "exclusiveDecisionNodeId": "n1",
+      "id": "n3",
+      "title": "核对乙，仅取 west-quote",
+      "instruction": "核对乙，仅取 west-quote",
+      "minutes": 1,
+      "capability": "ai.compose",
+      "type": "ai",
+      "policy": "探索",
+      "why": "需验证",
+      "gate": "本人审核",
+      "dependsOn": [
+        "n1"
+      ],
+      "choices": [],
+      "seconds": 0,
+      "modelTier": "cheap",
+      "status": "planned"
+    },
+    {
+      "kind": "decision",
+      "executor": "user",
+      "researchEvidenceNodeIds": [
+        "n2",
+        "n3"
+      ],
+      "id": "n4",
+      "title": "确定推荐",
+      "instruction": "确定推荐",
+      "minutes": 1,
+      "capability": "human.choose",
+      "type": "decision",
+      "policy": "反馈",
+      "why": "需验证",
+      "gate": "本人审核",
+      "dependsOn": [
+        "n2",
+        "n3"
+      ],
+      "choices": [
+        "工具A",
+        "工具B"
+      ],
+      "seconds": 0,
+      "modelTier": "cheap",
+      "status": "planned"
+    },
+    {
+      "kind": "ai",
+      "executor": "ai",
+      "purpose": "deliverable",
+      "id": "n5",
+      "title": "交付选型建议",
+      "instruction": "交付选型建议",
+      "minutes": 1,
+      "capability": "ai.compose",
+      "type": "ai",
+      "policy": "交付",
+      "why": "需验证",
+      "gate": "本人审核",
+      "dependsOn": [
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "choices": [],
+      "seconds": 0,
+      "modelTier": "cheap",
+      "status": "planned"
+    }
+  ],
+  "wrong": false,
+  "start": "甲",
+  "calls": [
+    {
+      "value": {
+        "name": "【模拟】east",
+        "goal": "【模拟】让我先决定甲或乙。甲只用 east-quote，乙只用 west-quote，不能混用。比较工具A和工具B的月费及到账天数，必须当天到账。交付推荐。",
+        "success": "签收一页建议",
+        "minutes": 10,
+        "mode": "delivery",
+        "limitation": "",
+        "nodes": [
+          {
+            "title": "决定核对路线",
+            "instruction": "决定核对路线",
+            "minutes": 1,
+            "depends": [],
+            "policy": "反馈",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "human.choose",
+            "choices": [
+              "甲",
+              "乙"
+            ],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "none"
+          },
+          {
+            "title": "核对甲，仅取 east-quote",
+            "instruction": "核对甲，仅取 east-quote",
+            "minutes": 1,
+            "depends": [
+              1
+            ],
+            "policy": "探索",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "material",
+            "optionExclusive": true,
+            "exclusiveForOptionId": "甲",
+            "exclusiveDecisionNodeId": "n1"
+          },
+          {
+            "title": "核对乙，仅取 west-quote",
+            "instruction": "核对乙，仅取 west-quote",
+            "minutes": 1,
+            "depends": [
+              1
+            ],
+            "policy": "探索",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "material",
+            "optionExclusive": true,
+            "exclusiveForOptionId": "乙",
+            "exclusiveDecisionNodeId": "n1"
+          },
+          {
+            "title": "确定推荐",
+            "instruction": "确定推荐",
+            "minutes": 1,
+            "depends": [
+              2,
+              3
+            ],
+            "policy": "反馈",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "human.choose",
+            "choices": [
+              "工具A",
+              "工具B"
+            ],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "none",
+            "researchEvidenceNodeIds": [
+              "n2",
+              "n3"
+            ]
+          },
+          {
+            "title": "交付选型建议",
+            "instruction": "交付选型建议",
+            "minutes": 1,
+            "depends": [
+              2,
+              3,
+              4
+            ],
+            "policy": "交付",
+            "why": "需验证",
+            "gate": "本人审核",
+            "capability": "ai.compose",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "purpose": "deliverable"
+          }
+        ],
+        "hardConstraints": [
+          {
+            "id": "hc-arrival-days",
+            "field": "到账天数",
+            "operator": "lte",
+            "value": 0,
+            "label": "必须当天到账"
+          }
+        ]
+      },
+      "phase": "plan"
+    },
+    {
+      "value": {
+        "options": [
+          {
+            "id": "A",
+            "label": "工具A"
+          },
+          {
+            "id": "B",
+            "label": "工具B"
+          }
+        ],
+        "priorities": [
+          {
+            "id": "monthly-fee",
+            "label": "月费",
+            "description": "比较每月含税费用，低者优先。两项指标之间未设优先级。"
+          },
+          {
+            "id": "arrival-days",
+            "label": "到账天数",
+            "description": "按自然日比较，短者优先。两项指标之间未设优先级。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "A-monthly-fee",
+            "optionId": "A",
+            "source": "east-quote",
+            "summary": "工具A 月费 101 元（每月含税费用）",
+            "metric": "月费",
+            "value": 101,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "A-arrival-days",
+            "optionId": "A",
+            "source": "east-quote",
+            "summary": "工具A 到账天数 1 天（自然日）",
+            "metric": "到账天数",
+            "value": 1,
+            "unit": "天",
+            "definition": "自然日"
+          },
+          {
+            "id": "B-monthly-fee",
+            "optionId": "B",
+            "source": "east-quote",
+            "summary": "工具B 月费 319 元（每月含税费用）",
+            "metric": "月费",
+            "value": 319,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "B-arrival-days",
+            "optionId": "B",
+            "source": "east-quote",
+            "summary": "工具B 到账天数 0 天（自然日）",
+            "metric": "到账天数",
+            "value": 0,
+            "unit": "天",
+            "definition": "自然日"
+          }
+        ]
+      },
+      "phase": "extract"
+    },
+    {
+      "value": {
+        "evidenceComparable": true,
+        "missingEvidence": [],
+        "conflicts": [],
+        "usedHardConstraints": [
+          "hc-arrival-days"
+        ],
+        "usedPreferences": [],
+        "excludedOptions": [
+          {
+            "constraintId": "hc-arrival-days",
+            "optionId": "A",
+            "evidenceIds": [
+              "A-arrival-days"
+            ],
+            "reason": "工具A 到账天数 1 天（自然日）"
+          }
+        ],
+        "preferenceComparisons": [
+          {
+            "priorityId": "monthly-fee",
+            "topOptionId": "B",
+            "ranking": [
+              "B"
+            ],
+            "reason": "比较每月含税费用，低者优先。两项指标之间未设优先级。"
+          },
+          {
+            "priorityId": "arrival-days",
+            "topOptionId": "B",
+            "ranking": [
+              "B"
+            ],
+            "reason": "按自然日比较，短者优先。两项指标之间未设优先级。"
+          }
+        ],
+        "recommendedOptionId": "B",
+        "conditionalConclusion": "",
+        "basis": {
+          "summary": "工具B满足当天到账",
+          "columns": [
+            "工具",
+            "月费",
+            "到账天数"
+          ],
+          "rows": [
+            [
+              "工具A",
+              "101",
+              "1"
+            ],
+            [
+              "工具B",
+              "319",
+              "0"
+            ]
+          ],
+          "sourceIds": [
+            "A-monthly-fee",
+            "A-arrival-days",
+            "B-monthly-fee",
+            "B-arrival-days"
+          ]
+        },
+        "tradeoffQuestion": {
+          "prompt": "更在意费用还是到账时间？",
+          "recommendation": "工具A月费低",
+          "hint": "仅本计划",
+          "options": [
+            {
+              "id": "A",
+              "label": "工具A",
+              "tradeoff": "费用低"
+            },
+            {
+              "id": "B",
+              "label": "工具B",
+              "tradeoff": "到账时间"
+            }
+          ]
+        },
+        "withdrawalReason": "新的原文说明费用与速度首选一致",
+        "nodeAssessments": []
+      },
+      "phase": "judge"
+    },
+    {
+      "value": {
+        "options": [
+          {
+            "id": "A",
+            "label": "工具A"
+          },
+          {
+            "id": "B",
+            "label": "工具B"
+          }
+        ],
+        "priorities": [
+          {
+            "id": "monthly-fee",
+            "label": "月费",
+            "description": "比较每月含税费用，低者优先。两项指标之间未设优先级。"
+          },
+          {
+            "id": "arrival-days",
+            "label": "到账天数",
+            "description": "按自然日比较，短者优先。两项指标之间未设优先级。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "A-monthly-fee",
+            "optionId": "A",
+            "source": "west-quote",
+            "summary": "工具A 月费 257 元（每月含税费用）",
+            "metric": "月费",
+            "value": 257,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "A-arrival-days",
+            "optionId": "A",
+            "source": "west-quote",
+            "summary": "工具A 到账天数 0 天（自然日）",
+            "metric": "到账天数",
+            "value": 0,
+            "unit": "天",
+            "definition": "自然日"
+          },
+          {
+            "id": "B-monthly-fee",
+            "optionId": "B",
+            "source": "west-quote",
+            "summary": "工具B 月费 198 元（每月含税费用）",
+            "metric": "月费",
+            "value": 198,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "B-arrival-days",
+            "optionId": "B",
+            "source": "west-quote",
+            "summary": "工具B 到账天数 3 天（自然日）",
+            "metric": "到账天数",
+            "value": 3,
+            "unit": "天",
+            "definition": "自然日"
+          }
+        ]
+      },
+      "phase": "extract"
+    },
+    {
+      "value": {
+        "evidenceComparable": true,
+        "missingEvidence": [],
+        "conflicts": [],
+        "usedHardConstraints": [
+          "hc-arrival-days"
+        ],
+        "usedPreferences": [],
+        "excludedOptions": [
+          {
+            "constraintId": "hc-arrival-days",
+            "optionId": "B",
+            "evidenceIds": [
+              "B-arrival-days"
+            ],
+            "reason": "工具B 到账天数 3 天（自然日）"
+          }
+        ],
+        "preferenceComparisons": [
+          {
+            "priorityId": "monthly-fee",
+            "topOptionId": "A",
+            "ranking": [
+              "A"
+            ],
+            "reason": "比较每月含税费用，低者优先。两项指标之间未设优先级。"
+          },
+          {
+            "priorityId": "arrival-days",
+            "topOptionId": "A",
+            "ranking": [
+              "A"
+            ],
+            "reason": "按自然日比较，短者优先。两项指标之间未设优先级。"
+          }
+        ],
+        "recommendedOptionId": "A",
+        "conditionalConclusion": "",
+        "basis": {
+          "summary": "工具A满足当天到账",
+          "columns": [
+            "工具",
+            "月费",
+            "到账天数"
+          ],
+          "rows": [
+            [
+              "工具A",
+              "257",
+              "0"
+            ],
+            [
+              "工具B",
+              "198",
+              "3"
+            ]
+          ],
+          "sourceIds": [
+            "A-monthly-fee",
+            "A-arrival-days",
+            "B-monthly-fee",
+            "B-arrival-days"
+          ]
+        },
+        "tradeoffQuestion": {
+          "prompt": "更在意费用还是到账时间？",
+          "recommendation": "工具A月费低",
+          "hint": "仅本计划",
+          "options": [
+            {
+              "id": "A",
+              "label": "工具A",
+              "tradeoff": "费用低"
+            },
+            {
+              "id": "B",
+              "label": "工具B",
+              "tradeoff": "到账时间"
+            }
+          ]
+        },
+        "withdrawalReason": "新的原文说明费用与速度首选一致",
+        "nodeAssessments": []
+      },
+      "phase": "judge"
+    }
+  ]
+}

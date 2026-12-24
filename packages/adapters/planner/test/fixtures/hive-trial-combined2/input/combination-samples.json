@@ -1,0 +1,4906 @@
+{
+  "cases": [
+    {
+      "key": "U01",
+      "events": [
+        {
+          "id": "01MAH21YM0YXK6W1VTD580YBKX",
+          "requestId": "req-1",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "create",
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】比较两条路线",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "n1",
+                  "title": "【模拟】n1",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "choices": [
+                    "甲",
+                    "乙"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose"
+                },
+                {
+                  "id": "n2",
+                  "title": "【模拟】n2",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "甲",
+                  "materialRefs": [
+                    {
+                      "id": "east-quote",
+                      "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+                    },
+                    {
+                      "id": "shared",
+                      "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+                    }
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "title": "【模拟】n3",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "乙",
+                  "materialRefs": [
+                    {
+                      "id": "west-quote",
+                      "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+                    },
+                    {
+                      "id": "shared",
+                      "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+                    }
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "title": "【模拟】n4",
+                  "dependsOn": [
+                    "n2",
+                    "n3"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "researchEvidenceNodeIds": [
+                    "n2",
+                    "n3"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose",
+                  "choices": [
+                    "A",
+                    "B"
+                  ],
+                  "decision": {
+                    "scope": "plan",
+                    "prompt": "【模拟】比较两个方案",
+                    "questionVersion": 1,
+                    "evidenceVersion": "prefilled",
+                    "allowFreeReply": true,
+                    "options": [
+                      {
+                        "id": "A",
+                        "label": "【模拟】A",
+                        "note": "A",
+                        "preferenceDimension": "cost",
+                        "metrics": {
+                          "days": 1
+                        },
+                        "ranks": {
+                          "cost": 1,
+                          "speed": 1
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "label": "【模拟】B",
+                        "note": "B",
+                        "preferenceDimension": "speed",
+                        "metrics": {
+                          "days": 2
+                        },
+                        "ranks": {
+                          "cost": 2,
+                          "speed": 2
+                        }
+                      }
+                    ],
+                    "basis": {
+                      "summary": "【模拟】已核对 prefilled",
+                      "columns": [
+                        "方案"
+                      ],
+                      "rows": [
+                        [
+                          "A"
+                        ],
+                        [
+                          "B"
+                        ]
+                      ],
+                      "sources": [
+                        "west-quote"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "n5",
+                  "title": "【模拟】n5",
+                  "dependsOn": [
+                    "n4"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable",
+                  "materialRefs": []
+                }
+              ],
+              "materials": [
+                {
+                  "id": "east-quote",
+                  "name": "【模拟】east-quote",
+                  "content": "甲记录 101",
+                  "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+                },
+                {
+                  "id": "west-quote",
+                  "name": "【模拟】west-quote",
+                  "content": "乙记录 257",
+                  "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+                },
+                {
+                  "id": "shared",
+                  "name": "【模拟】shared",
+                  "content": "共享说明",
+                  "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+                }
+              ],
+              "contextFiles": [
+                "east-quote",
+                "west-quote",
+                "shared",
+                "【模拟】旧路径"
+              ]
+            }
+          },
+          "revision": 1,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0CWVRR8TRYAT44EMH",
+          "requestId": "req-2",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "reviseDraft",
+            "baseDraftRevision": 1,
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】比较两条路线",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "n1",
+                  "title": "【模拟】n1",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "choices": [
+                    "甲",
+                    "乙"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose"
+                },
+                {
+                  "id": "n2",
+                  "title": "【模拟】n2",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "甲",
+                  "materialRefs": []
+                },
+                {
+                  "id": "n3",
+                  "title": "【模拟】n3",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "乙",
+                  "materialRefs": []
+                },
+                {
+                  "id": "n4",
+                  "title": "【模拟】n4",
+                  "dependsOn": [
+                    "n2",
+                    "n3"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "researchEvidenceNodeIds": [
+                    "n2",
+                    "n3"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose",
+                  "choices": [
+                    "A",
+                    "B"
+                  ],
+                  "decision": {
+                    "scope": "plan",
+                    "prompt": "【模拟】比较两个方案",
+                    "questionVersion": 1,
+                    "evidenceVersion": "prefilled",
+                    "allowFreeReply": true,
+                    "options": [
+                      {
+                        "id": "A",
+                        "label": "【模拟】A",
+                        "note": "A",
+                        "preferenceDimension": "cost",
+                        "metrics": {
+                          "days": 1
+                        },
+                        "ranks": {
+                          "cost": 1,
+                          "speed": 1
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "label": "【模拟】B",
+                        "note": "B",
+                        "preferenceDimension": "speed",
+                        "metrics": {
+                          "days": 2
+                        },
+                        "ranks": {
+                          "cost": 2,
+                          "speed": 2
+                        }
+                      }
+                    ],
+                    "basis": {
+                      "summary": "【模拟】已核对 prefilled",
+                      "columns": [
+                        "方案"
+                      ],
+                      "rows": [
+                        [
+                          "A"
+                        ],
+                        [
+                          "B"
+                        ]
+                      ],
+                      "sources": [
+                        "west-quote"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "n5",
+                  "title": "【模拟】n5",
+                  "dependsOn": [
+                    "n4"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable",
+                  "materialRefs": []
+                }
+              ],
+              "materials": [],
+              "contextFiles": []
+            }
+          },
+          "revision": 2,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM07G9NXTX2MMYSB1NJ",
+          "requestId": "req-3",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:2",
+            "version": 2,
+            "draftRevision": 2
+          },
+          "revision": 3,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0NBRW48Z9Z4E8AJ7K",
+          "requestId": "req-4",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:3",
+            "version": 3,
+            "note": "甲"
+          },
+          "revision": 4
+        },
+        {
+          "id": "01MAH21YM0HZA8KFZ3JWW7SVPA",
+          "requestId": "req-5",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "n2",
+            "revision": 4
+          },
+          "revision": 5,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0ZDB85XW2J8YQNGAC",
+          "requestId": "req-6",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "n2",
+            "runId": "01MAH21YM0HZA8KFZ3JWW7SVPA",
+            "result": {
+              "summary": "【模拟】n2-01MAH21YM0HZA8KFZ3JWW7SVPA",
+              "artifacts": [
+                {
+                  "path": "sim/n2-01MAH21YM0HZA8KFZ3JWW7SVPA.md",
+                  "sha256": "3432df1a7aa52d3d1df514fc7b396c717bc29102fb37ec990d7a44731ece2169"
+                }
+              ]
+            }
+          },
+          "revision": 6
+        },
+        {
+          "id": "01MAH21YM0T6PVGY9Q30B0RAJ7",
+          "requestId": "req-7",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "n2",
+            "runId": "01MAH21YM0HZA8KFZ3JWW7SVPA",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 7,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM08Q7D6ZRJF5YC85SD",
+          "requestId": "req-9",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "updateEvidence",
+            "nodeId": "n4",
+            "decision": {
+              "scope": "plan",
+              "prompt": "【模拟】比较两个方案",
+              "questionVersion": 1,
+              "evidenceVersion": "current",
+              "allowFreeReply": true,
+              "options": [
+                {
+                  "id": "A",
+                  "label": "【模拟】A",
+                  "note": "A",
+                  "preferenceDimension": "cost",
+                  "metrics": {
+                    "days": 1
+                  },
+                  "ranks": {
+                    "cost": 1,
+                    "speed": 1
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "【模拟】B",
+                  "note": "B",
+                  "preferenceDimension": "speed",
+                  "metrics": {
+                    "days": 2
+                  },
+                  "ranks": {
+                    "cost": 2,
+                    "speed": 2
+                  }
+                }
+              ],
+              "basis": {
+                "summary": "【模拟】已核对 current",
+                "columns": [
+                  "方案"
+                ],
+                "rows": [
+                  [
+                    "A"
+                  ],
+                  [
+                    "B"
+                  ]
+                ],
+                "sources": [
+                  "3432df1a7aa52d3d1df514fc7b396c717bc29102fb37ec990d7a44731ece2169"
+                ]
+              }
+            },
+            "expectedPhase": "waiting_external",
+            "expectedRevision": 7
+          },
+          "revision": 8
+        },
+        {
+          "id": "01MAH21YM0ZR4VTGZWZSBRHDCG",
+          "requestId": "req-10",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "n5",
+            "revision": 8
+          },
+          "revision": 9,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM070Q19ZGM2ZA2RHCA",
+          "requestId": "req-11",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "n5",
+            "runId": "01MAH21YM0ZR4VTGZWZSBRHDCG",
+            "result": {
+              "summary": "【模拟】n5-01MAH21YM0ZR4VTGZWZSBRHDCG",
+              "artifacts": [
+                {
+                  "path": "sim/n5-01MAH21YM0ZR4VTGZWZSBRHDCG.md",
+                  "sha256": "887a0a8943c50039d9545d388679d536b4db668565f7d8b03379ef33ca3195e2"
+                }
+              ]
+            }
+          },
+          "revision": 10
+        },
+        {
+          "id": "01MAH21YM0FBKGBQQ5EN4FECY2",
+          "requestId": "req-12",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "n5",
+            "runId": "01MAH21YM0ZR4VTGZWZSBRHDCG",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 11,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM03YNYS0PRKFMZXE9D",
+          "requestId": "req-13",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:4",
+            "version": 4,
+            "previewed": [
+              {
+                "nodeId": "n5",
+                "runId": "01MAH21YM0ZR4VTGZWZSBRHDCG",
+                "version": 1,
+                "path": "sim/n5-01MAH21YM0ZR4VTGZWZSBRHDCG.md",
+                "sha256": "887a0a8943c50039d9545d388679d536b4db668565f7d8b03379ef33ca3195e2"
+              }
+            ]
+          },
+          "revision": 12
+        }
+      ],
+      "dispatch": [
+        "n2",
+        "n5"
+      ],
+      "end": {
+        "stage": "signed",
+        "revision": 12
+      },
+      "packet": {
+        "planId": "p",
+        "goal": "【模拟】写一篇双人朗读的童话",
+        "success": "【模拟】可排练的全文",
+        "contextFiles": [],
+        "materialRefs": [],
+        "nodeId": "n2",
+        "kind": "ai",
+        "runId": "01MAH21YM0HZA8KFZ3JWW7SVPA",
+        "version": 1,
+        "modelTier": "medium",
+        "instruction": "【模拟】n2",
+        "policy": "交付",
+        "why": "【模拟】准备内容",
+        "gate": "【模拟】核对依据",
+        "approvalCardId": "p:2",
+        "inputs": [
+          {
+            "id": "n1",
+            "answer": "甲"
+          }
+        ],
+        "inputDigest": "0850b3810544fda4b8d450312eae97a889cf4bc8a094912d9df5a15078d74673",
+        "purpose": "material"
+      }
+    },
+    {
+      "key": "U07",
+      "events": [
+        {
+          "id": "01MAH21YM0R25X7R4B43YPGENH",
+          "requestId": "req-1",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "create",
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】比较两条路线",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "n1",
+                  "title": "【模拟】n1",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "choices": [
+                    "甲",
+                    "乙"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose"
+                },
+                {
+                  "id": "n2",
+                  "title": "【模拟】n2",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "甲",
+                  "materialRefs": [
+                    {
+                      "id": "east-quote",
+                      "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+                    },
+                    {
+                      "id": "shared",
+                      "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+                    }
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "title": "【模拟】n3",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "乙",
+                  "materialRefs": [
+                    {
+                      "id": "west-quote",
+                      "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+                    },
+                    {
+                      "id": "shared",
+                      "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+                    }
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "title": "【模拟】n4",
+                  "dependsOn": [
+                    "n2",
+                    "n3"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "researchEvidenceNodeIds": [
+                    "n2",
+                    "n3"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose",
+                  "choices": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "title": "【模拟】n5",
+                  "dependsOn": [
+                    "n4"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable",
+                  "materialRefs": []
+                }
+              ],
+              "materials": [
+                {
+                  "id": "east-quote",
+                  "name": "【模拟】east-quote",
+                  "content": "甲记录 101",
+                  "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+                },
+                {
+                  "id": "west-quote",
+                  "name": "【模拟】west-quote",
+                  "content": "乙记录 257",
+                  "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+                },
+                {
+                  "id": "shared",
+                  "name": "【模拟】shared",
+                  "content": "共享说明",
+                  "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+                }
+              ],
+              "contextFiles": [
+                "east-quote",
+                "west-quote",
+                "shared",
+                "【模拟】旧路径"
+              ]
+            }
+          },
+          "revision": 1,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM025FHZY0N6XE29C3Q",
+          "requestId": "req-2",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "reviseDraft",
+            "baseDraftRevision": 1,
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】比较两条路线",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "n1",
+                  "title": "【模拟】n1",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "choices": [
+                    "甲",
+                    "乙"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose"
+                },
+                {
+                  "id": "n2",
+                  "title": "【模拟】n2",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "甲",
+                  "materialRefs": []
+                },
+                {
+                  "id": "n3",
+                  "title": "【模拟】n3",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "乙",
+                  "materialRefs": []
+                },
+                {
+                  "id": "n4",
+                  "title": "【模拟】n4",
+                  "dependsOn": [
+                    "n2",
+                    "n3"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "researchEvidenceNodeIds": [
+                    "n2",
+                    "n3"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose",
+                  "choices": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "title": "【模拟】n5",
+                  "dependsOn": [
+                    "n4"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable",
+                  "materialRefs": []
+                }
+              ],
+              "materials": [],
+              "contextFiles": []
+            }
+          },
+          "revision": 2,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0J5H2EVKDDXTZQ1F9",
+          "requestId": "req-3",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "reviseDraft",
+            "baseDraftRevision": 2,
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】比较两条路线",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "n1",
+                  "title": "【模拟】n1",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "choices": [
+                    "甲",
+                    "乙"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose"
+                },
+                {
+                  "id": "n2",
+                  "title": "【模拟】n2",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "甲",
+                  "materialRefs": [
+                    {
+                      "id": "new-quote",
+                      "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+                    }
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "title": "【模拟】n3",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "乙",
+                  "materialRefs": []
+                },
+                {
+                  "id": "n4",
+                  "title": "【模拟】n4",
+                  "dependsOn": [
+                    "n2",
+                    "n3"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "researchEvidenceNodeIds": [
+                    "n2",
+                    "n3"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose",
+                  "choices": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "title": "【模拟】n5",
+                  "dependsOn": [
+                    "n4"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable",
+                  "materialRefs": []
+                }
+              ],
+              "materials": [
+                {
+                  "id": "new-quote",
+                  "name": "【模拟】west-quote",
+                  "content": "乙记录 257",
+                  "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+                }
+              ],
+              "contextFiles": []
+            }
+          },
+          "revision": 3,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0JSNFZAB792P45GS2",
+          "requestId": "req-5",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:3",
+            "version": 3,
+            "draftRevision": 3
+          },
+          "revision": 4,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0J5JCCPEHQ5KYGEM2",
+          "requestId": "req-6",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:4",
+            "version": 4,
+            "note": "甲"
+          },
+          "revision": 5
+        },
+        {
+          "id": "01MAH21YM0S20S3JTA33282BD3",
+          "requestId": "req-7",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "n2",
+            "revision": 5
+          },
+          "revision": 6,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0S4H7RWSFF9Y9NTZ1",
+          "requestId": "req-8",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "n2",
+            "runId": "01MAH21YM0S20S3JTA33282BD3",
+            "result": {
+              "summary": "【模拟】n2-01MAH21YM0S20S3JTA33282BD3",
+              "artifacts": [
+                {
+                  "path": "sim/n2-01MAH21YM0S20S3JTA33282BD3.md",
+                  "sha256": "da20d544bd47d77a1e53e9eafdc5c5b83c02d8aaa6b672086158ac56d0cdb967"
+                }
+              ]
+            }
+          },
+          "revision": 7
+        },
+        {
+          "id": "01MAH21YM0SV2V2YRCJ5CAHYFJ",
+          "requestId": "req-9",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "n2",
+            "runId": "01MAH21YM0S20S3JTA33282BD3",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 8,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0N2VGJG24XA6JRJTR",
+          "requestId": "req-11",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "updateEvidence",
+            "nodeId": "n4",
+            "decision": {
+              "scope": "plan",
+              "prompt": "【模拟】比较两个方案",
+              "questionVersion": 1,
+              "evidenceVersion": "fresh",
+              "allowFreeReply": true,
+              "options": [
+                {
+                  "id": "A",
+                  "label": "【模拟】A",
+                  "note": "A",
+                  "preferenceDimension": "cost",
+                  "metrics": {
+                    "days": 1
+                  },
+                  "ranks": {
+                    "cost": 1,
+                    "speed": 1
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "【模拟】B",
+                  "note": "B",
+                  "preferenceDimension": "speed",
+                  "metrics": {
+                    "days": 2
+                  },
+                  "ranks": {
+                    "cost": 2,
+                    "speed": 2
+                  }
+                }
+              ],
+              "basis": {
+                "summary": "【模拟】已核对 fresh",
+                "columns": [
+                  "方案"
+                ],
+                "rows": [
+                  [
+                    "A"
+                  ],
+                  [
+                    "B"
+                  ]
+                ],
+                "sources": [
+                  "new-quote"
+                ]
+              }
+            },
+            "expectedPhase": "waiting_external",
+            "expectedRevision": 8
+          },
+          "revision": 9
+        },
+        {
+          "id": "01MAH21YM0N1VF06THJ9S847K2",
+          "requestId": "req-12",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "n5",
+            "revision": 9
+          },
+          "revision": 10,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0JTRXWRAEBWVW7307",
+          "requestId": "req-13",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "n5",
+            "runId": "01MAH21YM0N1VF06THJ9S847K2",
+            "result": {
+              "summary": "【模拟】n5-01MAH21YM0N1VF06THJ9S847K2",
+              "artifacts": [
+                {
+                  "path": "sim/n5-01MAH21YM0N1VF06THJ9S847K2.md",
+                  "sha256": "3f6775a79a32d19f2db671cabe22222975cf604cb97d9387a53ab5ac2cfdce70"
+                }
+              ]
+            }
+          },
+          "revision": 11
+        },
+        {
+          "id": "01MAH21YM0Q93QDMYBBD2NC5YZ",
+          "requestId": "req-14",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "n5",
+            "runId": "01MAH21YM0N1VF06THJ9S847K2",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 12,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0HX2Y0W58EPHGJ2GG",
+          "requestId": "req-15",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:5",
+            "version": 5,
+            "previewed": [
+              {
+                "nodeId": "n5",
+                "runId": "01MAH21YM0N1VF06THJ9S847K2",
+                "version": 1,
+                "path": "sim/n5-01MAH21YM0N1VF06THJ9S847K2.md",
+                "sha256": "3f6775a79a32d19f2db671cabe22222975cf604cb97d9387a53ab5ac2cfdce70"
+              }
+            ]
+          },
+          "revision": 13
+        }
+      ],
+      "dispatch": [
+        "n2",
+        "n5"
+      ],
+      "end": {
+        "stage": "signed",
+        "revision": 13
+      },
+      "packet": {
+        "planId": "p",
+        "goal": "【模拟】写一篇双人朗读的童话",
+        "success": "【模拟】可排练的全文",
+        "contextFiles": [],
+        "materialRefs": [
+          {
+            "id": "new-quote",
+            "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+          }
+        ],
+        "nodeId": "n2",
+        "kind": "ai",
+        "runId": "01MAH21YM0S20S3JTA33282BD3",
+        "version": 1,
+        "modelTier": "medium",
+        "instruction": "【模拟】n2",
+        "policy": "交付",
+        "why": "【模拟】准备内容",
+        "gate": "【模拟】核对依据",
+        "approvalCardId": "p:3",
+        "inputs": [
+          {
+            "id": "n1",
+            "answer": "甲"
+          }
+        ],
+        "inputDigest": "e2ad6728c873bf3e7305090c3171de7f7085db699407a743188ff9777932b3e3",
+        "purpose": "material"
+      }
+    },
+    {
+      "key": "V03",
+      "events": [
+        {
+          "id": "01MAH21YM0K9915QGTBQAE7RRC",
+          "requestId": "req-1",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "create",
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】双人朗读",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "story",
+                  "title": "【模拟】story",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable"
+                },
+                {
+                  "id": "review",
+                  "title": "【模拟】review",
+                  "dependsOn": [
+                    "story"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "tool",
+                  "minutes": 2,
+                  "purpose": "check",
+                  "toolId": "verify.review",
+                  "capability": "verify.review"
+                },
+                {
+                  "id": "other",
+                  "title": "【模拟】other",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable"
+                },
+                {
+                  "id": "sign",
+                  "title": "【模拟】sign",
+                  "dependsOn": [
+                    "review"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "signoff",
+                  "minutes": 2
+                }
+              ],
+              "autoCorrectionLimit": 0,
+              "authorization": {
+                "capabilities": [
+                  "ai.compose",
+                  "verify.review"
+                ],
+                "scope": "simulation",
+                "denyToolTags": []
+              }
+            }
+          },
+          "revision": 1,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0M9A7WYV5T9681K12",
+          "requestId": "req-2",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:1",
+            "version": 1
+          },
+          "revision": 2,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM06T5VYXVKYT08ES6Y",
+          "requestId": "req-3",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "story",
+            "revision": 2
+          },
+          "revision": 3,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0RC6K5MYCHC9H2VEB",
+          "requestId": "req-4",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "story",
+            "runId": "01MAH21YM06T5VYXVKYT08ES6Y",
+            "result": {
+              "summary": "【模拟】story-01MAH21YM06T5VYXVKYT08ES6Y",
+              "artifacts": [
+                {
+                  "path": "sim/story-01MAH21YM06T5VYXVKYT08ES6Y.md",
+                  "sha256": "59150494e9cfc1d9a9ee964a47b06eb846ec66e7ec14efb6e720f1e1f7feefa9"
+                }
+              ]
+            }
+          },
+          "revision": 4
+        },
+        {
+          "id": "01MAH21YM0EWQR1Z6DQ69B1YBV",
+          "requestId": "req-5",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "story",
+            "runId": "01MAH21YM06T5VYXVKYT08ES6Y",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 5,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM05K1JQ3DCAAS77A42",
+          "requestId": "req-6",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "other",
+            "revision": 5
+          },
+          "revision": 6,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM02QDGWZ3M2FSQ8BEK",
+          "requestId": "req-7",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "review",
+            "revision": 6
+          },
+          "revision": 7,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0R683WRCRPNM026MR",
+          "requestId": "req-8",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "review",
+            "runId": "01MAH21YM02QDGWZ3M2FSQ8BEK",
+            "result": {
+              "summary": "【模拟】review-01MAH21YM02QDGWZ3M2FSQ8BEK",
+              "artifacts": [
+                {
+                  "path": "sim/review-01MAH21YM02QDGWZ3M2FSQ8BEK.md",
+                  "sha256": "547f23697267fc8bd5d56846fea6c394ef8f16017350b2d33df2da643efb2f79"
+                }
+              ]
+            }
+          },
+          "revision": 8
+        },
+        {
+          "id": "01MAH21YM04P513XKM88ZAGACZ",
+          "requestId": "req-9",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "review",
+            "runId": "01MAH21YM02QDGWZ3M2FSQ8BEK",
+            "ok": false,
+            "reason": "【模拟】未回应开头"
+          },
+          "revision": 9,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0M4HTG2T9VEN2Z6QJ",
+          "requestId": "resolve-01MAH21YM04P513XKM88ZAGACZ",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "correctBranch",
+            "nodeId": "review",
+            "revision": 9,
+            "action": "stop",
+            "correctionId": "01MAH21YM04P513XKM88ZAGACZ"
+          },
+          "revision": 10,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0861CJ8STFHHHV212",
+          "requestId": "req-10",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "other",
+            "runId": "01MAH21YM05K1JQ3DCAAS77A42",
+            "result": {
+              "summary": "【模拟】other-01MAH21YM05K1JQ3DCAAS77A42",
+              "artifacts": [
+                {
+                  "path": "sim/other-01MAH21YM05K1JQ3DCAAS77A42.md",
+                  "sha256": "3fef0ca7bac331762dc54a2bd5b64c5a9dc6ad0c93afb3b9e9061ecbf09c4d8a"
+                }
+              ]
+            }
+          },
+          "revision": 11
+        },
+        {
+          "id": "01MAH21YM0KAD97MCD9S4W39V1",
+          "requestId": "req-11",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "other",
+            "runId": "01MAH21YM05K1JQ3DCAAS77A42",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 12,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM053NPGGJTW7P94E9R",
+          "requestId": "req-13",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:2",
+            "version": 2,
+            "previewed": [
+              {
+                "nodeId": "other",
+                "runId": "01MAH21YM05K1JQ3DCAAS77A42",
+                "version": 1,
+                "path": "sim/other-01MAH21YM05K1JQ3DCAAS77A42.md",
+                "sha256": "3fef0ca7bac331762dc54a2bd5b64c5a9dc6ad0c93afb3b9e9061ecbf09c4d8a"
+              }
+            ]
+          },
+          "revision": 13
+        }
+      ],
+      "dispatch": [
+        "story",
+        "other",
+        "review"
+      ],
+      "end": {
+        "stage": "stopped",
+        "revision": 13
+      }
+    },
+    {
+      "key": "R01",
+      "events": [
+        {
+          "id": "01MAH21YM0N85EKGK4WYXMJMYS",
+          "requestId": "req-1",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "create",
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】双人朗读",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "choice",
+                  "title": "【模拟】choice",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "decision": {
+                    "scope": "plan",
+                    "prompt": "【模拟】比较两个方案",
+                    "questionVersion": 1,
+                    "evidenceVersion": "1",
+                    "allowFreeReply": true,
+                    "options": [
+                      {
+                        "id": "A",
+                        "label": "【模拟】A",
+                        "note": "A",
+                        "preferenceDimension": "cost",
+                        "metrics": {
+                          "days": 1
+                        },
+                        "ranks": {
+                          "cost": 1,
+                          "speed": 2
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "label": "【模拟】B",
+                        "note": "B",
+                        "preferenceDimension": "speed",
+                        "metrics": {
+                          "days": 2
+                        },
+                        "ranks": {
+                          "cost": 2,
+                          "speed": 1
+                        }
+                      }
+                    ],
+                    "basis": {
+                      "summary": "【模拟】已核对 1",
+                      "columns": [
+                        "方案"
+                      ],
+                      "rows": [
+                        [
+                          "A"
+                        ],
+                        [
+                          "B"
+                        ]
+                      ],
+                      "sources": [
+                        "【模拟】记录 1"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "S",
+                  "title": "【模拟】S",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material"
+                },
+                {
+                  "id": "X",
+                  "title": "【模拟】X",
+                  "dependsOn": [
+                    "choice"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "choice",
+                  "exclusiveForOptionId": "B"
+                },
+                {
+                  "id": "draft",
+                  "title": "【模拟】draft",
+                  "dependsOn": [
+                    "S",
+                    "X"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable"
+                }
+              ]
+            }
+          },
+          "revision": 1,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0T9KNME3QH75VT81Y",
+          "requestId": "req-2",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:1",
+            "version": 1
+          },
+          "revision": 2,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0FSA7DJPSNGFX8XTK",
+          "requestId": "req-3",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:2",
+            "version": 2,
+            "note": "A",
+            "questionVersion": 1,
+            "evidenceVersion": "1"
+          },
+          "revision": 3
+        },
+        {
+          "id": "01MAH21YM06PSG26E29YRPZGX7",
+          "requestId": "req-4",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "S",
+            "revision": 3
+          },
+          "revision": 4,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0S3DMNRWE2XFHPG0A",
+          "requestId": "req-5",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "S",
+            "runId": "01MAH21YM06PSG26E29YRPZGX7",
+            "result": {
+              "summary": "【模拟】S-01MAH21YM06PSG26E29YRPZGX7",
+              "artifacts": [
+                {
+                  "path": "sim/S-01MAH21YM06PSG26E29YRPZGX7.md",
+                  "sha256": "853d762d217b6bbf4adab167b5a343c803d8a6c51b440e18697cd1a5a50ccb16"
+                }
+              ]
+            }
+          },
+          "revision": 5
+        },
+        {
+          "id": "01MAH21YM0YMJA3DYNVAXBB8M5",
+          "requestId": "req-6",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "S",
+            "runId": "01MAH21YM06PSG26E29YRPZGX7",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 6,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0C98H36XMZY320CJF",
+          "requestId": "req-7",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "draft",
+            "revision": 6
+          },
+          "revision": 7,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0ERP17KNNSEKB9D8C",
+          "requestId": "req-8",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "recover"
+          },
+          "revision": 8
+        },
+        {
+          "id": "01MAH21YM0CJXVBAJFFZC7819Y",
+          "requestId": "req-9",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "reconcile",
+            "nodeId": "draft",
+            "runId": "01MAH21YM0C98H36XMZY320CJF",
+            "version": 1,
+            "reason": "【模拟】核回原稿",
+            "result": {
+              "summary": "【模拟】recovered",
+              "artifacts": [
+                {
+                  "path": "sim/recovered.md",
+                  "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b"
+                }
+              ]
+            }
+          },
+          "revision": 9
+        },
+        {
+          "id": "01MAH21YM00CZDRGXTJEPZ5XSH",
+          "requestId": "req-10",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "draft",
+            "runId": "01MAH21YM0C98H36XMZY320CJF",
+            "ok": false,
+            "reason": "【模拟】未回应开头",
+            "correction": {
+              "nodeId": "S",
+              "help": "【模拟】补充 S",
+              "instruction": "【模拟】修正 S",
+              "evidence": [
+                {
+                  "nodeId": "S",
+                  "runId": "01MAH21YM06PSG26E29YRPZGX7",
+                  "version": 1,
+                  "sha256": "853d762d217b6bbf4adab167b5a343c803d8a6c51b440e18697cd1a5a50ccb16",
+                  "quote": "【模拟】S-01MAH21YM06PSG26E29YRPZGX7"
+                }
+              ]
+            }
+          },
+          "revision": 10,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM05N8BBK5YT2S14CE7",
+          "requestId": "req-11",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "correctDecision",
+            "nodeId": "choice",
+            "revision": 10,
+            "questionVersion": 1,
+            "evidenceVersion": "1",
+            "note": "B"
+          },
+          "revision": 11
+        },
+        {
+          "id": "01MAH21YM0PE36YCGJKQZKY2HJ",
+          "requestId": "req-12",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "X",
+            "revision": 11
+          },
+          "revision": 12,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0WWEDAN10XAD8SDC1",
+          "requestId": "req-13",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "X",
+            "runId": "01MAH21YM0PE36YCGJKQZKY2HJ",
+            "result": {
+              "summary": "【模拟】X-01MAH21YM0PE36YCGJKQZKY2HJ",
+              "artifacts": [
+                {
+                  "path": "sim/X-01MAH21YM0PE36YCGJKQZKY2HJ.md",
+                  "sha256": "e0d8750d211419c177f4708c5582e02acaa9b85c678f7dd0ef99c98bda525c26"
+                }
+              ]
+            }
+          },
+          "revision": 13
+        },
+        {
+          "id": "01MAH21YM07Q3X7EK1924GQ2RR",
+          "requestId": "req-14",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "X",
+            "runId": "01MAH21YM0PE36YCGJKQZKY2HJ",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 14,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM07SW0SJPWFQKXA55Q",
+          "requestId": "req-15",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "S",
+            "revision": 14
+          },
+          "revision": 15,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0P7ATRM6YSQ781WDF",
+          "requestId": "req-16",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "S",
+            "runId": "01MAH21YM07SW0SJPWFQKXA55Q",
+            "result": {
+              "summary": "【模拟】S-01MAH21YM07SW0SJPWFQKXA55Q",
+              "artifacts": [
+                {
+                  "path": "sim/S-01MAH21YM07SW0SJPWFQKXA55Q.md",
+                  "sha256": "70fe6dfe53906e35e156deb3496c0acbfba7154bbb36da16bcf5b78e553e75e4"
+                }
+              ]
+            }
+          },
+          "revision": 16
+        },
+        {
+          "id": "01MAH21YM0NC6ZTDQFX64A9MV9",
+          "requestId": "req-17",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "S",
+            "runId": "01MAH21YM07SW0SJPWFQKXA55Q",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 17,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0KA0GGZZCEFW720NC",
+          "requestId": "req-18",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "draft",
+            "revision": 17
+          },
+          "revision": 18,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM04WVMZ31SGZ4EWK67",
+          "requestId": "req-19",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "recover"
+          },
+          "revision": 19
+        }
+      ],
+      "dispatch": [
+        "S",
+        "draft",
+        "X",
+        "S",
+        "draft"
+      ],
+      "end": {
+        "stage": "active",
+        "revision": 19
+      }
+    },
+    {
+      "key": "R05",
+      "events": [
+        {
+          "id": "01MAH21YM0ZME01H1A07HN8NST",
+          "requestId": "req-1",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "create",
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】双人朗读",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "choice",
+                  "title": "【模拟】choice",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "decision": {
+                    "scope": "plan",
+                    "prompt": "【模拟】比较两个方案",
+                    "questionVersion": 1,
+                    "evidenceVersion": "1",
+                    "allowFreeReply": true,
+                    "options": [
+                      {
+                        "id": "A",
+                        "label": "【模拟】A",
+                        "note": "A",
+                        "preferenceDimension": "cost",
+                        "metrics": {
+                          "days": 1
+                        },
+                        "ranks": {
+                          "cost": 1,
+                          "speed": 2
+                        }
+                      },
+                      {
+                        "id": "B",
+                        "label": "【模拟】B",
+                        "note": "B",
+                        "preferenceDimension": "speed",
+                        "metrics": {
+                          "days": 2
+                        },
+                        "ranks": {
+                          "cost": 2,
+                          "speed": 1
+                        }
+                      }
+                    ],
+                    "basis": {
+                      "summary": "【模拟】已核对 1",
+                      "columns": [
+                        "方案"
+                      ],
+                      "rows": [
+                        [
+                          "A"
+                        ],
+                        [
+                          "B"
+                        ]
+                      ],
+                      "sources": [
+                        "【模拟】记录 1"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "S",
+                  "title": "【模拟】S",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material"
+                },
+                {
+                  "id": "X",
+                  "title": "【模拟】X",
+                  "dependsOn": [
+                    "choice"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "choice",
+                  "exclusiveForOptionId": "B"
+                },
+                {
+                  "id": "draft",
+                  "title": "【模拟】draft",
+                  "dependsOn": [
+                    "S",
+                    "X"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable"
+                }
+              ]
+            }
+          },
+          "revision": 1,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0B7BKV496595WHHGX",
+          "requestId": "req-2",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:1",
+            "version": 1
+          },
+          "revision": 2,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0F2K6G8J3Q5J5Y32H",
+          "requestId": "req-3",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:2",
+            "version": 2,
+            "note": "A",
+            "questionVersion": 1,
+            "evidenceVersion": "1"
+          },
+          "revision": 3
+        },
+        {
+          "id": "01MAH21YM03H8PHND14R812NQ2",
+          "requestId": "req-4",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "S",
+            "revision": 3
+          },
+          "revision": 4,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0N158T4CK7G92BJ9C",
+          "requestId": "req-5",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "S",
+            "runId": "01MAH21YM03H8PHND14R812NQ2",
+            "result": {
+              "summary": "【模拟】S-01MAH21YM03H8PHND14R812NQ2",
+              "artifacts": [
+                {
+                  "path": "sim/S-01MAH21YM03H8PHND14R812NQ2.md",
+                  "sha256": "5b548499760599f07b7a66c3728f01a79bbd2212bc378ac8575ef8afa9bce3ad"
+                }
+              ]
+            }
+          },
+          "revision": 5
+        },
+        {
+          "id": "01MAH21YM0JVBP2RM1AGC7QG2K",
+          "requestId": "req-6",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "S",
+            "runId": "01MAH21YM03H8PHND14R812NQ2",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 6,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0GA3T02G7KX1FW69P",
+          "requestId": "req-7",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "draft",
+            "revision": 6
+          },
+          "revision": 7,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0G1TX9V0NST3MRSSH",
+          "requestId": "req-8",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "recover"
+          },
+          "revision": 8
+        },
+        {
+          "id": "01MAH21YM0D72496XKZ6PHXMRG",
+          "requestId": "req-9",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "reconcile",
+            "nodeId": "draft",
+            "runId": "01MAH21YM0GA3T02G7KX1FW69P",
+            "version": 1,
+            "reason": "【模拟】核回原稿",
+            "result": {
+              "summary": "【模拟】recovered",
+              "artifacts": [
+                {
+                  "path": "sim/recovered.md",
+                  "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b"
+                }
+              ]
+            }
+          },
+          "revision": 9
+        },
+        {
+          "id": "01MAH21YM0XNKTR4D0V09Z8H1D",
+          "requestId": "req-10",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "draft",
+            "runId": "01MAH21YM0GA3T02G7KX1FW69P",
+            "ok": false,
+            "reason": "【模拟】未回应开头",
+            "correction": {
+              "nodeId": "S",
+              "help": "【模拟】补充 S",
+              "instruction": "【模拟】修正 S",
+              "evidence": [
+                {
+                  "nodeId": "S",
+                  "runId": "01MAH21YM03H8PHND14R812NQ2",
+                  "version": 1,
+                  "sha256": "5b548499760599f07b7a66c3728f01a79bbd2212bc378ac8575ef8afa9bce3ad",
+                  "quote": "【模拟】S-01MAH21YM03H8PHND14R812NQ2"
+                }
+              ]
+            }
+          },
+          "revision": 10,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0AEPR7VPKTMCF1C8T",
+          "requestId": "req-11",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "S",
+            "revision": 10
+          },
+          "revision": 11,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0WBJWT1J67BPBHDZP",
+          "requestId": "req-12",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "S",
+            "runId": "01MAH21YM0AEPR7VPKTMCF1C8T",
+            "result": {
+              "summary": "【模拟】S-01MAH21YM0AEPR7VPKTMCF1C8T",
+              "artifacts": [
+                {
+                  "path": "sim/S-01MAH21YM0AEPR7VPKTMCF1C8T.md",
+                  "sha256": "ba4b48096b5bd1838eafef9d82fba3f90d0ced695fb0a229c4ba06853594cc77"
+                }
+              ]
+            }
+          },
+          "revision": 12
+        },
+        {
+          "id": "01MAH21YM019T7KFCQJZA52QY1",
+          "requestId": "req-13",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "S",
+            "runId": "01MAH21YM0AEPR7VPKTMCF1C8T",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 13,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM04GE4CRD93NNTF5SP",
+          "requestId": "req-14",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "draft",
+            "revision": 13
+          },
+          "revision": 14,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0B34PBYWFZHVQC85N",
+          "requestId": "req-15",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "recover"
+          },
+          "revision": 15
+        },
+        {
+          "id": "01MAH21YM0SC4Z6M8ER1ZPTKNJ",
+          "requestId": "live",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:4",
+            "version": 4,
+            "oldRunId": "01MAH21YM04GE4CRD93NNTF5SP",
+            "stoppedRunIds": [
+              "01MAH21YM04GE4CRD93NNTF5SP"
+            ],
+            "confirmedStopped": true,
+            "evidenceDigest": "52bd719f95b614c7d365173d37f3aa2f35f9144ace1ac6f336ba7d2291b926c3"
+          },
+          "revision": 16,
+          "recoveryProofVersion": 1,
+          "recoverySnapshots": [
+            {
+              "runId": "01MAH21YM04GE4CRD93NNTF5SP",
+              "planId": "p",
+              "nodeId": "draft",
+              "version": 2,
+              "state": "running",
+              "callId": "current",
+              "approvalCardId": "p:1"
+            },
+            {
+              "runId": "01MAH21YM0GA3T02G7KX1FW69P",
+              "planId": "p",
+              "nodeId": "draft",
+              "version": 1,
+              "state": "ready",
+              "callId": "origin",
+              "sha256": "f6e09cc89f85dcd21d987a4c4af142fe5bbb741de93d375af548f1d4f1d2063b",
+              "approvalCardId": "p:1"
+            }
+          ]
+        },
+        {
+          "id": "01MAH21YM0B2895K9X9MWYEWJX",
+          "requestId": "req-17",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "draft",
+            "revision": 16
+          },
+          "revision": 17,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0CJRQQY1QGNZ6MZJB",
+          "requestId": "req-18",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "draft",
+            "runId": "01MAH21YM0B2895K9X9MWYEWJX",
+            "result": {
+              "summary": "【模拟】draft-01MAH21YM0B2895K9X9MWYEWJX",
+              "artifacts": [
+                {
+                  "path": "sim/draft-01MAH21YM0B2895K9X9MWYEWJX.md",
+                  "sha256": "52f8d713f490809a9f6033725162fdb7ef0a2cde62fed55f42037ea975928fe4"
+                }
+              ]
+            }
+          },
+          "revision": 18
+        },
+        {
+          "id": "01MAH21YM0CTRTJCSQXCJNEETN",
+          "requestId": "req-19",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "draft",
+            "runId": "01MAH21YM0B2895K9X9MWYEWJX",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 19,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM082F2TCZG3KS26Q91",
+          "requestId": "req-20",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:5",
+            "version": 5,
+            "previewed": [
+              {
+                "nodeId": "draft",
+                "runId": "01MAH21YM0B2895K9X9MWYEWJX",
+                "version": 2,
+                "path": "sim/draft-01MAH21YM0B2895K9X9MWYEWJX.md",
+                "sha256": "52f8d713f490809a9f6033725162fdb7ef0a2cde62fed55f42037ea975928fe4"
+              }
+            ]
+          },
+          "revision": 20
+        }
+      ],
+      "dispatch": [
+        "S",
+        "draft",
+        "S",
+        "draft",
+        "draft"
+      ],
+      "end": {
+        "stage": "signed",
+        "revision": 20
+      }
+    },
+    {
+      "key": "J01",
+      "events": [
+        {
+          "id": "01MAH21YM098725EBKW4FSA5B1",
+          "requestId": "req-1",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "create",
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】双人朗读",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "A",
+                  "title": "【模拟】A",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable"
+                },
+                {
+                  "id": "B",
+                  "title": "【模拟】B",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable"
+                },
+                {
+                  "id": "J",
+                  "title": "【模拟】J",
+                  "dependsOn": [
+                    "A",
+                    "B"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable"
+                },
+                {
+                  "id": "note",
+                  "title": "【模拟】note",
+                  "dependsOn": [
+                    "J"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material"
+                }
+              ]
+            }
+          },
+          "revision": 1,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM04SR1V2DEYCHN90ZN",
+          "requestId": "req-2",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:1",
+            "version": 1
+          },
+          "revision": 2,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0HHF4FHF7N1B7N28M",
+          "requestId": "req-3",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "A",
+            "revision": 2
+          },
+          "revision": 3,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0NR50CP7T0Y99E16G",
+          "requestId": "req-4",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "B",
+            "revision": 3
+          },
+          "revision": 4,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM08EBN3GQPKJK9KDY2",
+          "requestId": "req-5",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "A",
+            "runId": "01MAH21YM0HHF4FHF7N1B7N28M",
+            "result": {
+              "summary": "【模拟】A-01MAH21YM0HHF4FHF7N1B7N28M",
+              "artifacts": [
+                {
+                  "path": "sim/A-01MAH21YM0HHF4FHF7N1B7N28M.md",
+                  "sha256": "3bb11a1c59c6e5396ae193d9f8e38621e0e3c1eb401f278ab74027a179d45221"
+                }
+              ]
+            }
+          },
+          "revision": 5
+        },
+        {
+          "id": "01MAH21YM0H2JE87GSAJAXMT20",
+          "requestId": "req-6",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "A",
+            "runId": "01MAH21YM0HHF4FHF7N1B7N28M",
+            "ok": false,
+            "reason": "【模拟】未回应开头",
+            "correction": {
+              "needsHuman": true
+            }
+          },
+          "revision": 6,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0MJX3RQ8QBBM3PRT2",
+          "requestId": "req-7",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "B",
+            "runId": "01MAH21YM0NR50CP7T0Y99E16G",
+            "result": {
+              "summary": "【模拟】B-01MAH21YM0NR50CP7T0Y99E16G",
+              "artifacts": [
+                {
+                  "path": "sim/B-01MAH21YM0NR50CP7T0Y99E16G.md",
+                  "sha256": "10e3f2ec0263b4f7d59bb6141bdefe54355115d66b4ca9f0d1b46f390804e030"
+                }
+              ]
+            }
+          },
+          "revision": 7
+        },
+        {
+          "id": "01MAH21YM04J7QSVWARV79P3R4",
+          "requestId": "req-8",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "B",
+            "runId": "01MAH21YM0NR50CP7T0Y99E16G",
+            "ok": false,
+            "reason": "【模拟】未回应开头",
+            "correction": {
+              "needsHuman": true
+            }
+          },
+          "revision": 8,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0QSFPV1AWDKESMBH1",
+          "requestId": "resolve-01MAH21YM04J7QSVWARV79P3R4",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "correctBranch",
+            "nodeId": "B",
+            "revision": 8,
+            "action": "stop",
+            "correctionId": "01MAH21YM04J7QSVWARV79P3R4"
+          },
+          "revision": 9,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM00ZHPV1DA1EBTPDT9",
+          "requestId": "resolve-01MAH21YM0H2JE87GSAJAXMT20",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "correctBranch",
+            "nodeId": "A",
+            "revision": 9,
+            "action": "retry",
+            "correctionId": "01MAH21YM0H2JE87GSAJAXMT20"
+          },
+          "revision": 10,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0Y69PWRPY9ZA8RNNK",
+          "requestId": "req-9",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "A",
+            "revision": 10
+          },
+          "revision": 11,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM090DCBEVP1RRQ1AMX",
+          "requestId": "req-10",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "A",
+            "runId": "01MAH21YM0Y69PWRPY9ZA8RNNK",
+            "result": {
+              "summary": "【模拟】A-01MAH21YM0Y69PWRPY9ZA8RNNK",
+              "artifacts": [
+                {
+                  "path": "sim/A-01MAH21YM0Y69PWRPY9ZA8RNNK.md",
+                  "sha256": "75a67716df3dc4fa7e62ba2fb8d01f28272bffa638e1bc2575d18ef54d0eb7ce"
+                }
+              ]
+            }
+          },
+          "revision": 12
+        },
+        {
+          "id": "01MAH21YM0NVXRSJZMGQPN4DWV",
+          "requestId": "req-11",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "A",
+            "runId": "01MAH21YM0Y69PWRPY9ZA8RNNK",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 13,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0SZYCP7YFD7J38KTM",
+          "requestId": "req-12",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:2",
+            "version": 2,
+            "previewed": [
+              {
+                "nodeId": "A",
+                "runId": "01MAH21YM0Y69PWRPY9ZA8RNNK",
+                "version": 2,
+                "path": "sim/A-01MAH21YM0Y69PWRPY9ZA8RNNK.md",
+                "sha256": "75a67716df3dc4fa7e62ba2fb8d01f28272bffa638e1bc2575d18ef54d0eb7ce"
+              }
+            ]
+          },
+          "revision": 14
+        }
+      ],
+      "dispatch": [
+        "A",
+        "B",
+        "A"
+      ],
+      "end": {
+        "stage": "stopped",
+        "revision": 14
+      }
+    },
+    {
+      "key": "B02",
+      "events": [
+        {
+          "id": "01MAH21YM09DRAW60N3GX41W6E",
+          "requestId": "req-1",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "create",
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】双人朗读",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "S",
+                  "title": "【模拟】S",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material"
+                },
+                {
+                  "id": "T",
+                  "title": "【模拟】T",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material"
+                },
+                {
+                  "id": "a",
+                  "title": "【模拟】a",
+                  "dependsOn": [
+                    "S",
+                    "T"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable"
+                },
+                {
+                  "id": "b",
+                  "title": "【模拟】b",
+                  "dependsOn": [
+                    "S",
+                    "T"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable"
+                }
+              ]
+            }
+          },
+          "revision": 1,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM05D2CA07CJ5F72M7Z",
+          "requestId": "req-2",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:1",
+            "version": 1
+          },
+          "revision": 2,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0D4Q17K31D6A5B7J9",
+          "requestId": "req-3",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "S",
+            "revision": 2
+          },
+          "revision": 3,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0TTSJ1WGXH3ZXJAKH",
+          "requestId": "req-4",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "S",
+            "runId": "01MAH21YM0D4Q17K31D6A5B7J9",
+            "result": {
+              "summary": "【模拟】S-01MAH21YM0D4Q17K31D6A5B7J9",
+              "artifacts": [
+                {
+                  "path": "sim/S-01MAH21YM0D4Q17K31D6A5B7J9.md",
+                  "sha256": "aced325132a333d833bf4d6f55a21e0c10cc4f70babaf278ff3f60f1eff6a513"
+                }
+              ]
+            }
+          },
+          "revision": 4
+        },
+        {
+          "id": "01MAH21YM0B9RZ4C55BWRX9999",
+          "requestId": "req-5",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "S",
+            "runId": "01MAH21YM0D4Q17K31D6A5B7J9",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 5,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM045EHHT1ZAMNMRCWJ",
+          "requestId": "req-6",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "T",
+            "revision": 5
+          },
+          "revision": 6,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0C21W5W12196W9XEC",
+          "requestId": "req-7",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "T",
+            "runId": "01MAH21YM045EHHT1ZAMNMRCWJ",
+            "result": {
+              "summary": "【模拟】T-01MAH21YM045EHHT1ZAMNMRCWJ",
+              "artifacts": [
+                {
+                  "path": "sim/T-01MAH21YM045EHHT1ZAMNMRCWJ.md",
+                  "sha256": "4b82cdf181c2c6da8f0ba5ddeefe422121273ff680fbe58835d3700e2b516cdc"
+                }
+              ]
+            }
+          },
+          "revision": 7
+        },
+        {
+          "id": "01MAH21YM0Q48Z0E6F1K1AN9Z6",
+          "requestId": "req-8",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "T",
+            "runId": "01MAH21YM045EHHT1ZAMNMRCWJ",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 8,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0GK0EGW50BNMTGQEF",
+          "requestId": "req-9",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "a",
+            "revision": 8
+          },
+          "revision": 9,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0QQ0JRS2645G00Z11",
+          "requestId": "req-10",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "b",
+            "revision": 9
+          },
+          "revision": 10,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM08T81K1NKXVST0D9W",
+          "requestId": "req-11",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "a",
+            "runId": "01MAH21YM0GK0EGW50BNMTGQEF",
+            "result": {
+              "summary": "【模拟】a-01MAH21YM0GK0EGW50BNMTGQEF",
+              "artifacts": [
+                {
+                  "path": "sim/a-01MAH21YM0GK0EGW50BNMTGQEF.md",
+                  "sha256": "99aea70b18292aa787f52f20169fa4da7bc52799b68f11332697933e3c888689"
+                }
+              ]
+            }
+          },
+          "revision": 11
+        },
+        {
+          "id": "01MAH21YM022325CMD35Q6320Q",
+          "requestId": "req-12",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "a",
+            "runId": "01MAH21YM0GK0EGW50BNMTGQEF",
+            "ok": false,
+            "reason": "【模拟】未回应开头",
+            "correction": {
+              "nodeId": "S",
+              "help": "【模拟】补充 S",
+              "instruction": "【模拟】修正 S",
+              "evidence": [
+                {
+                  "nodeId": "S",
+                  "runId": "01MAH21YM0D4Q17K31D6A5B7J9",
+                  "version": 1,
+                  "sha256": "aced325132a333d833bf4d6f55a21e0c10cc4f70babaf278ff3f60f1eff6a513",
+                  "quote": "【模拟】S-01MAH21YM0D4Q17K31D6A5B7J9"
+                }
+              ],
+              "needsHuman": true
+            }
+          },
+          "revision": 12,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0QWWNFAFZZV99FPAQ",
+          "requestId": "req-14",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "b",
+            "runId": "01MAH21YM0QQ0JRS2645G00Z11",
+            "result": {
+              "summary": "【模拟】b-01MAH21YM0QQ0JRS2645G00Z11",
+              "artifacts": [
+                {
+                  "path": "sim/b-01MAH21YM0QQ0JRS2645G00Z11.md",
+                  "sha256": "114259a96b6272b67bc16b719f726fde1b8eccd24cc1713935a5d2c05c97093a"
+                }
+              ]
+            }
+          },
+          "revision": 13
+        },
+        {
+          "id": "01MAH21YM0F2ZK3P5D6EPW4Z78",
+          "requestId": "req-15",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "b",
+            "runId": "01MAH21YM0QQ0JRS2645G00Z11",
+            "ok": false,
+            "reason": "【模拟】未回应开头",
+            "correction": {
+              "nodeId": "T",
+              "help": "【模拟】补充 T",
+              "instruction": "【模拟】修正 T",
+              "evidence": [
+                {
+                  "nodeId": "T",
+                  "runId": "01MAH21YM045EHHT1ZAMNMRCWJ",
+                  "version": 1,
+                  "sha256": "4b82cdf181c2c6da8f0ba5ddeefe422121273ff680fbe58835d3700e2b516cdc",
+                  "quote": "【模拟】T-01MAH21YM045EHHT1ZAMNMRCWJ"
+                }
+              ],
+              "needsHuman": true
+            }
+          },
+          "revision": 14,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0BA0WTY78BXZ11GNH",
+          "requestId": "resolve-01MAH21YM022325CMD35Q6320Q",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "correctBranch",
+            "nodeId": "S",
+            "revision": 14,
+            "action": "retry",
+            "correctionId": "01MAH21YM022325CMD35Q6320Q"
+          },
+          "revision": 15,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0RJSQMTG3JD5QTJY1",
+          "requestId": "req-17",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "S",
+            "revision": 15
+          },
+          "revision": 16,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0FHQ9E8H33K2WGCQW",
+          "requestId": "req-18",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "S",
+            "runId": "01MAH21YM0RJSQMTG3JD5QTJY1",
+            "result": {
+              "summary": "【模拟】S-01MAH21YM0RJSQMTG3JD5QTJY1",
+              "artifacts": [
+                {
+                  "path": "sim/S-01MAH21YM0RJSQMTG3JD5QTJY1.md",
+                  "sha256": "906c0227aa00f3d1aa9c97da9694fa2388ff7a58d825d874e6e2917db103a340"
+                }
+              ]
+            }
+          },
+          "revision": 17
+        },
+        {
+          "id": "01MAH21YM0Q2DF9CTG93M94CH9",
+          "requestId": "req-19",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "S",
+            "runId": "01MAH21YM0RJSQMTG3JD5QTJY1",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 18,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0MKR58879YX6CN1FW",
+          "requestId": "req-20",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "T",
+            "revision": 18
+          },
+          "revision": 19,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0RDS0WCDTHM9RWQNH",
+          "requestId": "req-21",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "T",
+            "runId": "01MAH21YM0MKR58879YX6CN1FW",
+            "result": {
+              "summary": "【模拟】T-01MAH21YM0MKR58879YX6CN1FW",
+              "artifacts": [
+                {
+                  "path": "sim/T-01MAH21YM0MKR58879YX6CN1FW.md",
+                  "sha256": "e59f61b937661e9aac50c3b1fae881b42d532f3cc4a39d0031bf9cfaf895f07e"
+                }
+              ]
+            }
+          },
+          "revision": 20
+        },
+        {
+          "id": "01MAH21YM0QNENF7NB9D672MG6",
+          "requestId": "req-22",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "T",
+            "runId": "01MAH21YM0MKR58879YX6CN1FW",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 21,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM04A7NW5HEYQJRFBVM",
+          "requestId": "req-23",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "a",
+            "revision": 21
+          },
+          "revision": 22,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM07S66TNJ0X1RGRFRV",
+          "requestId": "req-24",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "a",
+            "runId": "01MAH21YM04A7NW5HEYQJRFBVM",
+            "result": {
+              "summary": "【模拟】a-01MAH21YM04A7NW5HEYQJRFBVM",
+              "artifacts": [
+                {
+                  "path": "sim/a-01MAH21YM04A7NW5HEYQJRFBVM.md",
+                  "sha256": "6e2df48143a57fd3505d4fbf9cc6eeee54f79a22d635b6e2d28bc07128518300"
+                }
+              ]
+            }
+          },
+          "revision": 23
+        },
+        {
+          "id": "01MAH21YM07XDF9EKWBWXCP0AH",
+          "requestId": "req-25",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "a",
+            "runId": "01MAH21YM04A7NW5HEYQJRFBVM",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 24,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM04196GGDY2WN33B22",
+          "requestId": "req-26",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "b",
+            "revision": 24
+          },
+          "revision": 25,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM07T4EP5YVXCKXVXEQ",
+          "requestId": "req-27",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "b",
+            "runId": "01MAH21YM04196GGDY2WN33B22",
+            "result": {
+              "summary": "【模拟】b-01MAH21YM04196GGDY2WN33B22",
+              "artifacts": [
+                {
+                  "path": "sim/b-01MAH21YM04196GGDY2WN33B22.md",
+                  "sha256": "7fb845c92132674304ea5f6e0a42aca93211d6d30e39bd0c8a4da8e537ee334e"
+                }
+              ]
+            }
+          },
+          "revision": 26
+        },
+        {
+          "id": "01MAH21YM0BNMCDNKMZ0TQ6NJJ",
+          "requestId": "req-28",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "b",
+            "runId": "01MAH21YM04196GGDY2WN33B22",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 27,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0EZ3Z6D0FFQ26WJ6P",
+          "requestId": "req-29",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:2",
+            "version": 2,
+            "previewed": [
+              {
+                "nodeId": "a",
+                "runId": "01MAH21YM04A7NW5HEYQJRFBVM",
+                "version": 2,
+                "path": "sim/a-01MAH21YM04A7NW5HEYQJRFBVM.md",
+                "sha256": "6e2df48143a57fd3505d4fbf9cc6eeee54f79a22d635b6e2d28bc07128518300"
+              },
+              {
+                "nodeId": "b",
+                "runId": "01MAH21YM04196GGDY2WN33B22",
+                "version": 2,
+                "path": "sim/b-01MAH21YM04196GGDY2WN33B22.md",
+                "sha256": "7fb845c92132674304ea5f6e0a42aca93211d6d30e39bd0c8a4da8e537ee334e"
+              }
+            ]
+          },
+          "revision": 28
+        }
+      ],
+      "dispatch": [
+        "S",
+        "T",
+        "a",
+        "b",
+        "S",
+        "T",
+        "a",
+        "b"
+      ],
+      "end": {
+        "stage": "signed",
+        "revision": 28
+      },
+      "stages": {
+        "waiting": {
+          "summary": "正在等待并行任务返回结果",
+          "dispatchable": [],
+          "checks": [],
+          "stage": "active",
+          "needs": [
+            {
+              "id": "01MAH21YM022325CMD35Q6320Q",
+              "nodeId": "S",
+              "actions": [],
+              "scope": [
+                "S",
+                "a",
+                "b"
+              ]
+            }
+          ],
+          "nodes": [
+            [
+              "S",
+              "done",
+              "done",
+              null
+            ],
+            [
+              "T",
+              "done",
+              "done",
+              null
+            ],
+            [
+              "a",
+              "failed",
+              "failed",
+              null
+            ],
+            [
+              "b",
+              "running",
+              "running",
+              "01MAH21YM0QQ0JRS2645G00Z11"
+            ]
+          ]
+        },
+        "checking": {
+          "summary": "系统正在检查并行任务的结果",
+          "dispatchable": [],
+          "checks": [
+            "b"
+          ],
+          "stage": "active",
+          "needs": [
+            {
+              "id": "01MAH21YM022325CMD35Q6320Q",
+              "nodeId": "S",
+              "actions": [],
+              "scope": [
+                "S",
+                "a",
+                "b"
+              ]
+            }
+          ],
+          "nodes": [
+            [
+              "S",
+              "done",
+              "done",
+              null
+            ],
+            [
+              "T",
+              "done",
+              "done",
+              null
+            ],
+            [
+              "a",
+              "failed",
+              "failed",
+              null
+            ],
+            [
+              "b",
+              "submitted",
+              "waiting",
+              null
+            ]
+          ]
+        },
+        "ready": {
+          "summary": "自动纠正已暂停，等你处理",
+          "dispatchable": [],
+          "checks": [],
+          "stage": "active",
+          "needs": [
+            {
+              "id": "01MAH21YM022325CMD35Q6320Q",
+              "nodeId": "S",
+              "actions": [
+                "retry",
+                "supplement",
+                "restart",
+                "revise",
+                "stop"
+              ],
+              "scope": [
+                "S",
+                "T",
+                "a",
+                "b"
+              ]
+            }
+          ],
+          "nodes": [
+            [
+              "S",
+              "done",
+              "done",
+              null
+            ],
+            [
+              "T",
+              "done",
+              "done",
+              null
+            ],
+            [
+              "a",
+              "failed",
+              "failed",
+              null
+            ],
+            [
+              "b",
+              "failed",
+              "failed",
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "key": "T03",
+      "events": [
+        {
+          "id": "01MAH21YM0Z5SWW2G1G3PFH6X0",
+          "requestId": "req-1",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "chief",
+          "command": {
+            "type": "create",
+            "plan": {
+              "id": "p",
+              "ruleVersion": "hive-v1",
+              "name": "【模拟】比较两条路线",
+              "mode": "delivery",
+              "origin": "new",
+              "goal": "【模拟】写一篇双人朗读的童话",
+              "success": "【模拟】可排练的全文",
+              "nodes": [
+                {
+                  "id": "n1",
+                  "title": "【模拟】n1",
+                  "dependsOn": [],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "choices": [
+                    "甲",
+                    "乙"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose",
+                  "decision": {
+                    "scope": "plan",
+                    "prompt": "【模拟】比较两个方案",
+                    "questionVersion": 1,
+                    "evidenceVersion": "choice",
+                    "allowFreeReply": true,
+                    "options": [
+                      {
+                        "id": "甲",
+                        "label": "甲",
+                        "note": "甲",
+                        "preferenceDimension": "cost",
+                        "metrics": {
+                          "days": 1
+                        },
+                        "ranks": {
+                          "cost": 1,
+                          "speed": 2
+                        }
+                      },
+                      {
+                        "id": "乙",
+                        "label": "乙",
+                        "note": "乙",
+                        "preferenceDimension": "speed",
+                        "metrics": {
+                          "days": 2
+                        },
+                        "ranks": {
+                          "cost": 2,
+                          "speed": 1
+                        }
+                      }
+                    ],
+                    "basis": {
+                      "summary": "【模拟】已核对 choice",
+                      "columns": [
+                        "方案"
+                      ],
+                      "rows": [
+                        [
+                          "A"
+                        ],
+                        [
+                          "B"
+                        ]
+                      ],
+                      "sources": [
+                        "【模拟】记录 choice"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "n2",
+                  "title": "【模拟】n2",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "甲",
+                  "materialRefs": [
+                    {
+                      "id": "east-quote",
+                      "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+                    },
+                    {
+                      "id": "shared",
+                      "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+                    }
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "title": "【模拟】n3",
+                  "dependsOn": [
+                    "n1"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "material",
+                  "optionExclusive": true,
+                  "exclusiveDecisionNodeId": "n1",
+                  "exclusiveForOptionId": "乙",
+                  "materialRefs": [
+                    {
+                      "id": "west-quote",
+                      "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+                    },
+                    {
+                      "id": "shared",
+                      "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+                    }
+                  ]
+                },
+                {
+                  "id": "n4",
+                  "title": "【模拟】n4",
+                  "dependsOn": [
+                    "n2",
+                    "n3"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "decision",
+                  "minutes": 2,
+                  "researchEvidenceNodeIds": [
+                    "n2",
+                    "n3"
+                  ],
+                  "materialRefs": [],
+                  "capability": "human.choose",
+                  "choices": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "n5",
+                  "title": "【模拟】n5",
+                  "dependsOn": [
+                    "n4"
+                  ],
+                  "why": "【模拟】准备内容",
+                  "gate": "【模拟】核对依据",
+                  "policy": "交付",
+                  "kind": "ai",
+                  "minutes": 2,
+                  "purpose": "deliverable",
+                  "materialRefs": []
+                }
+              ],
+              "materials": [
+                {
+                  "id": "east-quote",
+                  "name": "【模拟】east-quote",
+                  "content": "甲记录 101",
+                  "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+                },
+                {
+                  "id": "west-quote",
+                  "name": "【模拟】west-quote",
+                  "content": "乙记录 257",
+                  "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+                },
+                {
+                  "id": "shared",
+                  "name": "【模拟】shared",
+                  "content": "共享说明",
+                  "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+                }
+              ],
+              "contextFiles": [
+                "east-quote",
+                "west-quote",
+                "shared",
+                "【模拟】旧路径"
+              ]
+            }
+          },
+          "revision": 1,
+          "correctionVersion": 1,
+          "tools": [
+            {
+              "id": "opaque",
+              "tags": [
+                "purchase"
+              ]
+            },
+            {
+              "id": "verify.review",
+              "tags": []
+            },
+            {
+              "id": "send",
+              "tags": [
+                "external_write"
+              ]
+            }
+          ],
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM03QN33XSVRPFEK4PZ",
+          "requestId": "req-2",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:1",
+            "version": 1
+          },
+          "revision": 2,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM05QTT5GCAMP1A8B6V",
+          "requestId": "req-3",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:2",
+            "version": 2,
+            "note": "甲",
+            "questionVersion": 1,
+            "evidenceVersion": "choice"
+          },
+          "revision": 3
+        },
+        {
+          "id": "01MAH21YM0W09V4N2AX667Q3RJ",
+          "requestId": "req-4",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "n2",
+            "revision": 3
+          },
+          "revision": 4,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0SC6RDNSWZGMVBAG7",
+          "requestId": "req-5",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "n2",
+            "runId": "01MAH21YM0W09V4N2AX667Q3RJ",
+            "result": {
+              "summary": "【模拟】n2-01MAH21YM0W09V4N2AX667Q3RJ",
+              "artifacts": [
+                {
+                  "path": "sim/n2-01MAH21YM0W09V4N2AX667Q3RJ.md",
+                  "sha256": "22bc9f3bafba8306e575f40bef1c9ff2bfc80cf479465f278dc292aaa5e7f00b"
+                }
+              ]
+            }
+          },
+          "revision": 5
+        },
+        {
+          "id": "01MAH21YM0MRCKQV0ADFYE9PKQ",
+          "requestId": "req-6",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "n2",
+            "runId": "01MAH21YM0W09V4N2AX667Q3RJ",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 6,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0F684G69QHKN67XX0",
+          "requestId": "req-7",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "updateEvidence",
+            "nodeId": "n4",
+            "decision": {
+              "scope": "plan",
+              "prompt": "【模拟】比较两个方案",
+              "questionVersion": 1,
+              "evidenceVersion": "basis-甲",
+              "allowFreeReply": true,
+              "options": [
+                {
+                  "id": "A",
+                  "label": "【模拟】A",
+                  "note": "A",
+                  "preferenceDimension": "cost",
+                  "metrics": {
+                    "days": 1
+                  },
+                  "ranks": {
+                    "cost": 1,
+                    "speed": 1
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "【模拟】B",
+                  "note": "B",
+                  "preferenceDimension": "speed",
+                  "metrics": {
+                    "days": 2
+                  },
+                  "ranks": {
+                    "cost": 2,
+                    "speed": 2
+                  }
+                }
+              ],
+              "basis": {
+                "summary": "【模拟】已核对 basis-甲",
+                "columns": [
+                  "方案"
+                ],
+                "rows": [
+                  [
+                    "A"
+                  ],
+                  [
+                    "B"
+                  ]
+                ],
+                "sources": [
+                  "east-quote"
+                ]
+              }
+            },
+            "expectedPhase": "waiting_external",
+            "expectedRevision": 6
+          },
+          "revision": 7
+        },
+        {
+          "id": "01MAH21YM0RYY25XTGHNN39SYD",
+          "requestId": "req-8",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "n5",
+            "revision": 7
+          },
+          "revision": 8,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0WZJ5ETSN20ZCNJ7Z",
+          "requestId": "req-9",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "n5",
+            "runId": "01MAH21YM0RYY25XTGHNN39SYD",
+            "result": {
+              "summary": "【模拟】n5-01MAH21YM0RYY25XTGHNN39SYD",
+              "artifacts": [
+                {
+                  "path": "sim/n5-01MAH21YM0RYY25XTGHNN39SYD.md",
+                  "sha256": "f333cea7c67ffe2a68e84bd30865bae7835f82362eb770c2a40567f60fb31123"
+                }
+              ]
+            }
+          },
+          "revision": 9
+        },
+        {
+          "id": "01MAH21YM072S3FYHTK1QCPSNS",
+          "requestId": "req-10",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "n5",
+            "runId": "01MAH21YM0RYY25XTGHNN39SYD",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 10,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0211BN8V9NEA595CZ",
+          "requestId": "req-11",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "correctDecision",
+            "nodeId": "n1",
+            "revision": 10,
+            "questionVersion": 1,
+            "evidenceVersion": "choice",
+            "note": "乙"
+          },
+          "revision": 11
+        },
+        {
+          "id": "01MAH21YM0474CS7J01HZNXDCN",
+          "requestId": "req-12",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "n3",
+            "revision": 11
+          },
+          "revision": 12,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0JAJ2QGK6KY8S8C08",
+          "requestId": "req-13",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "n3",
+            "runId": "01MAH21YM0474CS7J01HZNXDCN",
+            "result": {
+              "summary": "【模拟】n3-01MAH21YM0474CS7J01HZNXDCN",
+              "artifacts": [
+                {
+                  "path": "sim/n3-01MAH21YM0474CS7J01HZNXDCN.md",
+                  "sha256": "ecae0e4a8fa2b832393658302fbafba66f5f7233191db7122e6fccde5bd16f86"
+                }
+              ]
+            }
+          },
+          "revision": 13
+        },
+        {
+          "id": "01MAH21YM0QM21GRFCXKR6DPXY",
+          "requestId": "req-14",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "n3",
+            "runId": "01MAH21YM0474CS7J01HZNXDCN",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 14,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM03B7A5BQ4VH2F272P",
+          "requestId": "req-15",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "updateEvidence",
+            "nodeId": "n4",
+            "decision": {
+              "scope": "plan",
+              "prompt": "【模拟】比较两个方案",
+              "questionVersion": 1,
+              "evidenceVersion": "basis-乙",
+              "allowFreeReply": true,
+              "options": [
+                {
+                  "id": "A",
+                  "label": "【模拟】A",
+                  "note": "A",
+                  "preferenceDimension": "cost",
+                  "metrics": {
+                    "days": 1
+                  },
+                  "ranks": {
+                    "cost": 1,
+                    "speed": 1
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "【模拟】B",
+                  "note": "B",
+                  "preferenceDimension": "speed",
+                  "metrics": {
+                    "days": 2
+                  },
+                  "ranks": {
+                    "cost": 2,
+                    "speed": 2
+                  }
+                }
+              ],
+              "basis": {
+                "summary": "【模拟】已核对 basis-乙",
+                "columns": [
+                  "方案"
+                ],
+                "rows": [
+                  [
+                    "A"
+                  ],
+                  [
+                    "B"
+                  ]
+                ],
+                "sources": [
+                  "west-quote"
+                ]
+              }
+            },
+            "expectedPhase": "waiting_external",
+            "expectedRevision": 14
+          },
+          "revision": 15
+        },
+        {
+          "id": "01MAH21YM03HRXCZR6EMKCA58V",
+          "requestId": "req-16",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "dispatch",
+            "nodeId": "n5",
+            "revision": 15
+          },
+          "revision": 16,
+          "materialScopeVersion": 1
+        },
+        {
+          "id": "01MAH21YM0WGF4NBPBQ7AMHV40",
+          "requestId": "req-19",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "worker",
+          "command": {
+            "type": "submit",
+            "nodeId": "n5",
+            "runId": "01MAH21YM03HRXCZR6EMKCA58V",
+            "result": {
+              "summary": "【模拟】n5-01MAH21YM03HRXCZR6EMKCA58V",
+              "artifacts": [
+                {
+                  "path": "sim/n5-01MAH21YM03HRXCZR6EMKCA58V.md",
+                  "sha256": "116990e1ecde44920c91e058f1d815c9d4944c9a5386a7057ec558fea1e56f16"
+                }
+              ]
+            }
+          },
+          "revision": 17
+        },
+        {
+          "id": "01MAH21YM0Z9Z3F4X2A7QGYCA1",
+          "requestId": "req-20",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "system",
+          "command": {
+            "type": "verify",
+            "nodeId": "n5",
+            "runId": "01MAH21YM03HRXCZR6EMKCA58V",
+            "ok": true,
+            "reason": "【模拟】通过"
+          },
+          "revision": 18,
+          "correctionVersion": 1
+        },
+        {
+          "id": "01MAH21YM0N4JDZNBCC1B9XFCF",
+          "requestId": "req-22",
+          "at": "2026-12-23T09:00:00Z",
+          "workspaceId": "simulation",
+          "deviceId": "dev1",
+          "planId": "p",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "approve": true,
+            "cardId": "p:4",
+            "version": 4,
+            "previewed": [
+              {
+                "nodeId": "n5",
+                "runId": "01MAH21YM03HRXCZR6EMKCA58V",
+                "version": 2,
+                "path": "sim/n5-01MAH21YM03HRXCZR6EMKCA58V.md",
+                "sha256": "116990e1ecde44920c91e058f1d815c9d4944c9a5386a7057ec558fea1e56f16"
+              }
+            ]
+          },
+          "revision": 19
+        }
+      ],
+      "dispatch": [
+        "n2",
+        "n5",
+        "n3",
+        "n5"
+      ],
+      "end": {
+        "stage": "signed",
+        "revision": 19
+      },
+      "packets": {
+        "first": {
+          "sourcePacket": {
+            "planId": "p",
+            "goal": "【模拟】写一篇双人朗读的童话",
+            "success": "【模拟】可排练的全文",
+            "contextFiles": [],
+            "materialRefs": [
+              {
+                "id": "east-quote",
+                "sha256": "36cc6a04a048219ce6f84ea23f31e2273b7931ee1aaa859f630165749bcd23d3"
+              },
+              {
+                "id": "shared",
+                "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+              }
+            ],
+            "nodeId": "n2",
+            "kind": "ai",
+            "runId": "01MAH21YM0W09V4N2AX667Q3RJ",
+            "version": 1,
+            "modelTier": "medium",
+            "instruction": "【模拟】n2",
+            "policy": "交付",
+            "why": "【模拟】准备内容",
+            "gate": "【模拟】核对依据",
+            "approvalCardId": "p:1",
+            "inputs": [
+              {
+                "id": "n1",
+                "answer": "甲"
+              }
+            ],
+            "inputDigest": "34ae5e60847dcde78a14e8a93ba548a8a5ec5f6c3961f8ae258d8a1656f81b40",
+            "purpose": "material"
+          },
+          "out": "01MAH21YM0RYY25XTGHNN39SYD",
+          "packet": {
+            "planId": "p",
+            "goal": "【模拟】写一篇双人朗读的童话",
+            "success": "【模拟】可排练的全文",
+            "contextFiles": [],
+            "materialRefs": [],
+            "nodeId": "n5",
+            "kind": "ai",
+            "runId": "01MAH21YM0RYY25XTGHNN39SYD",
+            "version": 1,
+            "modelTier": "medium",
+            "instruction": "【模拟】n5",
+            "policy": "交付",
+            "why": "【模拟】准备内容",
+            "gate": "【模拟】核对依据",
+            "approvalCardId": "p:1",
+            "inputs": [
+              {
+                "id": "n4",
+                "answer": "【模拟】A"
+              }
+            ],
+            "inputDigest": "046df43e292911c629dc5cf130143c148d7fe6c99919c52a6ac04894a7e205bf",
+            "purpose": "deliverable"
+          }
+        },
+        "last": {
+          "sourcePacket": {
+            "planId": "p",
+            "goal": "【模拟】写一篇双人朗读的童话",
+            "success": "【模拟】可排练的全文",
+            "contextFiles": [],
+            "materialRefs": [
+              {
+                "id": "west-quote",
+                "sha256": "42b93d96cb0d54103d8a931ad1afbcd794813382018cabf19d94eaeca03aaa15"
+              },
+              {
+                "id": "shared",
+                "sha256": "84e455ba5f7d254f0a472baaa16d9a55c5ba29db0d3222af89e3cbb3cbc05c71"
+              }
+            ],
+            "nodeId": "n3",
+            "kind": "ai",
+            "runId": "01MAH21YM0474CS7J01HZNXDCN",
+            "version": 1,
+            "modelTier": "medium",
+            "instruction": "【模拟】n3",
+            "policy": "交付",
+            "why": "【模拟】准备内容",
+            "gate": "【模拟】核对依据",
+            "approvalCardId": "p:1",
+            "inputs": [
+              {
+                "id": "n1",
+                "answer": "乙"
+              }
+            ],
+            "inputDigest": "c6397d81591a88ebf3fa7725fc566693abd12a5048374612a14ca8c2e748a42b",
+            "purpose": "material"
+          },
+          "out": "01MAH21YM03HRXCZR6EMKCA58V",
+          "packet": {
+            "planId": "p",
+            "goal": "【模拟】写一篇双人朗读的童话",
+            "success": "【模拟】可排练的全文",
+            "contextFiles": [],
+            "materialRefs": [],
+            "nodeId": "n5",
+            "kind": "ai",
+            "runId": "01MAH21YM03HRXCZR6EMKCA58V",
+            "version": 2,
+            "modelTier": "medium",
+            "instruction": "【模拟】n5",
+            "policy": "交付",
+            "why": "【模拟】准备内容",
+            "gate": "【模拟】核对依据",
+            "approvalCardId": "p:1",
+            "inputs": [
+              {
+                "id": "n4",
+                "answer": "【模拟】A"
+              }
+            ],
+            "inputDigest": "046df43e292911c629dc5cf130143c148d7fe6c99919c52a6ac04894a7e205bf",
+            "purpose": "deliverable"
+          }
+        },
+        "preview": {
+          "id": "p:3",
+          "version": 3,
+          "kind": "signoff",
+          "targets": [
+            "n5"
+          ],
+          "manifest": [
+            {
+              "nodeId": "n5",
+              "runId": "01MAH21YM0RYY25XTGHNN39SYD",
+              "version": 1,
+              "path": "sim/n5-01MAH21YM0RYY25XTGHNN39SYD.md",
+              "sha256": "f333cea7c67ffe2a68e84bd30865bae7835f82362eb770c2a40567f60fb31123"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "old": [
+    {
+      "key": "O05",
+      "retried": "duplicate",
+      "direct": "VALIDATION_REQUIRED",
+      "calls": [
+        {
+          "id": "old2",
+          "actor": "chief",
+          "command": {
+            "type": "repairDraft",
+            "baseDraftRevision": 1,
+            "patches": [
+              {
+                "nodeId": "draft",
+                "purpose": "deliverable"
+              }
+            ]
+          },
+          "eventId": "01MAH21YM00VTMEB5NRZF1MTK9",
+          "duplicate": true
+        },
+        {
+          "id": "confirm-extra",
+          "actor": "user",
+          "command": {
+            "type": "decide",
+            "cardId": "p:2",
+            "version": 2,
+            "approve": true
+          },
+          "error": "VALIDATION_REQUIRED"
+        }
+      ]
+    }
+  ]
+}

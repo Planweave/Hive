@@ -1,0 +1,51 @@
+{
+  "sha256": "9bd5acf670cd1931bad36f821c94618e31653f5b42cd04708044d4ece798aed9",
+  "initialPlan": {
+    "name": "【模拟】邀请函",
+    "goal": "【模拟】写邀请函",
+    "success": "可预览",
+    "nodes": [
+      {
+        "kind": "ai",
+        "executor": "ai",
+        "purpose": "deliverable",
+        "id": "n1",
+        "title": "活动说明",
+        "instruction": "活动说明",
+        "minutes": 1,
+        "capability": "ai.compose",
+        "type": "ai",
+        "policy": "交付",
+        "why": "需验证",
+        "gate": "本人审核",
+        "dependsOn": [],
+        "choices": [],
+        "seconds": 0,
+        "modelTier": "cheap",
+        "status": "planned"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "value": {
+        "text": "【模拟】活动说明第1版。"
+      }
+    },
+    {
+      "value": {
+        "status": "pass",
+        "reason": "【模拟】核实",
+        "sourceNodeId": null,
+        "help": null,
+        "instruction": null,
+        "evidence": [
+          {
+            "nodeId": "n1",
+            "quote": "活动说明"
+          }
+        ]
+      }
+    }
+  ]
+}

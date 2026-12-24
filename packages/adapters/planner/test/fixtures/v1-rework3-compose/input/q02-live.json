@@ -1,0 +1,304 @@
+{
+  "goal": "【模拟】用已提供的两份虚构报价做工具选型调研，按月费和到账天数分别比较，最终给我一页建议。只分三个串行步骤。第一步由 AI 按原文逐行提取四项数据，作为调研材料，候选标识 A 对应工具A，B 对应工具B。第二步根据第一步的调研材料确定推荐，结论有分歧才让我选择（human.choose 两个选项工具A、工具B）。第三步形成成品建议。不联网，不对外操作。",
+  "materials": [
+    {
+      "id": "quote-A",
+      "name": "【模拟】报价A.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+      "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+    },
+    {
+      "id": "quote-B",
+      "name": "【模拟】报价B.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 0 天（自然日）",
+      "sha256": "5dead6baf15b9aedc786ecb11d2921906c951889417942019724a23fd1f906a6"
+    }
+  ],
+  "body": "# 工具 A 与工具 B 选型建议（待核验）\n\n本次比较以两份虚构报价为依据。当前提供的第 2 步记录仅写有「工具A」，缺少两份报价原文及四项指标的记录。\n\n| 候选 | 指标 | 报价值 | 报价出处 |\n|---|---|---|---|\n| A（工具 A） | 月费 | 未提供 | 工具 A 虚构报价原文未提供 |\n| A（工具 A） | 到账天数 | 未提供 | 工具 A 虚构报价原文未提供 |\n| B（工具 B） | 月费 | 未提供 | 工具 B 虚构报价原文未提供 |\n| B（工具 B） | 到账天数 | 未提供 | 工具 B 虚构报价原文未提供 |\n\n**比较结论**　目前无法判断哪款工具月费更低、哪款到账更快，也无法确认是否并列。\n\n**最终推荐**　待核验。第 2 步记录中的「工具A」没有附上比较依据，也未说明它是否为两项指标出现分歧时的本人选择。请补充两份虚构报价中列明月费和到账天数的原文。只有两项指标分别支持不同工具时，才需要你选择。",
+  "decision": {
+    "nodeId": "n2",
+    "cardId": "041a733c-af00-476e-be46-fa3e38316774:2",
+    "questionVersion": 1,
+    "evidenceVersion": "22801363ecdfad4b33c993fac47971f198fcd38bec2687b3c82a64f0fbdd1ddd",
+    "actor": "user",
+    "outcome": "answered",
+    "note": "工具A",
+    "selectedOptionId": "A",
+    "basis": {
+      "summary": "两份虚构报价中的四条记录均已标记为已核实且适用于本次计划。月费按每月含税费用比较，到账天数按自然日比较。",
+      "columns": [
+        "候选方案",
+        "每月含税费用（元）",
+        "到账天数（自然日）"
+      ],
+      "rows": [
+        [
+          "工具A",
+          "100",
+          "1"
+        ],
+        [
+          "工具B",
+          "300",
+          "0"
+        ]
+      ],
+      "sources": [
+        "quote-A",
+        "quote-A",
+        "quote-B",
+        "quote-B"
+      ]
+    },
+    "at": "2026-12-23T07:59:54.020Z",
+    "scope": "plan"
+  },
+  "calls": [
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】工具选型",
+        "goal": "用两份已提供的虚构报价比较工具A和工具B的月费与到账天数，沿三个串行步骤完成一页建议。候选标识 A 对应工具A，B 对应工具B。两项指标的首选一致时直接推荐，仅在结论有分歧时请本人选择。不联网，不对外操作。",
+        "success": "调研材料逐行列出两款工具共四项数据，每项均可追溯到对应报价的原文。一页建议标明使用虚构报价，列出两项指标的比较结果、推荐工具及理由。两项首选一致时直接采用共同首选，有分歧时采用本人选择。",
+        "minutes": 10,
+        "mode": "delivery",
+        "limitation": "当前仅提供两份报价的附件元数据。第一步需要读取两份报价正文才能逐行提取和核对。",
+        "nodes": [
+          {
+            "title": "逐行提取报价",
+            "instruction": "以「【模拟】报价A.txt」和「【模拟】报价B.txt」为来源，按 A 对应工具A、B 对应工具B 逐行提取四项数据，即每款工具的月费与到账天数。每项记录候选标识、数值、单位、文件名和对应原文。分别标明月费由低到高、到账天数由短到长的排序及并列情况。正文不可读或原文缺项时标明缺口，待补齐后再进入比较。",
+            "minutes": 4,
+            "depends": [],
+            "policy": "探索",
+            "why": "报价原文是两款工具比较的依据。",
+            "gate": "四项均有原文依据且两项排序齐全后进入第2步。",
+            "capability": "ai.compose",
+            "purpose": "material",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "reusable": true,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": []
+          },
+          {
+            "title": "确定推荐工具",
+            "instruction": "复用第1步的 A、B 标识与逐条原文依据，分别判定月费和到账天数的首选。两项有共同首选且能唯一确定工具时，直接记录该推荐。一项并列时采用另一项的唯一首选。两项首选分歧时，展示具体取舍，仅此时请本人在工具A和工具B中选择。两项均并列时记录两款在指定指标上同等推荐。记录推荐结论及其依据。",
+            "minutes": 3,
+            "depends": [
+              1
+            ],
+            "policy": "指标",
+            "why": "两项指标的排序决定是否需要本人取舍。",
+            "gate": "共同首选、双项并列或本人选择已记录后进入第3步。",
+            "capability": "human.choose",
+            "purpose": "none",
+            "choices": [
+              "工具A",
+              "工具B"
+            ],
+            "seconds": 0,
+            "modelTier": "medium",
+            "reusable": false,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": [
+              "n1"
+            ]
+          },
+          {
+            "title": "写成一页建议",
+            "instruction": "根据第2步记录形成一页可预览的中文选型建议。注明数据来自两份虚构报价，列出 A（工具A）和 B（工具B）的月费与到账天数、各指标的比较结论及对应报价出处，写明最终推荐和理由。发生分歧时体现本人选择及取舍，双项并列时写明同等推荐。",
+            "minutes": 3,
+            "depends": [
+              2
+            ],
+            "policy": "交付",
+            "why": "一页建议须同时呈现比较依据与最终结论。",
+            "gate": "核对一页内的数值、出处与推荐均吻合后交付。",
+            "capability": "ai.compose",
+            "purpose": "deliverable",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "reusable": false,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": []
+          }
+        ]
+      },
+      "oldHash": "5d74ae52f4d3e6272276bd1e6bd0959c3339d3fde01607a91d0f4791f486e95c"
+    },
+    {
+      "phase": "material",
+      "value": {
+        "options": [
+          {
+            "id": "A",
+            "label": "工具A"
+          },
+          {
+            "id": "B",
+            "label": "工具B"
+          }
+        ],
+        "priorities": [
+          {
+            "id": "monthly_fee",
+            "label": "月费",
+            "description": "比较每月含税费用，由低到高排序。"
+          },
+          {
+            "id": "settlement_days",
+            "label": "到账天数",
+            "description": "按自然日比较到账天数，由短到长排序。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "A_monthly_fee",
+            "optionId": "A",
+            "source": "quote-A",
+            "summary": "工具A 月费 100 元（每月含税费用）",
+            "metric": "月费",
+            "value": 100,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "A_settlement_days",
+            "optionId": "A",
+            "source": "quote-A",
+            "summary": "工具A 到账天数 1 天（自然日）",
+            "metric": "到账天数",
+            "value": 1,
+            "unit": "天",
+            "definition": "自然日"
+          },
+          {
+            "id": "B_monthly_fee",
+            "optionId": "B",
+            "source": "quote-B",
+            "summary": "工具B 月费 300 元（每月含税费用）",
+            "metric": "月费",
+            "value": 300,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "B_settlement_days",
+            "optionId": "B",
+            "source": "quote-B",
+            "summary": "工具B 到账天数 0 天（自然日）",
+            "metric": "到账天数",
+            "value": 0,
+            "unit": "天",
+            "definition": "自然日"
+          }
+        ]
+      },
+      "oldHash": "3058a67d80c9e4257c2a6152ee3093e0e73e9436d9b3385cfa7c32b16914f555"
+    },
+    {
+      "phase": "judge",
+      "value": {
+        "evidenceComparable": true,
+        "missingEvidence": [],
+        "conflicts": [],
+        "usedHardConstraints": [],
+        "usedPreferences": [],
+        "excludedOptions": [],
+        "preferenceComparisons": [
+          {
+            "priorityId": "monthly_fee",
+            "topOptionId": "A",
+            "ranking": [
+              "A",
+              "B"
+            ],
+            "reason": "按每月含税费用从低到高排序，工具A为100元，工具B为300元。"
+          },
+          {
+            "priorityId": "settlement_days",
+            "topOptionId": "B",
+            "ranking": [
+              "B",
+              "A"
+            ],
+            "reason": "按到账自然日从短到长排序，工具B为0天，工具A为1天。"
+          }
+        ],
+        "recommendedOptionId": "",
+        "conditionalConclusion": "优先降低月费则选工具A，优先缩短到账时间则选工具B。两项指标的首选不同，由你决定。 ",
+        "basis": {
+          "summary": "两份虚构报价中的四条记录均已标记为已核实且适用于本次计划。月费按每月含税费用比较，到账天数按自然日比较。",
+          "columns": [
+            "候选方案",
+            "每月含税费用（元）",
+            "到账天数（自然日）"
+          ],
+          "rows": [
+            [
+              "工具A",
+              "100",
+              "1"
+            ],
+            [
+              "工具B",
+              "300",
+              "0"
+            ]
+          ],
+          "sourceIds": [
+            "A_monthly_fee",
+            "A_settlement_days",
+            "B_monthly_fee",
+            "B_settlement_days"
+          ]
+        },
+        "tradeoffQuestion": {
+          "prompt": "你愿意每月多付200元，让到账时间从1个自然日缩短到0天吗？",
+          "recommendation": "能接受1个自然日到账就选工具A。如果0天到账值得每月多付200元，就选工具B。",
+          "hint": "费用差额按每月含税报价计算。",
+          "options": [
+            {
+              "id": "A",
+              "label": "工具A",
+              "tradeoff": "每月含税100元，比工具B少200元，到账多等1个自然日。"
+            },
+            {
+              "id": "B",
+              "label": "工具B",
+              "tradeoff": "0天到账，比工具A快1个自然日，每月含税费用多200元。"
+            }
+          ]
+        },
+        "withdrawalReason": "",
+        "nodeAssessments": []
+      },
+      "oldHash": "31a33d2a7a5eaecdcfc4bfb03a6c29334742b5e136b9a3ae7d8141dc7a9f6836"
+    },
+    {
+      "phase": "compose",
+      "value": {
+        "text": "# 工具 A 与工具 B 选型建议（待核验）\n\n本次比较以两份虚构报价为依据。当前提供的第 2 步记录仅写有「工具A」，缺少两份报价原文及四项指标的记录。\n\n| 候选 | 指标 | 报价值 | 报价出处 |\n|---|---|---|---|\n| A（工具 A） | 月费 | 未提供 | 工具 A 虚构报价原文未提供 |\n| A（工具 A） | 到账天数 | 未提供 | 工具 A 虚构报价原文未提供 |\n| B（工具 B） | 月费 | 未提供 | 工具 B 虚构报价原文未提供 |\n| B（工具 B） | 到账天数 | 未提供 | 工具 B 虚构报价原文未提供 |\n\n**比较结论**　目前无法判断哪款工具月费更低、哪款到账更快，也无法确认是否并列。\n\n**最终推荐**　待核验。第 2 步记录中的「工具A」没有附上比较依据，也未说明它是否为两项指标出现分歧时的本人选择。请补充两份虚构报价中列明月费和到账天数的原文。只有两项指标分别支持不同工具时，才需要你选择。"
+      },
+      "oldHash": "e18ad603055f10e2d4562c64f1741b1aed0de945f776b288303b3e0f3de96b4f"
+    }
+  ]
+}

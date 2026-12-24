@@ -1,0 +1,190 @@
+{
+  "goal": "【模拟】用已提供的两份虚构报价做工具选型调研，按月费和到账天数分别比较，最终给我一页建议。只分三个串行步骤。第一步由 AI 按原文逐行提取四项数据，作为调研材料，候选标识 A 对应工具A，B 对应工具B。第二步根据第一步的调研材料确定推荐，结论有分歧才让我选择（human.choose 两个选项工具A、工具B）。第三步形成成品建议。不联网，不对外操作。 必须当天到账。",
+  "materials": [
+    {
+      "id": "quote-A",
+      "name": "【模拟】报价A.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具A 月费 100 元（每月含税费用）\n工具A 到账天数 1 天（自然日）",
+      "sha256": "eef4b6f03ae85de5652594277e6b171ed835f766f2f284185f374b30dd924e70"
+    },
+    {
+      "id": "quote-B",
+      "name": "【模拟】报价B.txt",
+      "size": 88,
+      "kind": "text/plain",
+      "content": "工具B 月费 300 元（每月含税费用）\n工具B 到账天数 0 天（自然日）",
+      "sha256": "5dead6baf15b9aedc786ecb11d2921906c951889417942019724a23fd1f906a6"
+    }
+  ],
+  "body": null,
+  "decision": null,
+  "calls": [
+    {
+      "phase": "plan",
+      "value": {
+        "name": "【模拟】工具选型",
+        "goal": "使用已提供的两份虚构报价，逐行提取工具A和工具B的月费与到账天数，分别比较两项指标。必须当天到账。只安排三个串行步骤，先由 AI 提取调研材料，再依据材料确定推荐，仅在合格候选的比较结论有分歧时请本人选择，最后交付一页建议。不联网，不对外操作。",
+        "success": "两份报价各提取月费、到账天数两项数据，共四项，每项可追溯到文件名和原文行。分别给出月费和到账天数的比较结果，推荐对象须有到账天数为 0 的原文依据。仅在合格候选的首选结论冲突时请本人选择。最终交付一页建议，列明比较结果、推荐及依据，或说明缺项、无法核实或无合格候选的情况。",
+        "minutes": 16,
+        "mode": "delivery",
+        "limitation": "当前输入仅显示两份模拟报价的文件元数据，正文可读性尚未核实。若执行时无法读取正文，四项数据及当天到账条件均无法核实。",
+        "hardConstraints": [
+          {
+            "id": "hc-arrival-days",
+            "field": "到账天数",
+            "label": "必须当天到账",
+            "operator": "lte",
+            "value": 0
+          }
+        ],
+        "nodes": [
+          {
+            "title": "逐行提取报价数据",
+            "instruction": "读取【模拟】报价A.txt 与【模拟】报价B.txt 正文，逐行提取 A（工具A）和 B（工具B）各自的月费及到账天数，共四项。为每项记录文件名、行号、原文和可比较的数值及单位，分别列出月费与到账天数的候选排序、并列情况和逐条原文依据，并标出当天到账资格。正文不可读、数据缺失或口径不明时，逐项标明，保留原文可支持的结论。",
+            "minutes": 6,
+            "depends": [],
+            "policy": "探索",
+            "why": "两份模拟报价是本次比较的唯一来源。",
+            "gate": "四项数据均有原文记录或缺项说明后，进入第二步。",
+            "capability": "ai.compose",
+            "purpose": "material",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "reusable": true,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": []
+          },
+          {
+            "title": "依据报价确定推荐",
+            "instruction": "沿用 A（工具A）和 B（工具B）及第一步的原文依据，先按当天到账硬门槛筛选，再分别比较两项指标。仅一款资格已核实且另一款明确不合格，或合格候选的可比指标指向同一唯一首选时，直接记录推荐并继续。一项并列而另一项有唯一首选时，沿用该首选。仅当两项比较指向不同的合格首选时，请本人从工具A、工具B中选择。完全并列时记录并列，无合格候选或证据不足时记录对应结论。",
+            "minutes": 5,
+            "depends": [
+              1
+            ],
+            "policy": "指标",
+            "why": "当天到账是硬门槛，月费和到账天数分别比较。",
+            "gate": "推荐、本人选择、并列或无法推荐的结论已记录后，进入第三步。",
+            "capability": "human.choose",
+            "purpose": "none",
+            "choices": [
+              "工具A",
+              "工具B"
+            ],
+            "seconds": 0,
+            "modelTier": "medium",
+            "reusable": false,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": [
+              "n1"
+            ]
+          },
+          {
+            "title": "形成一页选型建议",
+            "instruction": "根据第二步结论及第一步的报价摘录，写成一页中文建议。标明数据来自两份虚构报价，沿用 A 和 B，分别展示月费与到账天数的比较结果、当天到账资格及对应原文位置。写明推荐与理由、本人选择结果或无法给出唯一推荐的具体原因。",
+            "minutes": 5,
+            "depends": [
+              2
+            ],
+            "policy": "交付",
+            "why": "用户要求用一页建议呈现两项比较及选型结论。",
+            "gate": "一页建议包含两项比较、硬门槛结论及原文依据后完成。",
+            "capability": "ai.compose",
+            "purpose": "deliverable",
+            "choices": [],
+            "seconds": 0,
+            "modelTier": "cheap",
+            "reusable": false,
+            "optionExclusive": false,
+            "exclusiveForOptionId": null,
+            "exclusiveDecisionNodeId": null,
+            "requiresExplicitAuthorization": false,
+            "requireUserDecision": false,
+            "researchEvidenceNodeIds": []
+          }
+        ]
+      },
+      "oldHash": "f7fd80ea7dfb6bf41f54e6cbead3a25cb770d249d79db11889eccfacfe323fe7"
+    },
+    {
+      "phase": "material",
+      "value": {
+        "options": [
+          {
+            "id": "A",
+            "label": "工具A"
+          },
+          {
+            "id": "B",
+            "label": "工具B"
+          }
+        ],
+        "priorities": [
+          {
+            "id": "monthly_fee",
+            "label": "月费",
+            "description": "按每月含税费用比较，越低越好。"
+          },
+          {
+            "id": "arrival_days",
+            "label": "到账天数",
+            "description": "按自然日比较，必须当天到账，即 0 天。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "A-monthly-fee",
+            "optionId": "A",
+            "source": "quote-A",
+            "summary": "工具A 月费 100 元（每月含税费用）",
+            "metric": "monthly_fee",
+            "value": 100,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "A-arrival-days",
+            "optionId": "A",
+            "source": "quote-A",
+            "summary": "工具A 到账天数 1 天（自然日）",
+            "metric": "arrival_days",
+            "value": 1,
+            "unit": "天",
+            "definition": "自然日"
+          },
+          {
+            "id": "B-monthly-fee",
+            "optionId": "B",
+            "source": "quote-B",
+            "summary": "工具B 月费 300 元（每月含税费用）",
+            "metric": "monthly_fee",
+            "value": 300,
+            "unit": "元",
+            "definition": "每月含税费用"
+          },
+          {
+            "id": "B-arrival-days",
+            "optionId": "B",
+            "source": "quote-B",
+            "summary": "工具B 到账天数 0 天（自然日）",
+            "metric": "arrival_days",
+            "value": 0,
+            "unit": "天",
+            "definition": "自然日"
+          }
+        ]
+      },
+      "oldHash": "1d9436ef1bde49e626ddc6ab9d53a9215af9b1ba4d5ef778bc388c801aa6d683"
+    }
+  ]
+}
